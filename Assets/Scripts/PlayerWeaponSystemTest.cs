@@ -54,7 +54,11 @@ public class PlayerWeaponSystemTest : MonoBehaviour
     public GameObject emptyMagazinePrefab;
 
     
-    //[Header("Настройки отображения:")]
+    [Header("Настройки отображения:")]
+    [Tooltip("Обычный спрайт игрока")]
+    public Sprite defaultPlayerSprite; 
+    [Tooltip("Спрайт при стрельбе игрока")]
+    public Sprite shotPlayerSprite; // Сделать потом анимацию 
     private SpriteRenderer spriteRenderer;
     private Animator animator;
 
@@ -69,6 +73,7 @@ public class PlayerWeaponSystemTest : MonoBehaviour
 
     void Start()
     {   
+        // Добавить нахождение шот дир если он не определен
         spriteRenderer = GetComponent<SpriteRenderer>();
         animator = GetComponent<Animator>();
         audioSource = GetComponent<AudioSource>();
@@ -95,7 +100,7 @@ public class PlayerWeaponSystemTest : MonoBehaviour
 
         if (reloadTimer <= 0)
         {   
-            if (isReloading == true) isReloading = false; //To do: костыль позже переделать и сделать таймер по анимации а не просто таймер
+            if (isReloading == true) isReloading = false; 
 
             if (Mouse.current.leftButton.wasPressedThisFrame && allAmmo > 0 && currentAmmo <= 0 && shotTimer <= 0)  
             {       
@@ -115,22 +120,27 @@ public class PlayerWeaponSystemTest : MonoBehaviour
 
     void ShotBullet()
     {   
-        //DropBullet(); //Написать систему сброса пуль
+        //DropBullet(); //Вернуть если будут пули для сброса
         currentAmmo -= 1; 
         allAmmo -= 1; 
         audioSource.PlayOneShot(shotAudio);
+        //spriteRenderer.sprite = shotPlayerSprite; // (Test)
         //animator.SetTrigger("Shot");  // Анимаций нет надо добавить
 
         for (int i = 0; i < bulletCount; i++)
         {    
-            float randomSpread = Random.Range(-spreadAngle/2, spreadAngle/2); // To do: Разброс работает странно лучше потом какой нибудь модификатор паттернов сделать
+            float randomSpread = Random.Range(-spreadAngle/2, spreadAngle/2);
+            // To do: Пока тестовый вариант если буду менять устройство работы проекта надо переписать
             Quaternion bulletRotation = transform.rotation * Quaternion.Euler(0, 0, randomSpread);
-            //Instantiate(bulletPrefab, shotDir.position, bulletRotation);
+            GameObject bullet = Instantiate(bulletPrefab, shotDir.position, bulletRotation);
+            bullet.GetComponent<PlayerBulletSystem>().moveDirection = -shotDir.up;
         }
 
         GameObject flashShotObject = Instantiate(flashShotPrefab, shotDir.position, shotDir.rotation);
+        flashShotObject.transform.SetParent(shotDir);
         Destroy(flashShotObject, 0.1f);
 
+        //spriteRenderer.sprite = defaultPlayerSprite; // (Test)
         shotTimer = startShotTime; 
         Debug.Log($"PlayerWeaponSystem: Выстрел {bulletCount} пуль. Текущее кол-во боеприпасов: {currentAmmo}/{allAmmo}/{maxAmmo}");
     }
@@ -138,7 +148,7 @@ public class PlayerWeaponSystemTest : MonoBehaviour
     private void ReloadAmmo() //To do: можно будет сделать через корутину
     {   
         isReloading = true;
-        //DropMagazine();  //Написать сброс магазина
+        //DropMagazine();  //Вернуть если будут магазины
 
         if (allAmmo >= magazineSize)
         {   
