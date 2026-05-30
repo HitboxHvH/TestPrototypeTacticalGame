@@ -7,7 +7,7 @@ public class PlayerMovement : MonoBehaviour
     Система управление игрока пока временно в будующем будет система управления приказами  
     */
 
-    [Header("Настройки игрока:")]
+    [Header("Настройки передвижения:")]
     [Tooltip("Скорость передвижения")]
     public float speed = 5f;
     private Vector2 moveDirection;
@@ -15,10 +15,17 @@ public class PlayerMovement : MonoBehaviour
     private Animator animator;
 
 
+    [Header("Настройки звука:")]
+    [Tooltip("Звук ходьбы")]
+    public AudioClip walkAudio;
+    private AudioSource audioSource;
+
+
     void Start()
     {
         rb2D = GetComponent<Rigidbody2D>();
         animator = transform.Find("Legs").GetComponent<Animator>();
+        audioSource = GetComponent<AudioSource>();
     }
 
 
@@ -29,7 +36,16 @@ public class PlayerMovement : MonoBehaviour
         // Анимация ходьбы
         if (animator != null) animator.SetBool("IsWalking", moveDirection.magnitude > 0);
 
-        // To do: Позже сделать звуки ходьбы
+        // Звук ходьбы
+        if (moveDirection.magnitude > 0)
+        {
+            if (!audioSource.isPlaying)
+                audioSource.PlayOneShot(walkAudio);
+        }
+        else
+        {
+            audioSource.Stop();
+        }
     }
 
     void FixedUpdate()
