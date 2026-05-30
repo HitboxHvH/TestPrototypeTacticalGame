@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class PlayerWeaponSystemTest : MonoBehaviour
+public class PlayerWeaponSystem : MonoBehaviour
 {
     /* Hitbox:
     Система стрельбы и управления боеприпасами,
@@ -73,7 +73,7 @@ public class PlayerWeaponSystemTest : MonoBehaviour
 
     void Start()
     {   
-        // Добавить нахождение шот дир если он не определен
+        if (shotDir == null) shotDir = transform.Find("ShotDir");
         spriteRenderer = GetComponent<SpriteRenderer>();
         animator = GetComponent<Animator>();
         audioSource = GetComponent<AudioSource>();

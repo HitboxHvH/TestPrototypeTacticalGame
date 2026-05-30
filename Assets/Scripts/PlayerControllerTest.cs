@@ -12,11 +12,13 @@ public class PlayerMovement : MonoBehaviour
     public float speed = 5f;
     private Vector2 moveDirection;
     private Rigidbody2D rb2D;
+    private Animator animator;
 
 
     void Start()
     {
         rb2D = GetComponent<Rigidbody2D>();
+        animator = transform.Find("Legs").GetComponent<Animator>();
     }
 
 
@@ -24,7 +26,10 @@ public class PlayerMovement : MonoBehaviour
     {
         moveDirection = InputSystem.actions["Move"].ReadValue<Vector2>();
 
-        // To do: Позже сделать анимации + звуки ходьбы
+        // Анимация ходьбы
+        if (animator != null) animator.SetBool("IsWalking", moveDirection.magnitude > 0);
+
+        // To do: Позже сделать звуки ходьбы
     }
 
     void FixedUpdate()
