@@ -55,9 +55,8 @@ public class PlayerBulletSystem : MonoBehaviour
             {   
                 DestroyBullet();           
             }
-        }    
-       
-        if (other.CompareTag("Wall"))
+        }
+        else if (other.CompareTag("Wall"))
         {   
             DestroyBullet();
         }   

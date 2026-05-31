@@ -47,6 +47,7 @@ public class PlayerHealthSystem : MonoBehaviour
 
     void DamageUpdate()
     {
-        // Сделать систему урона
+        // Сделать систему урона 
+        // To do: также нужно добавить эффект крови при попадании в игрока/протвника
     }
 }
