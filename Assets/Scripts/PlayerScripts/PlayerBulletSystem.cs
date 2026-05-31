@@ -49,7 +49,7 @@ public class PlayerBulletSystem : MonoBehaviour
     {           
         if (other.CompareTag("Enemy"))
         {   
-            other.gameObject.GetComponent<EnemyHealthSystem>().DamageUpdate(bulletDamage); // Потом как противник появится вернуть
+            other.gameObject.GetComponent<EnemyHealthSystem>().DamageUpdate(bulletDamage);
             
             if (bulletPassMode == false)
             {   

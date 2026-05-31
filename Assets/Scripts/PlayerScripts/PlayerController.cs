@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class PlayerMovement : MonoBehaviour
+public class PlayerController : MonoBehaviour
 {   
     /* Hitbox:
     Система управление игрока пока временно в будующем будет система управления приказами  
@@ -12,7 +12,7 @@ public class PlayerMovement : MonoBehaviour
     public float speed = 5f;
     private Vector2 moveDirection;
     private Rigidbody2D rb2D;
-    private Animator legsAnimator;
+    private Animator legsAnimator; // Потом лучше вынести в отдельный блокк или на край в блок звука
 
 
     [Header("Настройки звука:")]
@@ -39,11 +39,11 @@ public class PlayerMovement : MonoBehaviour
             if (!legsAudioSource.isPlaying)
             {
                 legsAudioSource.PlayOneShot(walkAudio);
-            }       
+            }
         }
         else
         {
-            legsAudioSource.Stop(); 
+            legsAudioSource.Stop();
         }
     }
 

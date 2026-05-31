@@ -10,7 +10,7 @@ public class EnemyHealthSystem : MonoBehaviour
     */    
 
     [Header("Настройки здоровья:")]
-    [Tooltip("Текущий уровень здоровья противника")]
+    [Tooltip("Текущий уровень здоровья")]
     public float currentHealth = 100f; 
     private float maxHealth = 100f;
     private bool isDead = false;
@@ -44,17 +44,17 @@ public class EnemyHealthSystem : MonoBehaviour
         }
     }
 
-    public void DamageUpdate(float enterDamage)
+    public void DamageUpdate(float enterDamage) // To do: также нужно добавить эффект крови при попадании в игрока/протвника
     {
         if (isDead == true) return;
 
-        if (currentHealth > 0)
+        if (currentHealth > 0 && enterDamage < currentHealth)
         {
             currentHealth -= enterDamage;
             //audioSource.PlayOneShot(damageAudio);
-            Debug.Log($"EnemyHealthSystem: -{enterDamage}% здоровья. Текущий уровень здоровья: {currentHealth}%.");
+            Debug.Log($"PlayerHealthSystem: Противнику: {name} нанесен: -{enterDamage}% здоровья. Текущий уровень здоровья: {currentHealth}%.");
         }
-        else // Проблема с регистрацией урона надо либо в отдельный if отложить либо что то еще поменять
+        else 
         {
             DeathUpdate();
         }
