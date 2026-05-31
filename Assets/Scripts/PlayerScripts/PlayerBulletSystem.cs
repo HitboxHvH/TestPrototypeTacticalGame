@@ -17,7 +17,7 @@ public class PlayerBulletSystem : MonoBehaviour
     [Tooltip("Скорость пули")]
     public float speed; 
     [Tooltip("Урон пули")]
-    public int bulletDamage;
+    public float bulletDamage;
     [Tooltip("Время жизни пули (в секундах)")]
     public float destroyTime;  
     
@@ -49,7 +49,7 @@ public class PlayerBulletSystem : MonoBehaviour
     {           
         if (other.CompareTag("Enemy"))
         {   
-            //other.gameObject.GetComponent<EnemyHealthSystem>().DamageUpdate(bulletDamage); // Потом как противник появится вернуть
+            other.gameObject.GetComponent<EnemyHealthSystem>().DamageUpdate(bulletDamage); // Потом как противник появится вернуть
             
             if (bulletPassMode == false)
             {   

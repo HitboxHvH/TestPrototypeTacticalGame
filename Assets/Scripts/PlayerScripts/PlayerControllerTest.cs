@@ -32,19 +32,15 @@ public class PlayerMovement : MonoBehaviour
     void Update()
     {
         moveDirection = InputSystem.actions["Move"].ReadValue<Vector2>();
-
-        // Анимация ходьбы
         if (animator != null) animator.SetBool("IsWalking", moveDirection.magnitude > 0);
 
-        // Звук ходьбы
         if (moveDirection.magnitude > 0)
         {
-            if (!audioSource.isPlaying)
-                audioSource.PlayOneShot(walkAudio);
+            if (!audioSource.isPlaying) audioSource.PlayOneShot(walkAudio);
         }
         else
         {
-            audioSource.Stop();
+            audioSource.Stop(); // Баг со звуком офается звук не только ходьбы
         }
     }
 
