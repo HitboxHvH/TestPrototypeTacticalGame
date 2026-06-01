@@ -1,4 +1,3 @@
-using NUnit.Framework;
 using UnityEngine;
 
 public class EnemyHealthSystem : MonoBehaviour
@@ -16,22 +15,25 @@ public class EnemyHealthSystem : MonoBehaviour
     private bool isDead = false;
 
 
-    //[Header("Настройки отображения:")]
-    // Добавить анимацию смерти противника
-    private SpriteRenderer spriteRenderer;
+    private Animator animator;
+    private SpriteRenderer legsSpriteRenderer;
+
 
     [Header("Настройки звука:")]
     [Tooltip("Звук потери здоровья")]
-    public AudioClip damageAudio; // Лучше потом damageSound/lossHealthSound
+    public AudioClip damageAudio;
     [Tooltip("Звук смерти")]
-    public AudioClip deathAudio; // Лучше потом deathSound
+    public AudioClip deathAudio;
     private AudioSource audioSource;
 
 
 
     void Start()
     {   
-        spriteRenderer = GetComponent<SpriteRenderer>();
+        animator = GetComponent<Animator>();
+        legsSpriteRenderer = transform.Find("Legs").GetComponent<SpriteRenderer>();
+        // Добавить получение системы оружия
+        // Добавить получение системы управления
         audioSource = GetComponent<AudioSource>();
     }
 
@@ -44,7 +46,7 @@ public class EnemyHealthSystem : MonoBehaviour
         }
     }
 
-    public void DamageUpdate(float enterDamage) // To do: также нужно добавить эффект крови при попадании в игрока/протвника
+    public void DamageUpdate(float enterDamage) 
     {
         if (isDead == true) return;
 
@@ -52,6 +54,7 @@ public class EnemyHealthSystem : MonoBehaviour
         {
             currentHealth -= enterDamage;
             //audioSource.PlayOneShot(damageAudio);
+            //To do: Позже добавить эффект крови при попадании
             Debug.Log($"PlayerHealthSystem: Противнику: {name} нанесен: -{enterDamage}% здоровья. Текущий уровень здоровья: {currentHealth}%.");
         }
         else 
@@ -60,15 +63,18 @@ public class EnemyHealthSystem : MonoBehaviour
         }
     }
 
-    void DeathUpdate() // Потом можно будет добавить метод нокдауна типо не умер но и не живой
+    void DeathUpdate() // Потом можно будет добавить метод нокдауна типо не умер но и не живой // To do: Потом обьеденить 2 аниматора в 1 для более понятного управления анимациями
     {
         isDead = true;
         currentHealth = 0;
         //audioSource.PlayOneShot(deathAudio);
 
+        legsSpriteRenderer.enabled = false;
+        animator.SetBool("IsDead", true);
         GetComponent<Collider2D>().enabled = false;
-        spriteRenderer.enabled = false; // TEst
 
-        Debug.Log($"EnemyHealthSystem: Противник {name} умер."); // Доделать лог
+        // Здесь скрипт оружия отключать
+        // Здесь скрипт контроллер отключать
+        Debug.Log($"EnemyHealthSystem: Противник: {name} погиб. Скрипты (здесь скрипты дописать) отключены."); 
     }
 }

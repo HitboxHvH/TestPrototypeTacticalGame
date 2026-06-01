@@ -17,9 +17,9 @@ public class PlayerWeaponSystem : MonoBehaviour
     public float spreadAngle; 
 
     [Tooltip("Таймер задержки между выстрелами (в секундах)")]
-    public float shotTimer; 
+    public float shotTimer; // Таймер можно сделать приватным
     [Tooltip("Задержка между выстрелами (в секундах)")]
-    public float startShotTime;
+    public float startShotTime; // Это можно назвать просто ShotTime/шоткулдаун
     [Tooltip("Точка выстрела пули")] 
     public Transform shotDir; 
     [Tooltip("Смещение точки выстрела")]
@@ -43,9 +43,9 @@ public class PlayerWeaponSystem : MonoBehaviour
     public int maxAmmo = 150;
 
     [Tooltip("Таймер перезарядки (в секундах)")]
-    public float reloadTimer;
+    public float reloadTimer; // Таймер можно сделать приватным
     [Tooltip("Время перезарядки (в секундах)")]
-    public float startReloadTime;
+    public float startReloadTime; // А это можно назвать просто ReloadTime
     private bool isReloading = false;
 
     [Tooltip("Префаб магазина (полу-пустой)")]

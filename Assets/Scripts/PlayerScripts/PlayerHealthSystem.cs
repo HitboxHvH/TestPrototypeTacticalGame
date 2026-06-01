@@ -3,10 +3,10 @@ using UnityEngine;
 public class PlayerHealthSystem : MonoBehaviour
 {
     /* Hitbox:
-    Система здоровья игрока для управления HP, 
-    получение урона, лечение,
-    визуальная/звуковая обратная связь, а также события смерти
-    */
+    Система здоровья игрока:
+    (пока предположительно механика кровотечений)
+    (пока предположительно механика бинтов обезбола и прочих)
+    */ 
 
     [Header("Настройки здоровья:")]
     [Tooltip("Текущий уровень здоровья")]
@@ -15,25 +15,26 @@ public class PlayerHealthSystem : MonoBehaviour
     private bool isDead = false;
     //private PlayerArmorSystem playerArmorSystem; // Потом добавить 
 
-    //[Header("Настройки отображения:")]
-    // Добавить анимацию смерти игрока
-    private SpriteRenderer spriteRenderer;
+
+    private Animator animator;
+    private SpriteRenderer legsSpriteRenderer; 
     private PlayerWeaponSystem playerWeaponSystem;
     private PlayerController playerController;
 
 
     [Header("Настройки звука:")]
     [Tooltip("Звук потери HP")]
-    public AudioClip damageAudio; // Лучше потом damageSound/lossHealthSound
+    public AudioClip damageAudio; 
     [Tooltip("Звук смерти")]
-    public AudioClip deathAudio; // Лучше потом deathSound
+    public AudioClip deathAudio; 
     private AudioSource audioSource;
 
 
 
     void Start()
     {   
-        spriteRenderer = GetComponent<SpriteRenderer>();
+        animator = GetComponent<Animator>();
+        legsSpriteRenderer = transform.Find("Legs").GetComponent<SpriteRenderer>();
         playerWeaponSystem = GetComponent<PlayerWeaponSystem>();
         playerController = GetComponent<PlayerController>();
         audioSource = GetComponent<AudioSource>();
@@ -41,14 +42,15 @@ public class PlayerHealthSystem : MonoBehaviour
 
 
     void Update()
-    {
+    {   
+        // Как будто это можно добавить в DamageUpdate чтобы лишний раз не грузить операциями
         if (currentHealth > maxHealth) 
         {   
-            currentHealth = maxHealth; 
+            currentHealth = maxHealth;
         }
     }
 
-    public void DamageUpdate(float enterDamage) // To do: также нужно добавить эффект крови при попадании в игрока/протвника
+    public void DamageUpdate(float enterDamage) 
     {
         if (isDead == true) return;
 
@@ -56,6 +58,7 @@ public class PlayerHealthSystem : MonoBehaviour
         {
             currentHealth -= enterDamage;
             //audioSource.PlayOneShot(damageAudio);
+            //To do: Позже добавить эффект крови при попадании
             Debug.Log($"PlayerHealthSystem: Игроку: {name} нанесен: -{enterDamage}% здоровья. Текущий уровень здоровья: {currentHealth}%.");
         }
         else 
@@ -64,17 +67,27 @@ public class PlayerHealthSystem : MonoBehaviour
         }
     }
 
-    void DeathUpdate()
+    void DeathUpdate() // Потом можно будет добавить метод нокдауна типо не умер но и не живой // To do: Потом обьеденить 2 аниматора в 1 для более понятного управления анимациями
     {
         isDead = true;
         currentHealth = 0;
         //audioSource.PlayOneShot(deathAudio);
 
-        //spriteRenderer.enabled = false; // Нужно сделать замену спрайта на спрайт умершего игрока
+        legsSpriteRenderer.enabled = false;
+        animator.SetBool("IsDead", true);
         GetComponent<Collider2D>().enabled = false;
         
         playerWeaponSystem.enabled = false;
         playerController.enabled = false;
-        Debug.Log($"PlayerHealthSystem: "); // Доделать лог
+        Debug.Log($"PlayerHealthSystem: Игрок: {name} погиб. Скрипты {playerWeaponSystem},{playerController} отключены.");
+    }
+
+
+    void OnCollisionEnter2D(Collision2D collision) // Тест для проверки (потом убрать)
+    {
+        if (collision.gameObject.CompareTag("Enemy"))
+        {
+            DamageUpdate(100f);
+        }
     }
 }
