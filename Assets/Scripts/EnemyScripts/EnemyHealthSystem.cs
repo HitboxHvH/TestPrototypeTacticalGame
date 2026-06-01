@@ -17,6 +17,8 @@ public class EnemyHealthSystem : MonoBehaviour
 
     private Animator animator;
     private SpriteRenderer legsSpriteRenderer;
+    private EnemyWeaponSystem enemyWeaponSystem;
+    private EnemyController enemyController;
 
 
     [Header("Настройки звука:")]
@@ -32,8 +34,8 @@ public class EnemyHealthSystem : MonoBehaviour
     {   
         animator = GetComponent<Animator>();
         legsSpriteRenderer = transform.Find("Legs").GetComponent<SpriteRenderer>();
-        // Добавить получение системы оружия
-        // Добавить получение системы управления
+        enemyWeaponSystem = GetComponent<EnemyWeaponSystem>();
+        enemyController = GetComponent<EnemyController>();
         audioSource = GetComponent<AudioSource>();
     }
 
@@ -53,7 +55,7 @@ public class EnemyHealthSystem : MonoBehaviour
         if (currentHealth > 0 && enterDamage < currentHealth)
         {
             currentHealth -= enterDamage;
-            //audioSource.PlayOneShot(damageAudio);
+            audioSource.PlayOneShot(damageAudio);
             //To do: Позже добавить эффект крови при попадании
             Debug.Log($"PlayerHealthSystem: Противнику: {name} нанесен: -{enterDamage}% здоровья. Текущий уровень здоровья: {currentHealth}%.");
         }
@@ -67,14 +69,14 @@ public class EnemyHealthSystem : MonoBehaviour
     {
         isDead = true;
         currentHealth = 0;
-        //audioSource.PlayOneShot(deathAudio);
+        audioSource.PlayOneShot(deathAudio);
 
         legsSpriteRenderer.enabled = false;
         animator.SetBool("IsDead", true);
         GetComponent<Collider2D>().enabled = false;
 
-        // Здесь скрипт оружия отключать
-        // Здесь скрипт контроллер отключать
-        Debug.Log($"EnemyHealthSystem: Противник: {name} погиб. Скрипты (здесь скрипты дописать) отключены."); 
+        enemyWeaponSystem.enabled = false;
+        enemyController.enabled = false;
+        Debug.Log($"EnemyHealthSystem: Противник: {name} погиб. Скрипты {enemyWeaponSystem}(здесь скрипты дописать) отключены."); 
     }
 }

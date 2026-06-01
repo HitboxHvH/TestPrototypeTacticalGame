@@ -57,7 +57,7 @@ public class PlayerHealthSystem : MonoBehaviour
         if (currentHealth > 0 && enterDamage < currentHealth)
         {
             currentHealth -= enterDamage;
-            //audioSource.PlayOneShot(damageAudio);
+            audioSource.PlayOneShot(damageAudio);
             //To do: Позже добавить эффект крови при попадании
             Debug.Log($"PlayerHealthSystem: Игроку: {name} нанесен: -{enterDamage}% здоровья. Текущий уровень здоровья: {currentHealth}%.");
         }
@@ -71,7 +71,7 @@ public class PlayerHealthSystem : MonoBehaviour
     {
         isDead = true;
         currentHealth = 0;
-        //audioSource.PlayOneShot(deathAudio);
+        audioSource.PlayOneShot(deathAudio);
 
         legsSpriteRenderer.enabled = false;
         animator.SetBool("IsDead", true);
@@ -80,14 +80,5 @@ public class PlayerHealthSystem : MonoBehaviour
         playerWeaponSystem.enabled = false;
         playerController.enabled = false;
         Debug.Log($"PlayerHealthSystem: Игрок: {name} погиб. Скрипты {playerWeaponSystem},{playerController} отключены.");
-    }
-
-
-    void OnCollisionEnter2D(Collision2D collision) // Тест для проверки (потом убрать)
-    {
-        if (collision.gameObject.CompareTag("Enemy"))
-        {
-            DamageUpdate(100f);
-        }
     }
 }

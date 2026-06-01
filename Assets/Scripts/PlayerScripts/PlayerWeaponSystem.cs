@@ -17,13 +17,12 @@ public class PlayerWeaponSystem : MonoBehaviour
     public float spreadAngle; 
 
     [Tooltip("Таймер задержки между выстрелами (в секундах)")]
-    public float shotTimer; // Таймер можно сделать приватным
+    public float shotTimer; 
     [Tooltip("Задержка между выстрелами (в секундах)")]
-    public float startShotTime; // Это можно назвать просто ShotTime/шоткулдаун
-    [Tooltip("Точка выстрела пули")] 
-    public Transform shotDir; 
+    public float startShotTime; 
     [Tooltip("Смещение точки выстрела")]
     public float offset;
+    private Transform shotDir;
 
     [Tooltip("Префаб вспышки от выстрела")]
     public GameObject flashShotPrefab;
@@ -43,9 +42,9 @@ public class PlayerWeaponSystem : MonoBehaviour
     public int maxAmmo = 150;
 
     [Tooltip("Таймер перезарядки (в секундах)")]
-    public float reloadTimer; // Таймер можно сделать приватным
+    public float reloadTimer; 
     [Tooltip("Время перезарядки (в секундах)")]
-    public float startReloadTime; // А это можно назвать просто ReloadTime
+    public float startReloadTime; 
     private bool isReloading = false;
 
     [Tooltip("Префаб магазина (полу-пустой)")]
@@ -56,7 +55,7 @@ public class PlayerWeaponSystem : MonoBehaviour
     
     [Header("Настройки отображения:")]
     [Tooltip("Обычный спрайт игрока")]
-    public Sprite defaultPlayerSprite; 
+    public Sprite defaultPlayerSprite; // Лучше через анимацию
     [Tooltip("Спрайт при стрельбе игрока")]
     public Sprite shotPlayerSprite; // Сделать потом анимацию 
     private SpriteRenderer spriteRenderer;
@@ -73,7 +72,7 @@ public class PlayerWeaponSystem : MonoBehaviour
 
     void Start()
     {   
-        if (shotDir == null) shotDir = transform.Find("ShotDir");
+        shotDir = transform.Find("ShotDir");
         spriteRenderer = GetComponent<SpriteRenderer>();
         animator = GetComponent<Animator>();
         audioSource = GetComponent<AudioSource>();
