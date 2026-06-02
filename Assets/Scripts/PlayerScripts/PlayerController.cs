@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class PlayerMovement : MonoBehaviour
+public class PlayerController : MonoBehaviour
 {   
     /* Hitbox:
     Система управление игрока пока временно в будующем будет система управления приказами  
@@ -12,37 +12,42 @@ public class PlayerMovement : MonoBehaviour
     public float speed = 5f;
     private Vector2 moveDirection;
     private Rigidbody2D rb2D;
-    private Animator animator;
+    private Animator legsAnimator; // Потом лучше вынести в отдельный блокк или на край в блок звука
 
 
     [Header("Настройки звука:")]
     [Tooltip("Звук ходьбы")]
     public AudioClip walkAudio;
-    private AudioSource audioSource;
+    private AudioSource legsAudioSource;
+
 
 
     void Start()
     {
         rb2D = GetComponent<Rigidbody2D>();
-        animator = transform.Find("Legs").GetComponent<Animator>();
-        audioSource = GetComponent<AudioSource>();
+        legsAnimator = transform.Find("Legs").GetComponent<Animator>();
+        legsAudioSource = transform.Find("Legs").GetComponent<AudioSource>();
     }
 
 
     void Update()
     {
         moveDirection = InputSystem.actions["Move"].ReadValue<Vector2>();
-        if (animator != null) animator.SetBool("IsWalking", moveDirection.magnitude > 0);
-
+        legsAnimator.SetBool("IsWalking", moveDirection.magnitude > 0);
+    
         if (moveDirection.magnitude > 0)
         {
-            if (!audioSource.isPlaying) audioSource.PlayOneShot(walkAudio);
+            if (!legsAudioSource.isPlaying)
+            {
+                legsAudioSource.PlayOneShot(walkAudio);
+            }
         }
         else
         {
-            audioSource.Stop(); // Баг со звуком офается звук не только ходьбы
+            legsAudioSource.Stop();
         }
     }
+
 
     void FixedUpdate()
     {

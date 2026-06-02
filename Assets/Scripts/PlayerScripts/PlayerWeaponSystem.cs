@@ -19,11 +19,10 @@ public class PlayerWeaponSystem : MonoBehaviour
     [Tooltip("Таймер задержки между выстрелами (в секундах)")]
     public float shotTimer; 
     [Tooltip("Задержка между выстрелами (в секундах)")]
-    public float startShotTime;
-    [Tooltip("Точка выстрела пули")] 
-    public Transform shotDir; 
+    public float startShotTime; 
     [Tooltip("Смещение точки выстрела")]
     public float offset;
+    private Transform shotDir;
 
     [Tooltip("Префаб вспышки от выстрела")]
     public GameObject flashShotPrefab;
@@ -31,6 +30,7 @@ public class PlayerWeaponSystem : MonoBehaviour
     public GameObject bulletPrefab; 
     [Tooltip("Префаб боеприпаса (для сброса)")]
     public GameObject ammoPrefab;
+
 
     [Header("Настройки перезарядки:")]
     [Tooltip("Текушие боеприпасы в магазине")]
@@ -43,9 +43,9 @@ public class PlayerWeaponSystem : MonoBehaviour
     public int maxAmmo = 150;
 
     [Tooltip("Таймер перезарядки (в секундах)")]
-    public float reloadTimer;
+    public float reloadTimer; 
     [Tooltip("Время перезарядки (в секундах)")]
-    public float startReloadTime;
+    public float startReloadTime; 
     private bool isReloading = false;
 
     [Tooltip("Префаб магазина (полу-пустой)")]
@@ -56,7 +56,7 @@ public class PlayerWeaponSystem : MonoBehaviour
     
     [Header("Настройки отображения:")]
     [Tooltip("Обычный спрайт игрока")]
-    public Sprite defaultPlayerSprite; 
+    public Sprite defaultPlayerSprite; // Лучше через анимацию
     [Tooltip("Спрайт при стрельбе игрока")]
     public Sprite shotPlayerSprite; // Сделать потом анимацию 
     private SpriteRenderer spriteRenderer;
@@ -73,7 +73,8 @@ public class PlayerWeaponSystem : MonoBehaviour
 
     void Start()
     {   
-        if (shotDir == null) shotDir = transform.Find("ShotDir");
+        // To do: Перекопать систему оружия она не совсем подходит под данный тип игры
+        shotDir = transform.Find("ShotDir");
         spriteRenderer = GetComponent<SpriteRenderer>();
         animator = GetComponent<Animator>();
         audioSource = GetComponent<AudioSource>();
@@ -138,7 +139,7 @@ public class PlayerWeaponSystem : MonoBehaviour
 
         GameObject flashShotObject = Instantiate(flashShotPrefab, shotDir.position, shotDir.rotation);
         flashShotObject.transform.SetParent(shotDir);
-        Destroy(flashShotObject, 0.1f);
+        Destroy(flashShotObject, 0.1f); // Тут могут быть проблемы
 
         //spriteRenderer.sprite = defaultPlayerSprite; // (Test)
         shotTimer = startShotTime; 

@@ -10,10 +10,10 @@ GameObject:
   m_Component:
   - component: {fileID: 4865909422220033011}
   - component: {fileID: 3652621043522806964}
-  - component: {fileID: 5752994032640987097}
+  - component: {fileID: -7167169526806943733}
   - component: {fileID: 4124807026651934517}
   m_Layer: 0
-  m_Name: PistolBullet
+  m_Name: EnemyPistolBullet
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -93,7 +93,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!114 &5752994032640987097
+--- !u!114 &-7167169526806943733
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -102,14 +102,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 5368483843708479877}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 852ca54f03da09d40944b85548d9904a, type: 3}
+  m_Script: {fileID: 11500000, guid: 7f68ef87ef71650429aa93b9a83c9e4f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerBulletSystem
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyBulletSystem
   moveDirection: {x: 0, y: 0}
   speed: 5
   bulletDamage: 33
   destroyTime: 2
-  bulletPassMode: 0
 --- !u!61 &4124807026651934517
 BoxCollider2D:
   m_ObjectHideFlags: 0

@@ -1,7 +1,4 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Tilemaps;
 
 public class PlayerBulletSystem : MonoBehaviour
 {       
@@ -49,15 +46,14 @@ public class PlayerBulletSystem : MonoBehaviour
     {           
         if (other.CompareTag("Enemy"))
         {   
-            other.gameObject.GetComponent<EnemyHealthSystem>().DamageUpdate(bulletDamage); // Потом как противник появится вернуть
+            other.gameObject.GetComponent<EnemyHealthSystem>().DamageUpdate(bulletDamage);
             
             if (bulletPassMode == false)
             {   
                 DestroyBullet();           
             }
-        }    
-       
-        if (other.CompareTag("Wall"))
+        }
+        else if (other.CompareTag("Wall"))
         {   
             DestroyBullet();
         }   

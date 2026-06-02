@@ -1,4 +1,3 @@
-using NUnit.Framework;
 using UnityEngine;
 
 public class EnemyHealthSystem : MonoBehaviour
@@ -10,28 +9,33 @@ public class EnemyHealthSystem : MonoBehaviour
     */    
 
     [Header("Настройки здоровья:")]
-    [Tooltip("Текущий уровень здоровья противника")]
+    [Tooltip("Текущий уровень здоровья")]
     public float currentHealth = 100f; 
     private float maxHealth = 100f;
     private bool isDead = false;
 
 
-    //[Header("Настройки отображения:")]
-    // Добавить анимацию смерти противника
-    private SpriteRenderer spriteRenderer;
+    private Animator animator;
+    private SpriteRenderer legsSpriteRenderer;
+    private EnemyWeaponSystem enemyWeaponSystem;
+    private EnemyController enemyController;
+
 
     [Header("Настройки звука:")]
     [Tooltip("Звук потери здоровья")]
-    public AudioClip damageAudio; // Лучше потом damageSound/lossHealthSound
+    public AudioClip damageAudio;
     [Tooltip("Звук смерти")]
-    public AudioClip deathAudio; // Лучше потом deathSound
+    public AudioClip deathAudio;
     private AudioSource audioSource;
 
 
 
     void Start()
     {   
-        spriteRenderer = GetComponent<SpriteRenderer>();
+        animator = GetComponent<Animator>();
+        legsSpriteRenderer = transform.Find("Legs").GetComponent<SpriteRenderer>();
+        enemyWeaponSystem = GetComponent<EnemyWeaponSystem>();
+        enemyController = GetComponent<EnemyController>();
         audioSource = GetComponent<AudioSource>();
     }
 
@@ -44,31 +48,35 @@ public class EnemyHealthSystem : MonoBehaviour
         }
     }
 
-    public void DamageUpdate(float enterDamage)
+    public void DamageUpdate(float enterDamage) 
     {
         if (isDead == true) return;
 
-        if (currentHealth > 0)
+        if (currentHealth > 0 && enterDamage < currentHealth)
         {
             currentHealth -= enterDamage;
-            //audioSource.PlayOneShot(damageAudio);
-            Debug.Log($"EnemyHealthSystem: -{enterDamage}% здоровья. Текущий уровень здоровья: {currentHealth}%.");
+            audioSource.PlayOneShot(damageAudio);
+            //To do: Позже добавить эффект крови при попадании
+            Debug.Log($"PlayerHealthSystem: Противнику: {name} нанесен: -{enterDamage}% здоровья. Текущий уровень здоровья: {currentHealth}%.");
         }
-        else // Проблема с регистрацией урона надо либо в отдельный if отложить либо что то еще поменять
+        else 
         {
             DeathUpdate();
         }
     }
 
-    void DeathUpdate() // Потом можно будет добавить метод нокдауна типо не умер но и не живой
+    void DeathUpdate() // Потом можно будет добавить метод нокдауна типо не умер но и не живой // To do: Потом обьеденить 2 аниматора в 1 для более понятного управления анимациями
     {
         isDead = true;
         currentHealth = 0;
-        //audioSource.PlayOneShot(deathAudio);
+        audioSource.PlayOneShot(deathAudio);
 
+        legsSpriteRenderer.enabled = false;
+        animator.SetBool("IsDead", true);
         GetComponent<Collider2D>().enabled = false;
-        spriteRenderer.enabled = false; // TEst
 
-        Debug.Log($"EnemyHealthSystem: Противник {name} умер."); // Доделать лог
+        enemyWeaponSystem.enabled = false;
+        enemyController.enabled = false;
+        Debug.Log($"EnemyHealthSystem: Противник: {name} погиб. Скрипты {enemyWeaponSystem}(здесь скрипты дописать) отключены."); 
     }
 }
