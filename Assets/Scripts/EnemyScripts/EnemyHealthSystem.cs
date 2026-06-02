@@ -16,7 +16,7 @@ public class EnemyHealthSystem : MonoBehaviour
 
 
     private Animator animator;
-    private SpriteRenderer legsSpriteRenderer;
+    private Transform enemyLegs;
     private EnemyWeaponSystem enemyWeaponSystem;
     private EnemyController enemyController;
 
@@ -33,7 +33,7 @@ public class EnemyHealthSystem : MonoBehaviour
     void Start()
     {   
         animator = GetComponent<Animator>();
-        legsSpriteRenderer = transform.Find("Legs").GetComponent<SpriteRenderer>();
+        enemyLegs = transform.Find("Legs");
         enemyWeaponSystem = GetComponent<EnemyWeaponSystem>();
         enemyController = GetComponent<EnemyController>();
         audioSource = GetComponent<AudioSource>();
@@ -71,7 +71,7 @@ public class EnemyHealthSystem : MonoBehaviour
         currentHealth = 0;
         audioSource.PlayOneShot(deathAudio);
 
-        legsSpriteRenderer.enabled = false;
+        enemyLegs.gameObject.SetActive(false);
         animator.SetBool("IsDead", true);
         GetComponent<Collider2D>().enabled = false;
 

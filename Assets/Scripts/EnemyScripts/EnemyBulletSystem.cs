@@ -16,7 +16,8 @@ public class EnemyBulletSystem : MonoBehaviour
 
 
     void Start()
-    {
+    {   
+        // To do: Добавить доп логирование с каким обьектом столкнулась пуля
         Invoke("DestroyBullet", destroyTime);
     }
 
@@ -34,7 +35,7 @@ public class EnemyBulletSystem : MonoBehaviour
     }
 
 
-    void OnTriggerEnter2D(Collider2D other)
+    void OnTriggerEnter2D(Collider2D other) 
     {
         if (other.CompareTag("Player"))
         {
