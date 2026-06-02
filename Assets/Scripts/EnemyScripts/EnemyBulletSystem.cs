@@ -4,7 +4,8 @@ using UnityEngine;
 public class EnemyBulletSystem : MonoBehaviour
 {   
     [Header("Настройки пули:")]
-    // MoveDir добавить
+    [Tooltip("Направление пули")]
+    public Vector2 moveDirection; // Потом сделать private
     [Tooltip("Скорость пули")]
     public float speed;
     [Tooltip("Урон пули")]
@@ -22,7 +23,7 @@ public class EnemyBulletSystem : MonoBehaviour
 
     void Update()
     {
-        transform.Translate(Vector2.right * speed * Time.deltaTime);
+        transform.Translate(moveDirection * speed * Time.deltaTime, Space.World);
     }
 
 

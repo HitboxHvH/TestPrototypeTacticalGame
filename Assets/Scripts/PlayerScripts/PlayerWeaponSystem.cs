@@ -31,6 +31,7 @@ public class PlayerWeaponSystem : MonoBehaviour
     [Tooltip("Префаб боеприпаса (для сброса)")]
     public GameObject ammoPrefab;
 
+
     [Header("Настройки перезарядки:")]
     [Tooltip("Текушие боеприпасы в магазине")]
     public int currentAmmo = 30;
@@ -72,6 +73,7 @@ public class PlayerWeaponSystem : MonoBehaviour
 
     void Start()
     {   
+        // To do: Перекопать систему оружия она не совсем подходит под данный тип игры
         shotDir = transform.Find("ShotDir");
         spriteRenderer = GetComponent<SpriteRenderer>();
         animator = GetComponent<Animator>();
@@ -137,7 +139,7 @@ public class PlayerWeaponSystem : MonoBehaviour
 
         GameObject flashShotObject = Instantiate(flashShotPrefab, shotDir.position, shotDir.rotation);
         flashShotObject.transform.SetParent(shotDir);
-        Destroy(flashShotObject, 0.1f);
+        Destroy(flashShotObject, 0.1f); // Тут могут быть проблемы
 
         //spriteRenderer.sprite = defaultPlayerSprite; // (Test)
         shotTimer = startShotTime; 
