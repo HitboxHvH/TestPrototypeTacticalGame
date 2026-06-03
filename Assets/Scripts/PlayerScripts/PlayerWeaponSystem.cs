@@ -1,6 +1,4 @@
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class PlayerWeaponSystem : MonoBehaviour
 {
@@ -17,13 +15,11 @@ public class PlayerWeaponSystem : MonoBehaviour
     [Tooltip("Разброс оружия")]
     public float weaponSpread; 
 
-    // ##################################################
     [Tooltip("Максимальная дистанция выстрела")]
     public float maxShotDistance;
     private PlayerVisionSystem playerVisionSystem; 
     private Vector2 weaponDirection;
     private RaycastHit2D weaponRaycast;
-    // ##################################################
 
     [Tooltip("Задержка между выстрелами")]
     public float shotTime;
@@ -63,9 +59,7 @@ public class PlayerWeaponSystem : MonoBehaviour
 
     void Start()
     {   
-        // ###############################################################
-        playerVisionSystem = GetComponent<PlayerVisionSystem>(); // Test
-        // ###############################################################
+        playerVisionSystem = GetComponent<PlayerVisionSystem>();
         shotDir = transform.Find("ShotDir");
         currentAmmo = magazineSize;
         audioSource = GetComponent<AudioSource>();
@@ -74,21 +68,13 @@ public class PlayerWeaponSystem : MonoBehaviour
 
     void Update()
     {   
-        // Можно вынести в блок ниже я думаю смысла нету это все отрисовывать каждый кадр
-        weaponRaycast = Physics2D.Raycast(shotDir.position, weaponDirection, maxShotDistance); //To do: потом выделение в гизмос сделать стоит
-
-        //Vector3 difference = Camera.main.ScreenToWorldPoint(new Vector3(Mouse.current.position.value.x, Mouse.current.position.value.y, 0)) - transform.position;
-        //float rotateZ = Mathf.Atan2(difference.y, difference.x) * Mathf.Rad2Deg;
-        //transform.rotation = Quaternion.Euler(0f, 0f, rotateZ + 90);
-
-        //###################################################################
         if (playerVisionSystem.nearestTarget != null)
         {   
             // To do: Доработать систему (позже систему приказов надо добавить)
             weaponDirection = playerVisionSystem.nearestTarget.position - transform.position;
+            weaponRaycast = Physics2D.Raycast(shotDir.position, weaponDirection, maxShotDistance); //To do: потом выделение в гизмос сделать стоит
             transform.up = -weaponDirection;
         }
-        //###################################################################
 
 
         if (shotTimer <= 0)
@@ -103,6 +89,7 @@ public class PlayerWeaponSystem : MonoBehaviour
         {
             shotTimer -= Time.deltaTime; 
         }
+
 
         if (reloadTimer <= 0)
         {   

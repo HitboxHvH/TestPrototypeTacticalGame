@@ -9302,7 +9302,7 @@ GameObject:
   m_Component:
   - component: {fileID: 503188893}
   - component: {fileID: 503188894}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: BTR_Tower_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10771,7 +10771,7 @@ GameObject:
   - component: {fileID: 1008663280}
   - component: {fileID: 1008663282}
   - component: {fileID: 1008663283}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: BTR
   m_TagString: Wall
   m_Icon: {fileID: 0}

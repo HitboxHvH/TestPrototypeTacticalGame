@@ -11,46 +11,52 @@ public class PlayerVisionSystem : MonoBehaviour
     public float fieldOfView = 90f;
     [Tooltip("Радиус обнаружения")]
     public float detectionRadius = 10f;
-
-    //###################################
     [Tooltip("Ближайщая цель")]
     public Transform nearestTarget;
-    public bool enemyDetected = false;
+    private LayerMask wallLayer;
 
+
+
+    void Start()
+    {
+        wallLayer = LayerMask.GetMask("Wall");
+    }
 
 
     void Update()
-    {
+    {   
+        /*To do(не срочно): 
+        На будущее сделать систему обнаружения более честной,
+        допустим спотнул противника и пока ты его не убил на другого не переводишься
+        */
+
         FindNearestTarget();
-        enemyDetected = nearestTarget != null;
     }
+
 
     void FindNearestTarget()
     {
         nearestTarget = null; 
         float nearestDistance = Mathf.Infinity;
-        Collider2D[] allHits = Physics2D.OverlapCircleAll(transform.position, detectionRadius); 
+        Collider2D[] allHitColliders = Physics2D.OverlapCircleAll(transform.position, detectionRadius); 
 
-        //To do: Тут вопросы еще остались
-        foreach (Collider2D hit in allHits)
+        foreach (Collider2D hitCollider in allHitColliders)
         {
-            if (!hit.CompareTag("Enemy")) continue;
+            if (!hitCollider.CompareTag("Enemy")) continue;
 
-            Vector2 directionToTarget = (hit.transform.position - transform.position).normalized;
+            Vector2 directionToTarget = (hitCollider.transform.position - transform.position).normalized;
             float angle = Vector2.Angle(-transform.up, directionToTarget);
 
             if (angle < fieldOfView / 2)
             {
-                float distance = Vector2.Distance(transform.position, hit.transform.position);
-
-                // Проверка стен (кривая) (Есть предположение что сначала надо делать проверку на стену а потом только на противника)
-                RaycastHit2D wall = Physics2D.Raycast(transform.position, directionToTarget, distance);
-                if (wall.collider != null && wall.collider.CompareTag("Wall")) continue;
+                float distance = Vector2.Distance(transform.position, hitCollider.transform.position);
+                RaycastHit2D wall = Physics2D.Raycast(transform.position, directionToTarget, distance, wallLayer);
+                if (wall.collider != null) continue;
 
                 if (distance < nearestDistance)
                 {
                     nearestDistance = distance;
-                    nearestTarget = hit.transform;
+                    nearestTarget = hitCollider.transform;
                 }
             }
         }
