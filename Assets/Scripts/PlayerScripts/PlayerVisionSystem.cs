@@ -1,44 +1,56 @@
 using UnityEngine;
 
-public class EnemyVisionSystem : MonoBehaviour
-{
+public class PlayerVisionSystem : MonoBehaviour
+{   
+    /* Hitbox:
+    Система поля видимости игрока
+    */
+
     [Header("Настройки поля зрения:")]
-    [Tooltip("Радиус обнаружения")]
-    public float detectionRadius = 10f;
     [Tooltip("Угол поля зрения")]
     public float fieldOfView = 90f;
-    [Tooltip("Слой игрока")]
-    public LayerMask playerLayer;
-    [Tooltip("Слой стен")]
-    public LayerMask wallLayer;
+    [Tooltip("Радиус обнаружения")]
+    public float detectionRadius = 10f;
 
-    private Transform player;
-    public bool playerDetected = false;
+    public Transform nearestTarget;
+    public bool enemyDetected = false;
 
-    void Start()
-    {   
-        // To do: Скрипт нейрушный надо будет переписывать
-        player = GameObject.FindGameObjectWithTag("Enemy").transform;
-    }
 
     void Update()
     {
-        playerDetected = CheckVision();
+        FindNearestTarget();
+        enemyDetected = nearestTarget != null;
     }
 
-    bool CheckVision()
+    void FindNearestTarget()
     {
-        float distance = Vector2.Distance(transform.position, player.position);
-        if (distance > detectionRadius) return false;
+        nearestTarget = null;
+        float nearestDistance = Mathf.Infinity;
 
-        Vector2 directionToPlayer = (player.position - transform.position).normalized;
-        float angle = Vector2.Angle(-transform.up, directionToPlayer);
-        if (angle > fieldOfView / 2) return false;
+        Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, detectionRadius); // Лишний массив
 
-        RaycastHit2D hit = Physics2D.Raycast(transform.position, directionToPlayer, distance);
-        if (hit.collider != null && !hit.collider.CompareTag("Enemy")) return false;
+        foreach (Collider2D hit in hits)
+        {
+            if (!hit.CompareTag("Enemy")) continue;
 
-        return true;
+            Vector2 directionToTarget = (hit.transform.position - transform.position).normalized;
+            float angle = Vector2.Angle(-transform.up, directionToTarget);
+
+            if (angle < fieldOfView / 2)
+            {
+                float distance = Vector2.Distance(transform.position, hit.transform.position);
+
+                // Проверка стен (кривая) (Есть предположение что сначала надо делать проверку на стену а потом только на противника)
+                RaycastHit2D wall = Physics2D.Raycast(transform.position, directionToTarget, distance);
+                if (wall.collider != null && wall.collider.CompareTag("Wall")) continue;
+
+                if (distance < nearestDistance)
+                {
+                    nearestDistance = distance;
+                    nearestTarget = hit.transform;
+                }
+            }
+        }
     }
 
     void OnDrawGizmos()

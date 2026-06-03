@@ -1,8 +1,13 @@
-using UnityEditor.EditorTools;
 using UnityEngine;
 
 public class EnemyBulletSystem : MonoBehaviour
 {   
+    /* Hitbox:
+    Система управления поведением пули противника с физикой перемещения,
+    включает обработку столкновений с обьектами/тайлмапами,
+    автоматическое удаление при столкновении или по истечению времени
+    */
+
     [Header("Настройки пули:")]
     [Tooltip("Направление пули")]
     public Vector2 moveDirection; // Потом сделать private

@@ -1,4 +1,3 @@
-using UnityEditor.EditorTools;
 using UnityEngine;
 
 public class EnemyWeaponSystem : MonoBehaviour
@@ -22,7 +21,7 @@ public class EnemyWeaponSystem : MonoBehaviour
     private RaycastHit2D weaponRaycast;
  
     [Tooltip("Задержка между выстрелами")]
-    public float shotTime; //To do: потом можно будет переименовать
+    public float shotTime; 
     private float shotTimer;
     private Transform shotDir;
 
@@ -81,8 +80,9 @@ public class EnemyWeaponSystem : MonoBehaviour
         if (shotTimer <= 0)
         {
             if (currentAmmo > 0 && weaponRaycast.collider != null && weaponRaycast.collider.CompareTag("Player") && isReloading == false) 
-            {
-                ShotBullet(); 
+            {   
+                // To do: Лучше сделать стрельбу через рейкаст а не через GameObject
+                //ShotBullet(); 
             }
         }
         else

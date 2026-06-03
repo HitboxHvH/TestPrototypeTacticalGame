@@ -9,7 +9,7 @@ public class PlayerController : MonoBehaviour
 
     [Header("Настройки передвижения:")]
     [Tooltip("Скорость передвижения")]
-    public float speed = 5f;
+    public float speed = 5f; //To do: В идеале нужно привязывать скорость анимации хоодьбы к скорости движения
     private Vector2 moveDirection;
     private Rigidbody2D rb2D;
     private Animator legsAnimator; // Потом лучше вынести в отдельный блокк или на край в блок звука

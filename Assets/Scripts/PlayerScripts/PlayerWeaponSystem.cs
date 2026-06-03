@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -17,7 +18,7 @@ public class PlayerWeaponSystem : MonoBehaviour
     public float weaponSpread; 
 
     [Tooltip("Задержка между выстрелами")]
-    public float shotTime; //To do: потом можно будет переименовать
+    public float shotTime;
     private float shotTimer;
     private Transform shotDir;
 
@@ -51,9 +52,17 @@ public class PlayerWeaponSystem : MonoBehaviour
     private AudioSource audioSource;
 
 
+    // Блок наведения на противника
+    private PlayerVisionSystem playerVisionSystem;
+    private Vector2 weaponDirection;
+
+
 
     void Start()
     {   
+        // ###############################################################
+        playerVisionSystem = GetComponent<PlayerVisionSystem>(); // Test
+        // ###############################################################
         shotDir = transform.Find("ShotDir");
         currentAmmo = magazineSize;
         audioSource = GetComponent<AudioSource>();
@@ -62,15 +71,26 @@ public class PlayerWeaponSystem : MonoBehaviour
 
     void Update()
     {
-        Vector3 difference = Camera.main.ScreenToWorldPoint(new Vector3(Mouse.current.position.value.x, Mouse.current.position.value.y, 0)) - transform.position;
-        float rotateZ = Mathf.Atan2(difference.y, difference.x) * Mathf.Rad2Deg;
-        transform.rotation = Quaternion.Euler(0f, 0f, rotateZ + 90);
+        //Vector3 difference = Camera.main.ScreenToWorldPoint(new Vector3(Mouse.current.position.value.x, Mouse.current.position.value.y, 0)) - transform.position;
+        //float rotateZ = Mathf.Atan2(difference.y, difference.x) * Mathf.Rad2Deg;
+        //transform.rotation = Quaternion.Euler(0f, 0f, rotateZ + 90);
+
+        //###################################################################
+        if (playerVisionSystem.nearestTarget != null)
+        {   
+            // To do: Доработать систему (позже систему приказов надо добавить)
+            weaponDirection = playerVisionSystem.nearestTarget.position - transform.position;
+            transform.up = -weaponDirection;
+        }
+        //###################################################################
+
 
         // To do: Сделать стрельбу автоматической через поле зрения
         if (shotTimer <= 0)
         {
             if (Mouse.current.leftButton.isPressed && currentAmmo > 0 && isReloading == false)
             {   
+                // To do: Лучше сделать стрельбу через рейкаст а не через GameObject
                 ShotBullet();
             }
         }
