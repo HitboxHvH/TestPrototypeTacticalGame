@@ -31,6 +31,7 @@ public class PlayerVisionSystem : MonoBehaviour
         float nearestDistance = Mathf.Infinity;
         Collider2D[] allHits = Physics2D.OverlapCircleAll(transform.position, detectionRadius); 
 
+        //To do: Тут вопросы еще остались
         foreach (Collider2D hit in allHits)
         {
             if (!hit.CompareTag("Enemy")) continue;
