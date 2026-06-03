@@ -22,9 +22,10 @@ public class PlayerBulletSystem : MonoBehaviour
     public bool bulletPassMode; 
     
 
-    
+
     void Start()
-    {   
+    {       
+        // To do: Добавить доп логирование с каким обьектом столкнулась пуля
         Invoke("DestroyBullet", destroyTime); 
     }
 
@@ -42,7 +43,7 @@ public class PlayerBulletSystem : MonoBehaviour
     }
 
 
-    void OnTriggerEnter2D(Collider2D other)
+    void OnTriggerEnter2D(Collider2D other) 
     {           
         if (other.CompareTag("Enemy"))
         {   

@@ -40,8 +40,17 @@ TagManager:
   - 
   - 
   m_SortingLayers:
+  - name: Ground1
+    uniqueID: 563345087
+    locked: 0
+  - name: Ground2
+    uniqueID: 2073968793
+    locked: 0
   - name: Default
     uniqueID: 0
+    locked: 0
+  - name: Wall
+    uniqueID: 258865393
     locked: 0
   m_RenderingLayers:
   - Default

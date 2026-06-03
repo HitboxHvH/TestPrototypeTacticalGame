@@ -2,6 +2,12 @@ using UnityEngine;
 
 public class EnemyBulletSystem : MonoBehaviour
 {   
+    /* Hitbox:
+    Система управления поведением пули противника с физикой перемещения,
+    включает обработку столкновений с обьектами/тайлмапами,
+    автоматическое удаление при столкновении или по истечению времени
+    */
+
     [Header("Настройки пули:")]
     [Tooltip("Направление пули")]
     public Vector2 moveDirection; // Потом сделать private
@@ -15,7 +21,8 @@ public class EnemyBulletSystem : MonoBehaviour
 
 
     void Start()
-    {
+    {   
+        // To do: Добавить доп логирование с каким обьектом столкнулась пуля
         Invoke("DestroyBullet", destroyTime);
     }
 
@@ -33,7 +40,7 @@ public class EnemyBulletSystem : MonoBehaviour
     }
 
 
-    void OnTriggerEnter2D(Collider2D other)
+    void OnTriggerEnter2D(Collider2D other) 
     {
         if (other.CompareTag("Player"))
         {

@@ -10,14 +10,14 @@ public class PlayerHealthSystem : MonoBehaviour
 
     [Header("Настройки здоровья:")]
     [Tooltip("Текущий уровень здоровья")]
-    public float currentHealth = 100; 
+    public float currentHealth = 100; //To do: в теор можно сделать приватной так как нету смысла вручную выставлять все
     private float maxHealth = 100; 
     private bool isDead = false;
     //private PlayerArmorSystem playerArmorSystem; // Потом добавить 
 
 
     private Animator animator;
-    private SpriteRenderer legsSpriteRenderer; 
+    private Transform playerLegs;
     private PlayerWeaponSystem playerWeaponSystem;
     private PlayerController playerController;
 
@@ -34,7 +34,7 @@ public class PlayerHealthSystem : MonoBehaviour
     void Start()
     {   
         animator = GetComponent<Animator>();
-        legsSpriteRenderer = transform.Find("Legs").GetComponent<SpriteRenderer>();
+        playerLegs = transform.Find("Legs");
         playerWeaponSystem = GetComponent<PlayerWeaponSystem>();
         playerController = GetComponent<PlayerController>();
         audioSource = GetComponent<AudioSource>();
@@ -59,7 +59,7 @@ public class PlayerHealthSystem : MonoBehaviour
             currentHealth -= enterDamage;
             audioSource.PlayOneShot(damageAudio);
             //To do: Позже добавить эффект крови при попадании
-            Debug.Log($"PlayerHealthSystem: Игроку: {name} нанесен: -{enterDamage}% здоровья. Текущий уровень здоровья: {currentHealth}%.");
+            Debug.Log($"PlayerHealthSystem: Игроку {name} нанесен: -{enterDamage}% здоровья. Текущий уровень здоровья: {currentHealth}%.");
         }
         else 
         {
@@ -73,12 +73,12 @@ public class PlayerHealthSystem : MonoBehaviour
         currentHealth = 0;
         audioSource.PlayOneShot(deathAudio);
 
-        legsSpriteRenderer.enabled = false;
+        playerLegs.gameObject.SetActive(false);
         animator.SetBool("IsDead", true);
         GetComponent<Collider2D>().enabled = false;
         
         playerWeaponSystem.enabled = false;
         playerController.enabled = false;
-        Debug.Log($"PlayerHealthSystem: Игрок: {name} погиб. Скрипты {playerWeaponSystem},{playerController} отключены.");
+        Debug.Log($"PlayerHealthSystem: Игрок {name} погиб. Скрипты {playerWeaponSystem},{playerController} отключены.");
     }
 }
