@@ -9968,12 +9968,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerWeaponSystemTest
   bulletCount: 1
-  weaponSpread: 0
+  weaponSpread: 7
+  maxShotDistance: 10
   shotTime: 1
   flashShotPrefab: {fileID: 6153963953017786377, guid: 3513f3eac377f2847880c3ad0aaa214c, type: 3}
   bulletPrefab: {fileID: 5368483843708479877, guid: e1ee15246cbd0b6429889b161511836d, type: 3}
   dropAmmoPrefab: {fileID: 0}
-  magazineSize: 30
+  magazineSize: 4
   reloadTime: 1
   dropMagazinePrefab: {fileID: 0}
   shotAudio: {fileID: 8300000, guid: bac9243fbe5f5bc4a8a895dcd3d80182, type: 3}

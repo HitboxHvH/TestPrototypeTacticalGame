@@ -17,6 +17,14 @@ public class PlayerWeaponSystem : MonoBehaviour
     [Tooltip("Разброс оружия")]
     public float weaponSpread; 
 
+    // ##################################################
+    [Tooltip("Максимальная дистанция выстрела")]
+    public float maxShotDistance;
+    private PlayerVisionSystem playerVisionSystem; 
+    private Vector2 weaponDirection;
+    private RaycastHit2D weaponRaycast;
+    // ##################################################
+
     [Tooltip("Задержка между выстрелами")]
     public float shotTime;
     private float shotTimer;
@@ -52,11 +60,6 @@ public class PlayerWeaponSystem : MonoBehaviour
     private AudioSource audioSource;
 
 
-    // Блок наведения на противника
-    private PlayerVisionSystem playerVisionSystem;
-    private Vector2 weaponDirection;
-
-
 
     void Start()
     {   
@@ -70,7 +73,10 @@ public class PlayerWeaponSystem : MonoBehaviour
 
 
     void Update()
-    {
+    {   
+        // Можно вынести в блок ниже я думаю смысла нету это все отрисовывать каждый кадр
+        weaponRaycast = Physics2D.Raycast(shotDir.position, weaponDirection, maxShotDistance); //To do: потом выделение в гизмос сделать стоит
+
         //Vector3 difference = Camera.main.ScreenToWorldPoint(new Vector3(Mouse.current.position.value.x, Mouse.current.position.value.y, 0)) - transform.position;
         //float rotateZ = Mathf.Atan2(difference.y, difference.x) * Mathf.Rad2Deg;
         //transform.rotation = Quaternion.Euler(0f, 0f, rotateZ + 90);
@@ -85,36 +91,32 @@ public class PlayerWeaponSystem : MonoBehaviour
         //###################################################################
 
 
-        // To do: Сделать стрельбу автоматической через поле зрения
         if (shotTimer <= 0)
         {
-            if (Mouse.current.leftButton.isPressed && currentAmmo > 0 && isReloading == false)
+            if (currentAmmo > 0 && weaponRaycast.collider != null && weaponRaycast.collider.CompareTag("Enemy") && isReloading == false) 
             {   
                 // To do: Лучше сделать стрельбу через рейкаст а не через GameObject
-                ShotBullet();
+                ShotBullet(); 
             }
         }
         else
-        {   
-            shotTimer -= Time.deltaTime;
+        {
+            shotTimer -= Time.deltaTime; 
         }
 
         if (reloadTimer <= 0)
         {   
-            if (isReloading == true) isReloading = false; //To do: Костыль позже когда перезарядка будет через корутину вынести в нее
+            if (isReloading == true) isReloading = false; 
 
-            if (Mouse.current.leftButton.wasPressedThisFrame && currentAmmo <= 0 && shotTimer <= 0)  
-            {       
-                ReloadAmmo(); 
-            } 
-            else if (Keyboard.current.rKey.wasPressedThisFrame && currentAmmo < magazineSize) 
+            if  (currentAmmo <= 0)
             {   
+                //To do: Сделать перезарядку через корутину чтобы в начале флаг включался а в конце выключался дабы избежать костылей
                 ReloadAmmo();
             }
         }
         else
-        {   
-            reloadTimer -= Time.deltaTime; 
+        {
+            reloadTimer -= Time.deltaTime;
         }
     }
 
@@ -142,7 +144,7 @@ public class PlayerWeaponSystem : MonoBehaviour
         Debug.Log($"PlayerWeaponSystem: Игрок {name} выстрелил {bulletCount} пуль. Текущий обьем магазина: {currentAmmo}/{magazineSize}.");
     }
 
-    private void ReloadAmmo() //To do: Сделать перезарядку через корутину чтобы в начале флаг включался а в конце выключался дабы избежать костылей
+    private void ReloadAmmo() 
     {   
         isReloading = true; 
         currentAmmo = magazineSize;

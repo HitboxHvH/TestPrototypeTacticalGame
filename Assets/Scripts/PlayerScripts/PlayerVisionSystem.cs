@@ -7,13 +7,16 @@ public class PlayerVisionSystem : MonoBehaviour
     */
 
     [Header("Настройки поля зрения:")]
-    [Tooltip("Угол поля зрения")]
+    [Tooltip("Угол поля зрения (FOV)")]
     public float fieldOfView = 90f;
     [Tooltip("Радиус обнаружения")]
     public float detectionRadius = 10f;
 
+    //###################################
+    [Tooltip("Ближайщая цель")]
     public Transform nearestTarget;
     public bool enemyDetected = false;
+
 
 
     void Update()
@@ -24,12 +27,11 @@ public class PlayerVisionSystem : MonoBehaviour
 
     void FindNearestTarget()
     {
-        nearestTarget = null;
+        nearestTarget = null; 
         float nearestDistance = Mathf.Infinity;
+        Collider2D[] allHits = Physics2D.OverlapCircleAll(transform.position, detectionRadius); 
 
-        Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, detectionRadius); // Лишний массив
-
-        foreach (Collider2D hit in hits)
+        foreach (Collider2D hit in allHits)
         {
             if (!hit.CompareTag("Enemy")) continue;
 

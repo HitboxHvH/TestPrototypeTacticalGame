@@ -76,7 +76,7 @@ public class EnemyWeaponSystem : MonoBehaviour
         weaponRaycast = Physics2D.Raycast(shotDir.position, weaponDirection, maxShotDistance);
         transform.up = -weaponDirection;
 
-        // To do: Сделать стрельбу автоматической через поле зрения
+        // To do: Сделать стрельбу автоматической через поле зрения (сейчас просто привязка к 1 игроку)
         if (shotTimer <= 0)
         {
             if (currentAmmo > 0 && weaponRaycast.collider != null && weaponRaycast.collider.CompareTag("Player") && isReloading == false) 
