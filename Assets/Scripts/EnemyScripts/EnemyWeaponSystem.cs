@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class EnemyWeaponSystem : MonoBehaviour
@@ -17,12 +18,13 @@ public class EnemyWeaponSystem : MonoBehaviour
 
     [Tooltip("Максимальная дистанция выстрела")]
     public float maxShotDistance;
+    private EnemyVisionSystem enemyVisionSystem; // To do: Потом можно будет сделать просто 1 скрипт VisionSystem
     private Vector2 weaponDirection;
     private RaycastHit2D weaponRaycast;
  
     [Tooltip("Задержка между выстрелами")]
     public float shotTime; 
-    private float shotTimer;
+    private bool isShoting;
     private Transform shotDir;
 
     [Tooltip("Префаб вспышки от выстрела")]
@@ -38,17 +40,12 @@ public class EnemyWeaponSystem : MonoBehaviour
     public int magazineSize = 30;
     private int currentAmmo;
  
-    [Tooltip("Время перезарядки")]
+    [Tooltip("Время перезарядки")] //To do: Идея сделать полную и тактическую перезарядку.
     public float reloadTime; 
-    private float reloadTimer;
     private bool isReloading = false;
 
     [Tooltip("Префаб сбрасываемого магазина")]
     public GameObject dropMagazinePrefab;
-
-
-    // Блок для пвп с игроком (потом отдельно куда то вынести)
-    private Transform playerTransform;
 
 
     [Header("Настройки звука:")]
@@ -61,81 +58,73 @@ public class EnemyWeaponSystem : MonoBehaviour
 
 
     void Start()
-    {
+    {   
+        enemyVisionSystem = GetComponent<EnemyVisionSystem>();
         shotDir = transform.Find("ShotDir");
-        playerTransform = GameObject.FindGameObjectWithTag("Player").transform; // To do: Либо удалить либо заменит на несколько находений игроков
         currentAmmo = magazineSize;
         audioSource = GetComponent<AudioSource>();
     }
 
 
-
     void Update()
     {
-        weaponDirection = playerTransform.position - transform.position;
-        weaponRaycast = Physics2D.Raycast(shotDir.position, weaponDirection, maxShotDistance);
-        transform.up = -weaponDirection;
-
-        // To do: Сделать стрельбу автоматической через поле зрения (сейчас просто привязка к 1 игроку)
-        if (shotTimer <= 0)
+        if (enemyVisionSystem.nearestTarget != null)
         {
-            if (currentAmmo > 0 && weaponRaycast.collider != null && weaponRaycast.collider.CompareTag("Player") && isReloading == false) 
-            {   
-                // To do: Лучше сделать стрельбу через рейкаст а не через GameObject
-                //ShotBullet(); 
-            }
-        }
-        else
-        {
-            shotTimer -= Time.deltaTime; 
+            weaponDirection = enemyVisionSystem.nearestTarget.position - transform.position;
+            weaponRaycast = Physics2D.Raycast(shotDir.position, weaponDirection, maxShotDistance);
+            transform.up = -weaponDirection;
         }
 
-        if (reloadTimer <= 0)
+
+        if (currentAmmo > 0)
         {   
-            if (isReloading == true) isReloading = false; 
-
-            if  (currentAmmo <= 0)
+            if (isShoting == false && isReloading == false && weaponRaycast.collider != null && weaponRaycast.collider.CompareTag("Player"))
             {
-                ReloadAmmo();
+                StartCoroutine(ShotCoroutine());
             }
         }
-        else
+        else if (currentAmmo <= 0)
         {
-            reloadTimer -= Time.deltaTime;
+            if (isShoting == false && isReloading == false)
+            {
+                StartCoroutine(ReloadCorutine());
+            }
         }
     }
 
 
-    void ShotBullet()
-    {
+    IEnumerator ShotCoroutine()
+    {   
+        isShoting = true;
         currentAmmo -= 1;
-        DropBullet();
-        audioSource.PlayOneShot(shotAudio);
 
         for (int i = 0; i < bulletCount; i++)
-        {
+        {    
             float randomSpread = Random.Range(-weaponSpread/2, weaponSpread/2);
-            // To do: Пока тестовый вариант если буду менять устройство работы проекта надо переписать
             Quaternion bulletRotation = transform.rotation * Quaternion.Euler(0, 0, randomSpread);
             GameObject bullet = Instantiate(bulletPrefab, shotDir.position, bulletRotation);
-            bullet.GetComponent<EnemyBulletSystem>().moveDirection = -shotDir.up;
+            bullet.GetComponent<EnemyBulletSystem>().BulletInitializtion(bulletRotation * -Vector2.up);
         }
 
         GameObject flashShotObject = Instantiate(flashShotPrefab, shotDir.position, shotDir.rotation);
         flashShotObject.transform.SetParent(shotDir);
         Destroy(flashShotObject, 0.1f);
 
-        shotTimer = shotTime;
+        DropBullet();
+        audioSource.PlayOneShot(shotAudio);
         Debug.Log($"EnemyWeaponSystem: Противник {name} выстрелил {bulletCount} пуль. Текущий обьем магазина: {currentAmmo}/{magazineSize}.");
+        yield return new WaitForSeconds(shotTime);
+        isShoting = false;
     }
 
-    void ReloadAmmo() 
-    {       
-        isReloading = true;
-        DropMagazine();
-        currentAmmo = magazineSize;
+    IEnumerator ReloadCorutine()
+    {   
+        isReloading = true;    
+        DropMagazine(); 
         audioSource.PlayOneShot(reloadAudio);
-        reloadTimer = reloadTime;
+        yield return new WaitForSeconds(reloadTime);  
+        currentAmmo = magazineSize;
+        isReloading = false;  
         Debug.Log($"EnemyWeaponSystem: Противник {name} заменил магазин на новый. Текущий обьем магазина: {currentAmmo}/{magazineSize}");
     }
 

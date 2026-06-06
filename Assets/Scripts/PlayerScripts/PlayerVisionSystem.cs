@@ -30,6 +30,8 @@ public class PlayerVisionSystem : MonoBehaviour
         допустим спотнул противника и пока ты его не убил на другого не переводишься
         */
 
+        //To do: Сделать либо 1 скрипт VisionSystem и прото сделать возможность тег менять
+
         FindNearestTarget();
     }
 
@@ -50,8 +52,8 @@ public class PlayerVisionSystem : MonoBehaviour
             if (angle < fieldOfView / 2)
             {
                 float distance = Vector2.Distance(transform.position, hitCollider.transform.position);
-                RaycastHit2D wall = Physics2D.Raycast(transform.position, directionToTarget, distance, wallLayer);
-                if (wall.collider != null) continue;
+                RaycastHit2D hitWallCollider = Physics2D.Raycast(transform.position, directionToTarget, distance, wallLayer);
+                if (hitWallCollider.collider != null) continue;
 
                 if (distance < nearestDistance)
                 {
@@ -61,6 +63,7 @@ public class PlayerVisionSystem : MonoBehaviour
             }
         }
     }
+
 
     void OnDrawGizmos()
     {

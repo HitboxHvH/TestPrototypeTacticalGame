@@ -9,8 +9,6 @@ public class PlayerBulletSystem : MonoBehaviour
     */
 
     [Header("Настройки пули:")]
-    [Tooltip("Направление пули")]
-    public Vector2 moveDirection; // Потом сделать private
     [Tooltip("Скорость пули")]
     public float speed; 
     [Tooltip("Урон пули")]
@@ -20,26 +18,28 @@ public class PlayerBulletSystem : MonoBehaviour
     
     [Tooltip("Режим прострела через врагов")]
     public bool bulletPassMode; 
+    private Rigidbody2D rb2D;
     
 
 
-    void Start()
-    {       
-        // To do: Добавить доп логирование с каким обьектом столкнулась пуля
-        Invoke("DestroyBullet", destroyTime); 
+    public void BulletInitializtion(Vector2 moveDirection)
+    {    
+        rb2D = GetComponent<Rigidbody2D>();
+        rb2D.linearVelocity = moveDirection * speed;
+        Invoke("DestroyByLifetime", destroyTime);
     }
 
 
-    void Update()
+    void DestroyByLifetime() 
     {   
-        transform.Translate(moveDirection * speed * Time.deltaTime, Space.World);
-    }
-    
-
-    void DestroyBullet() 
-    {   
+        Debug.Log($"PlayerBulletSystem: Пуля {name} удалена по истечению времени {destroyTime}.");
         Destroy(gameObject);
-        Debug.Log($"PlayerBulletSystem: Пуля {name} удалена.");
+    }
+
+    void DestroyBulletByCollision(Collider2D other) 
+    {
+        Debug.Log($"PlayerBulletSystem: Пуля {name} попала в {other.name} с тегом {other.tag}.");
+        Destroy(gameObject);
     }
 
 
@@ -51,12 +51,12 @@ public class PlayerBulletSystem : MonoBehaviour
             
             if (bulletPassMode == false)
             {   
-                DestroyBullet();           
+                DestroyBulletByCollision(other);          
             }
         }
         else if (other.CompareTag("Wall"))
         {   
-            DestroyBullet();
-        }   
-    }   
+            DestroyBulletByCollision(other);
+        }
+    }
 }

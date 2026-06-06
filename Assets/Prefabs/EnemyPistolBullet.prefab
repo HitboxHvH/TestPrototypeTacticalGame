@@ -108,7 +108,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyBulletSystem
   moveDirection: {x: 0, y: 0}
   speed: 5
-  bulletDamage: 33
+  bulletDamage: 0
   destroyTime: 2
 --- !u!61 &4124807026651934517
 BoxCollider2D:

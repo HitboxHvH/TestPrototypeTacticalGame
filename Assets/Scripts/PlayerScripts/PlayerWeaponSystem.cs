@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class PlayerWeaponSystem : MonoBehaviour
@@ -13,17 +14,17 @@ public class PlayerWeaponSystem : MonoBehaviour
     [Tooltip("Кол-во выпускаемых пуль")]
     public int bulletCount; 
     [Tooltip("Разброс оружия")]
-    public float weaponSpread; 
+    public float weaponSpread;
 
     [Tooltip("Максимальная дистанция выстрела")]
     public float maxShotDistance;
-    private PlayerVisionSystem playerVisionSystem; 
+    private PlayerVisionSystem playerVisionSystem; // To do: Потом можно будет сделать просто 1 скрипт VisionSystem
     private Vector2 weaponDirection;
     private RaycastHit2D weaponRaycast;
 
     [Tooltip("Задержка между выстрелами")]
     public float shotTime;
-    private float shotTimer;
+    private bool isShoting;
     private Transform shotDir;
 
     [Tooltip("Префаб вспышки от выстрела")]
@@ -39,9 +40,8 @@ public class PlayerWeaponSystem : MonoBehaviour
     public int magazineSize = 30;
     private int currentAmmo; 
 
-    [Tooltip("Время перезарядки")]
-    public float reloadTime; 
-    private float reloadTimer;
+    [Tooltip("Время перезарядки")] //To do: Идея сделать полную и тактическую перезарядку.
+    public float reloadTime;
     private bool isReloading = false;
 
     [Tooltip("Префаб сбрасываемого магазина")]
@@ -70,74 +70,61 @@ public class PlayerWeaponSystem : MonoBehaviour
     {   
         if (playerVisionSystem.nearestTarget != null)
         {   
-            // To do: Доработать систему (позже систему приказов надо добавить)
             weaponDirection = playerVisionSystem.nearestTarget.position - transform.position;
             weaponRaycast = Physics2D.Raycast(shotDir.position, weaponDirection, maxShotDistance); //To do: потом выделение в гизмос сделать стоит
             transform.up = -weaponDirection;
         }
+        
 
-
-        if (shotTimer <= 0)
-        {
-            if (currentAmmo > 0 && weaponRaycast.collider != null && weaponRaycast.collider.CompareTag("Enemy") && isReloading == false) 
-            {   
-                // To do: Лучше сделать стрельбу через рейкаст а не через GameObject
-                ShotBullet(); 
-            }
-        }
-        else
-        {
-            shotTimer -= Time.deltaTime; 
-        }
-
-
-        if (reloadTimer <= 0)
+        if (currentAmmo > 0)
         {   
-            if (isReloading == true) isReloading = false; 
-
-            if  (currentAmmo <= 0)
-            {   
-                //To do: Сделать перезарядку через корутину чтобы в начале флаг включался а в конце выключался дабы избежать костылей
-                ReloadAmmo();
+            if (isShoting == false && isReloading == false && weaponRaycast.collider != null && weaponRaycast.collider.CompareTag("Enemy"))
+            {
+                StartCoroutine(ShotCoroutine());
             }
         }
-        else
+        else if (currentAmmo <= 0)
         {
-            reloadTimer -= Time.deltaTime;
+            if (isShoting == false && isReloading == false)
+            {
+                StartCoroutine(ReloadCorutine());
+            }
         }
     }
 
 
-    void ShotBullet()
-    {    
+    IEnumerator ShotCoroutine()
+    {   
+        isShoting = true;
         currentAmmo -= 1;
-        DropBullet();
-        audioSource.PlayOneShot(shotAudio);
 
         for (int i = 0; i < bulletCount; i++)
         {    
             float randomSpread = Random.Range(-weaponSpread/2, weaponSpread/2);
-            // To do: Пока тестовый вариант если буду менять устройство работы проекта надо переписать
             Quaternion bulletRotation = transform.rotation * Quaternion.Euler(0, 0, randomSpread);
             GameObject bullet = Instantiate(bulletPrefab, shotDir.position, bulletRotation);
-            bullet.GetComponent<PlayerBulletSystem>().moveDirection = -shotDir.up;
+            bullet.GetComponent<PlayerBulletSystem>().BulletInitializtion(bulletRotation * -Vector2.up);
         }
 
         GameObject flashShotObject = Instantiate(flashShotPrefab, shotDir.position, shotDir.rotation);
         flashShotObject.transform.SetParent(shotDir);
         Destroy(flashShotObject, 0.1f);
 
-        shotTimer = shotTime;
+        DropBullet();
+        audioSource.PlayOneShot(shotAudio);
         Debug.Log($"PlayerWeaponSystem: Игрок {name} выстрелил {bulletCount} пуль. Текущий обьем магазина: {currentAmmo}/{magazineSize}.");
+        yield return new WaitForSeconds(shotTime);
+        isShoting = false;
     }
 
-    private void ReloadAmmo() 
+    IEnumerator ReloadCorutine()
     {   
-        isReloading = true; 
-        currentAmmo = magazineSize;
-        DropMagazine();
+        isReloading = true;    
+        DropMagazine(); 
         audioSource.PlayOneShot(reloadAudio);
-        reloadTimer = reloadTime;
+        yield return new WaitForSeconds(reloadTime);  
+        currentAmmo = magazineSize;
+        isReloading = false;  
         Debug.Log($"PlayerWeaponSystem: Игрок {name} заменил магазин на новый. Текущий обьем магазина: {currentAmmo}/{magazineSize}");
     }
 
