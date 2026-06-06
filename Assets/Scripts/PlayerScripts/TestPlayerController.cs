@@ -1,38 +1,52 @@
 using System.Collections.Generic;
-using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine;
 
 public class TestPlayerController : MonoBehaviour
 {
     /* Hitbox:
-    Система управления бойцом через приказы
+    Система управления бойцом игроком через приказы что в них входит:
+    использование систем различных гранат от осколочных до светошумовых
+    возможность открывать различные двери различных сложностей
+    (и прочие механики которые будут добавляться)
     */
 
-    public bool isSelected = false;
-    private SpriteRenderer spriteRenderer;
-    public Color selectedColor = Color.green;
-    private Color defaultColor;
-
-    private bool isDragging = false;
-    private LineRenderer lineRenderer;
-    public float moveSpeed = 0.8f;
+    [Header("Настройки передвижения:")]
+    [Tooltip("Скорость передвижения")]
+    public float moveSpeed;
     private bool isMoving = false;
 
+
+    [Header("Настройки пути:")]
+    [Tooltip("Порог добавления точек")]
+    public float pathSmoothness = 0.05f;
     private List<Vector2> pathPoints = new List<Vector2>();
+    private LineRenderer lineRenderer;
     private int currentPointIndex = 0;
+    private bool isDragging = false;
+
+
+    [Header("Настройки звука:")]
+    [Tooltip("Звук ходьбы")]
+    public AudioClip walkAudio;
+    private AudioSource audioSource; //To do: rename legsAudioSource = audiosource
+    private Animator animator;
 
 
 
     void Start()
     {
-        spriteRenderer = GetComponent<SpriteRenderer>();
-        defaultColor = spriteRenderer.color;
+        lineRenderer = GetComponent<LineRenderer>();
 
-        lineRenderer = gameObject.AddComponent<LineRenderer>();
+        //########################################### To do: потом поиграться со значениями и убрать из кода
         lineRenderer.startWidth = 0.05f;
         lineRenderer.endWidth = 0.05f;
         lineRenderer.positionCount = 0;
         lineRenderer.enabled = false;
+        //###########################################
+
+        audioSource = transform.Find("Legs").GetComponent<AudioSource>();
+        animator = transform.Find("Legs").GetComponent<Animator>();
     }
 
 
@@ -56,7 +70,7 @@ public class TestPlayerController : MonoBehaviour
         // Тянем ломаную линию
         if (isDragging)
         {
-            if (lineRenderer.positionCount == 0 || Vector2.Distance(lineRenderer.GetPosition(lineRenderer.positionCount - 1), mousePos) > 0.2f)
+            if (lineRenderer.positionCount == 0 || Vector2.Distance(lineRenderer.GetPosition(lineRenderer.positionCount - 1), mousePos) > pathSmoothness)
             {
                 lineRenderer.positionCount++;
                 lineRenderer.SetPosition(lineRenderer.positionCount - 1, mousePos);

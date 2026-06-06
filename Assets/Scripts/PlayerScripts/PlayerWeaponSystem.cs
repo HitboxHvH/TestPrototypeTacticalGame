@@ -74,6 +74,10 @@ public class PlayerWeaponSystem : MonoBehaviour
             weaponRaycast = Physics2D.Raycast(shotDir.position, weaponDirection, maxShotDistance); //To do: потом выделение в гизмос сделать стоит
             transform.up = -weaponDirection;
         }
+        else
+        {   
+            weaponRaycast = default;
+        }
         
 
         if (currentAmmo > 0)

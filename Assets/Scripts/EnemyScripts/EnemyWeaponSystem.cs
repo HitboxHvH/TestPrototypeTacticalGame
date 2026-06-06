@@ -74,6 +74,10 @@ public class EnemyWeaponSystem : MonoBehaviour
             weaponRaycast = Physics2D.Raycast(shotDir.position, weaponDirection, maxShotDistance);
             transform.up = -weaponDirection;
         }
+        else
+        {   
+            weaponRaycast = default;
+        }
 
 
         if (currentAmmo > 0)

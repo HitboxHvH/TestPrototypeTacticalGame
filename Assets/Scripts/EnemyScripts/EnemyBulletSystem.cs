@@ -10,7 +10,7 @@ public class EnemyBulletSystem : MonoBehaviour
 
     [Header("Настройки пули:")]
     [Tooltip("Скорость пули")]
-    public float speed;
+    public float bulletSpeed;
     [Tooltip("Урон пули")]
     public float bulletDamage;
     [Tooltip("Время жизни пули (в секундах)")]
@@ -22,7 +22,7 @@ public class EnemyBulletSystem : MonoBehaviour
     public void BulletInitializtion(Vector2 moveDirection)
     {    
         rb2D = GetComponent<Rigidbody2D>();
-        rb2D.linearVelocity = moveDirection * speed;
+        rb2D.linearVelocity = moveDirection * bulletSpeed;
         Invoke("DestroyByLifetime", destroyTime);
     }
 
