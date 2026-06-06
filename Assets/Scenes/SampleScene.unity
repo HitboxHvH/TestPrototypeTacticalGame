@@ -9365,6 +9365,7 @@ GameObject:
   - component: {fileID: 519420029}
   - component: {fileID: 519420030}
   - component: {fileID: 519420033}
+  - component: {fileID: 519420034}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -9504,6 +9505,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CameraFollow
   target: {fileID: 567588611}
   smoothSpeed: 5
+--- !u!114 &519420034
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 519420028}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56666c5a40171f54783dd416a44f42bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.Physics2DRaycaster
+  m_EventMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_MaxRayIntersections: 0
 --- !u!1 &567588609
 GameObject:
   m_ObjectHideFlags: 0
@@ -9514,6 +9531,7 @@ GameObject:
   m_Component:
   - component: {fileID: 567588611}
   - component: {fileID: 567588610}
+  - component: {fileID: 567588620}
   - component: {fileID: 567588612}
   - component: {fileID: 567588619}
   - component: {fileID: 567588615}
@@ -9612,7 +9630,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 567588609}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 123830b50b1769241b26981fc4802db9, type: 3}
   m_Name: 
@@ -9855,6 +9873,21 @@ MonoBehaviour:
   fieldOfView: 90
   detectionRadius: 10
   nearestTarget: {fileID: 0}
+--- !u!114 &567588620
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 567588609}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 427f5fab46d75134dac53ba334b30561, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TestPlayerController
+  isSelected: 0
+  selectedColor: {r: 0, g: 1, b: 0, a: 1}
+  moveSpeed: 1.5
 --- !u!1 &619394800
 GameObject:
   m_ObjectHideFlags: 0
