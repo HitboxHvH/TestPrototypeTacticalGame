@@ -100,7 +100,7 @@ public class EnemyWeaponSystem : MonoBehaviour
     IEnumerator ShotCoroutine()
     {   
         isShoting = true;
-        currentAmmo -= 1;
+        currentAmmo--;
 
         for (int i = 0; i < bulletCount; i++)
         {    
