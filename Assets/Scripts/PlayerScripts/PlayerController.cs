@@ -69,17 +69,28 @@ public class PlayerController : MonoBehaviour
 
         if (isDragging == true)
         {   
-            //To do: Сделать проверку между точками если между точек есть стена то нельзя построить путь
             //To do: Если ты делаешь путь слишком близко к стене то нужно сделать ограничение чтобы игрок не застревалы
             //To do: Добавить возможность продолжить моделировать путь из любой точки пути
+            //To do: удалять путь если боец умер
+            //To do: если боец умер запретить движение
+            //To do: Баг со звуком он идет даже тогда когда игрок не двигается
 
             RaycastHit2D wallHit = Physics2D.Raycast(mousePos, Vector2.zero, 0f, wallLayer);
             if (wallHit.collider == null)
             {
-                if (lineRenderer.positionCount == 0 || Vector2.Distance(lineRenderer.GetPosition(lineRenderer.positionCount - 1), mousePos) > pathSmoothness)
+                Vector2 lastPoint = lineRenderer.positionCount > 1 ? (Vector2)lineRenderer.GetPosition(lineRenderer.positionCount - 1) : rb2D.position;
+                Vector2 directionToMouse = (mousePos - lastPoint).normalized;
+                float distanceToMouse = Vector2.Distance(lastPoint, mousePos);
+    
+                RaycastHit2D wallBetween = Physics2D.Raycast(lastPoint, directionToMouse, distanceToMouse, wallLayer);
+    
+                if (wallBetween.collider == null)
                 {
-                    lineRenderer.positionCount++;
-                    lineRenderer.SetPosition(lineRenderer.positionCount - 1, mousePos);
+                    if (lineRenderer.positionCount == 0 || Vector2.Distance(lineRenderer.GetPosition(lineRenderer.positionCount - 1), mousePos) > pathSmoothness)
+                    {
+                        lineRenderer.positionCount++;
+                        lineRenderer.SetPosition(lineRenderer.positionCount - 1, mousePos);
+                    }
                 }
             }
         }
