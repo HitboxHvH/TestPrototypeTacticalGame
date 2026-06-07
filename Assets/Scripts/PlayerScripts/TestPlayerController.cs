@@ -15,6 +15,7 @@ public class TestPlayerController : MonoBehaviour
     [Tooltip("Скорость передвижения")]
     public float moveSpeed;
     private bool isMoving = false;
+    private Rigidbody2D rb2D;
 
 
     [Header("Настройки пути:")]
@@ -29,24 +30,22 @@ public class TestPlayerController : MonoBehaviour
     [Header("Настройки звука:")]
     [Tooltip("Звук ходьбы")]
     public AudioClip walkAudio;
-    private AudioSource audioSource; //To do: rename legsAudioSource = audiosource
-    private Animator animator;
+    private AudioSource legsAudioSource;
+    private Animator legsAnimator;
 
 
 
     void Start()
     {
+        rb2D = GetComponent<Rigidbody2D>();
         lineRenderer = GetComponent<LineRenderer>();
+        legsAudioSource = transform.Find("Legs").GetComponent<AudioSource>();
+        legsAnimator = transform.Find("Legs").GetComponent<Animator>();
 
-        //########################################### To do: потом поиграться со значениями и убрать из кода
         lineRenderer.startWidth = 0.05f;
         lineRenderer.endWidth = 0.05f;
         lineRenderer.positionCount = 0;
         lineRenderer.enabled = false;
-        //###########################################
-
-        audioSource = transform.Find("Legs").GetComponent<AudioSource>();
-        animator = transform.Find("Legs").GetComponent<Animator>();
     }
 
 
@@ -94,11 +93,34 @@ public class TestPlayerController : MonoBehaviour
             Debug.Log($"TestPlayerController: Боец {name} идёт по пути из {pathPoints.Count} точек.");
         }
 
-        // Движение по точкам пути
+        // Анимация и звук ходьбы
+        legsAnimator.SetBool("IsWalking", isMoving);
+
+        if (isMoving)
+        {
+            if (!legsAudioSource.isPlaying)
+                legsAudioSource.PlayOneShot(walkAudio);
+        }
+        else
+        {
+            legsAudioSource.Stop();
+        }
+    }
+
+
+    void FixedUpdate()
+    {
         if (isMoving && pathPoints.Count > 0)
         {
             Vector2 target = pathPoints[currentPointIndex];
-            transform.position = Vector2.MoveTowards(transform.position, target, moveSpeed * Time.deltaTime);
+            rb2D.MovePosition(Vector2.MoveTowards(rb2D.position, target, moveSpeed * Time.fixedDeltaTime));
+
+            Vector2 direction = target - rb2D.position;
+            if (direction != Vector2.zero)
+            {
+                float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+                transform.rotation = Quaternion.Euler(0, 0, angle + 90f);
+            }
 
             // Обновляем линию - убираем пройденные точки
             lineRenderer.enabled = true;
@@ -108,7 +130,7 @@ public class TestPlayerController : MonoBehaviour
                 lineRenderer.SetPosition(i, pathPoints[currentPointIndex + i]);
             }
 
-            if (Vector2.Distance(transform.position, target) < 0.1f)
+            if (Vector2.Distance(rb2D.position, target) < 0.1f)
             {
                 currentPointIndex++;
                 if (currentPointIndex >= pathPoints.Count)
