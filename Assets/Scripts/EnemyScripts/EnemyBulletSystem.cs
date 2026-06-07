@@ -9,34 +9,34 @@ public class EnemyBulletSystem : MonoBehaviour
     */
 
     [Header("Настройки пули:")]
-    [Tooltip("Направление пули")]
-    public Vector2 moveDirection; // Потом сделать private
     [Tooltip("Скорость пули")]
-    public float speed;
+    public float bulletSpeed;
     [Tooltip("Урон пули")]
     public float bulletDamage;
     [Tooltip("Время жизни пули (в секундах)")]
-    public float destroyTime;  
+    public float destroyTime;
+    private Rigidbody2D rb2D;
 
 
 
-    void Start()
+    public void BulletInitializtion(Vector2 moveDirection)
+    {    
+        rb2D = GetComponent<Rigidbody2D>();
+        rb2D.linearVelocity = moveDirection * bulletSpeed;
+        Invoke("DestroyByLifetime", destroyTime);
+    }
+
+
+    void DestroyByLifetime()
     {   
-        // To do: Добавить доп логирование с каким обьектом столкнулась пуля
-        Invoke("DestroyBullet", destroyTime);
-    }
-
-
-    void Update()
-    {
-        transform.Translate(moveDirection * speed * Time.deltaTime, Space.World);
-    }
-
-
-    void DestroyBullet()
-    {
-        Destroy(gameObject);
         Debug.Log($"EnemyBulletSystem: Пуля {name} удалена.");
+        Destroy(gameObject);
+    }
+
+    void DestroyBulletByCollision(Collider2D other) 
+    {
+        Debug.Log($"EnemyBulletSystem: Пуля {name} попала в {other.name} с тегом {other.tag}.");
+        Destroy(gameObject);
     }
 
 
@@ -45,11 +45,11 @@ public class EnemyBulletSystem : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             other.gameObject.GetComponent<PlayerHealthSystem>().DamageUpdate(bulletDamage);
-            DestroyBullet();
+            DestroyBulletByCollision(other);
         }
         else if (other.CompareTag("Wall"))
         {
-            DestroyBullet();
+            DestroyBulletByCollision(other);
         }
     }
 }

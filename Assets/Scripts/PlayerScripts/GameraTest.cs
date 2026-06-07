@@ -1,19 +1,43 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
-public class CameraFollow : MonoBehaviour
-{   
+public class CameraTest : MonoBehaviour
+{
     /* Hitbox:
-    Тестовый скрипт для камеры
+    Система управления камерой
+    Перемещение по миру через правую кнопку мыши
     */
 
-    public Transform target;
-    public float smoothSpeed = 5f;
+    [Header("Настройки камеры:")]
+    [Tooltip("Скорость перемещения камеры")]
+    public float moveSpeed = 5f;
 
-    void LateUpdate()
+    private Vector2 lastMousePosition;
+    private bool isDragging = false;
+
+
+
+    void Update()
     {
-        if (target == null) return;
-        
-        Vector3 targetPos = new Vector3(target.position.x, target.position.y, transform.position.z);
-        transform.position = Vector3.Lerp(transform.position, targetPos, smoothSpeed * Time.deltaTime);
+        if (Mouse.current.rightButton.wasPressedThisFrame)
+        {
+            isDragging = true;
+            lastMousePosition = Mouse.current.position.ReadValue();
+        }
+
+        if (Mouse.current.rightButton.wasReleasedThisFrame)
+        {
+            isDragging = false;
+        }
+
+        if (isDragging)
+        {
+            Vector2 currentMousePosition = Mouse.current.position.ReadValue();
+            Vector2 delta = currentMousePosition - lastMousePosition;
+
+            transform.position -= new Vector3(delta.x, delta.y, 0) * moveSpeed * Time.deltaTime;
+
+            lastMousePosition = currentMousePosition;
+        }
     }
 }
