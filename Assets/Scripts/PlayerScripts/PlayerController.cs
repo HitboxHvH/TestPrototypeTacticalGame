@@ -29,6 +29,9 @@ public class PlayerController : MonoBehaviour
     private int currentPointIndex = 0;
     private bool isDragging = false;
 
+    private float lastRightClickTime = 0f;
+    private float doubleClickTime = 0.3f;
+
 
     [Header("Настройки звука:")]
     [Tooltip("Звук ходьбы")]
@@ -50,6 +53,8 @@ public class PlayerController : MonoBehaviour
         lineRenderer.startWidth = 0.05f;
         lineRenderer.endWidth = 0.05f;
         lineRenderer.positionCount = 0;
+        lineRenderer.startColor = Color.blue;
+        lineRenderer.endColor = Color.blue;
     }
 
 
@@ -66,6 +71,19 @@ public class PlayerController : MonoBehaviour
                 lineRenderer.positionCount = 1;
                 lineRenderer.SetPosition(0, transform.position);
             }
+        }
+    
+        if (Mouse.current.rightButton.wasPressedThisFrame)
+        {
+            if (Time.time - lastRightClickTime < doubleClickTime)
+            {
+                RaycastHit2D playerHit = Physics2D.Raycast(mousePos, Vector2.zero);
+                if (playerHit.collider != null && playerHit.collider.gameObject == gameObject)
+                {
+                    ClearPathPoints();
+                }
+            }
+            lastRightClickTime = Time.time;
         }
 
 
@@ -130,6 +148,15 @@ public class PlayerController : MonoBehaviour
     }
 
 
+    public void ClearPathPoints()
+    {   
+        isMoving = false;
+        lineRenderer.positionCount = 0;
+        pathPoints.Clear();
+        Debug.Log($"PlayerController: Путь бойца {name} очищен.");
+    }
+
+
     void FixedUpdate()
     {
         if (isMoving == true && pathPoints.Count > 0)
@@ -155,10 +182,11 @@ public class PlayerController : MonoBehaviour
             {
                 currentPointIndex++;
                 if (currentPointIndex >= pathPoints.Count)
-                {
+                {   
+                    //To do: В идеале вызывать метод очистки
                     isMoving = false;
                     pathPoints.Clear();
-                    Debug.Log($"TestPlayerController: Боец {name} дошёл до конца пути.");
+                    Debug.Log($"PlayerController: Боец {name} дошёл до конца пути.");
                 }
             }
         }
