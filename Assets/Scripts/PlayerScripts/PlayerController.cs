@@ -21,6 +21,8 @@ public class PlayerController : MonoBehaviour
     [Header("Настройки пути:")]
     [Tooltip("Порог добавления точек")]
     public float pathSmoothness = 0.05f;
+    [Tooltip("Минимальное расстояние до стены")]
+    public float safeDistance = 0.05f;
     private List<Vector2> pathPoints = new List<Vector2>();
     private LineRenderer lineRenderer;
     private LayerMask wallLayer;
@@ -69,7 +71,6 @@ public class PlayerController : MonoBehaviour
 
         if (isDragging == true)
         {   
-            //To do: Если ты делаешь путь слишком близко к стене то нужно сделать ограничение чтобы игрок не застревалы
             //To do: Добавить возможность продолжить моделировать путь из любой точки пути
             //To do: удалять путь если боец умер
             //To do: если боец умер запретить движение
@@ -81,10 +82,11 @@ public class PlayerController : MonoBehaviour
                 Vector2 lastPoint = lineRenderer.positionCount > 1 ? (Vector2)lineRenderer.GetPosition(lineRenderer.positionCount - 1) : rb2D.position;
                 Vector2 directionToMouse = (mousePos - lastPoint).normalized;
                 float distanceToMouse = Vector2.Distance(lastPoint, mousePos);
-    
+
                 RaycastHit2D wallBetween = Physics2D.Raycast(lastPoint, directionToMouse, distanceToMouse, wallLayer);
-    
-                if (wallBetween.collider == null)
+                Collider2D nearWall = Physics2D.OverlapCircle(mousePos, safeDistance, wallLayer);
+
+                if (wallBetween.collider == null && nearWall == null)
                 {
                     if (lineRenderer.positionCount == 0 || Vector2.Distance(lineRenderer.GetPosition(lineRenderer.positionCount - 1), mousePos) > pathSmoothness)
                     {

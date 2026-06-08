@@ -12485,6 +12485,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TestPlayerController
   moveSpeed: 1.5
   pathSmoothness: 0.05
+  safeDistance: 0.1
   walkAudio: {fileID: 8300000, guid: 0739351ae01f2fb4a8a24341475a111a, type: 3}
 --- !u!120 &567588621
 LineRenderer:
@@ -25867,6 +25868,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TestPlayerController
   moveSpeed: 1.5
   pathSmoothness: 0.05
+  safeDistance: 0.1
   walkAudio: {fileID: 8300000, guid: 0739351ae01f2fb4a8a24341475a111a, type: 3}
 --- !u!212 &1656531905
 SpriteRenderer:
@@ -26938,6 +26940,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TestPlayerController
   moveSpeed: 1.5
   pathSmoothness: 0.05
+  safeDistance: 0.1
   walkAudio: {fileID: 8300000, guid: 0739351ae01f2fb4a8a24341475a111a, type: 3}
 --- !u!212 &1724813205
 SpriteRenderer:
@@ -27782,6 +27785,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TestPlayerController
   moveSpeed: 1.5
   pathSmoothness: 0.05
+  safeDistance: 0.1
   walkAudio: {fileID: 8300000, guid: 0739351ae01f2fb4a8a24341475a111a, type: 3}
 --- !u!212 &1774799220
 SpriteRenderer:
@@ -30440,6 +30444,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TestPlayerController
   moveSpeed: 1.5
   pathSmoothness: 0.05
+  safeDistance: 0.1
   walkAudio: {fileID: 8300000, guid: 0739351ae01f2fb4a8a24341475a111a, type: 3}
 --- !u!212 &2137084907
 SpriteRenderer:

@@ -37,7 +37,7 @@ public class PlayerBulletSystem : MonoBehaviour
     }
 
     void DestroyBulletByCollision(Collider2D other) 
-    {
+    {   
         Debug.Log($"PlayerBulletSystem: Пуля {name} попала в {other.name} с тегом {other.tag}.");
         Destroy(gameObject);
     }
