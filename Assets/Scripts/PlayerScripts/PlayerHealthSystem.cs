@@ -74,6 +74,7 @@ public class PlayerHealthSystem : MonoBehaviour
         audioSource.PlayOneShot(deathAudio);
 
         playerLegs.gameObject.SetActive(false);
+        playerController.ClearPathPoints();
         animator.SetBool("IsDead", true);
         GetComponent<Collider2D>().enabled = false;
         
