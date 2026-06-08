@@ -100,7 +100,7 @@ public class PlayerWeaponSystem : MonoBehaviour
     IEnumerator ShotCoroutine()
     {   
         isShoting = true;
-        currentAmmo -= 1;
+        currentAmmo--;
 
         for (int i = 0; i < bulletCount; i++)
         {    
@@ -116,7 +116,7 @@ public class PlayerWeaponSystem : MonoBehaviour
 
         DropBullet();
         audioSource.PlayOneShot(shotAudio);
-        Debug.Log($"PlayerWeaponSystem: Игрок {name} выстрелил {bulletCount} пуль. Текущий обьем магазина: {currentAmmo}/{magazineSize}.");
+        Debug.Log($"PlayerWeaponSystem: Боец {name} выстрелил {bulletCount} пуль. Текущий обьем магазина: {currentAmmo}/{magazineSize}.");
         yield return new WaitForSeconds(shotTime);
         isShoting = false;
     }
@@ -129,7 +129,7 @@ public class PlayerWeaponSystem : MonoBehaviour
         yield return new WaitForSeconds(reloadTime);  
         currentAmmo = magazineSize;
         isReloading = false;  
-        Debug.Log($"PlayerWeaponSystem: Игрок {name} заменил магазин на новый. Текущий обьем магазина: {currentAmmo}/{magazineSize}");
+        Debug.Log($"PlayerWeaponSystem: Боец {name} заменил магазин на новый. Текущий обьем магазина: {currentAmmo}/{magazineSize}");
     }
 
 

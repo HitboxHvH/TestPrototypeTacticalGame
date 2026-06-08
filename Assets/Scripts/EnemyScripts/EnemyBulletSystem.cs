@@ -29,12 +29,12 @@ public class EnemyBulletSystem : MonoBehaviour
 
     void DestroyByLifetime()
     {   
-        Debug.Log($"EnemyBulletSystem: Пуля {name} удалена.");
+        Debug.Log($"EnemyBulletSystem: Пуля {name} удалена по истечению времени {destroyTime}.");
         Destroy(gameObject);
     }
 
     void DestroyBulletByCollision(Collider2D other) 
-    {
+    {   
         Debug.Log($"EnemyBulletSystem: Пуля {name} попала в {other.name} с тегом {other.tag}.");
         Destroy(gameObject);
     }

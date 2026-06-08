@@ -12144,7 +12144,6 @@ GameObject:
   - component: {fileID: 567588611}
   - component: {fileID: 567588610}
   - component: {fileID: 567588620}
-  - component: {fileID: 567588612}
   - component: {fileID: 567588619}
   - component: {fileID: 567588615}
   - component: {fileID: 567588618}
@@ -12236,20 +12235,6 @@ Transform:
   - {fileID: 230721892}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 90}
---- !u!114 &567588612
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 567588609}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 123830b50b1769241b26981fc4802db9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerControllerTest
-  speed: 3.6
-  walkAudio: {fileID: 8300000, guid: 0739351ae01f2fb4a8a24341475a111a, type: 3}
 --- !u!50 &567588613
 Rigidbody2D:
   serializedVersion: 5
@@ -12500,6 +12485,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TestPlayerController
   moveSpeed: 1.5
   pathSmoothness: 0.05
+  safeDistance: 0.1
   walkAudio: {fileID: 8300000, guid: 0739351ae01f2fb4a8a24341475a111a, type: 3}
 --- !u!120 &567588621
 LineRenderer:
@@ -12527,7 +12513,7 @@ LineRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 0}
+  - {fileID: 10306, guid: 0000000000000000f000000000000000, type: 0}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -17262,12 +17248,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 868062491}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0.8164117, w: 0.5774703}
-  m_LocalPosition: {x: 4.09, y: 0.68, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0.268875, w: 0.9631751}
+  m_LocalPosition: {x: -2.041824, y: 0.49583542, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1662593751}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: -109.454}
 --- !u!1 &908957304
 GameObject:
@@ -19516,12 +19502,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1168816082}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.77, y: 3.55, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: 0.6310801, w: 0.77571774}
+  m_LocalPosition: {x: -5.5273237, y: -2.1707337, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1662593751}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1170002116
 GameObject:
@@ -25507,7 +25493,6 @@ GameObject:
   - component: {fileID: 1656531906}
   - component: {fileID: 1656531905}
   - component: {fileID: 1656531904}
-  - component: {fileID: 1656531903}
   - component: {fileID: 1656531902}
   - component: {fileID: 1656531901}
   - component: {fileID: 1656531900}
@@ -25549,7 +25534,7 @@ LineRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 0}
+  - {fileID: 10306, guid: 0000000000000000f000000000000000, type: 0}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -25869,20 +25854,6 @@ MonoBehaviour:
   fieldOfView: 90
   detectionRadius: 10
   nearestTarget: {fileID: 0}
---- !u!114 &1656531903
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1656531894}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 123830b50b1769241b26981fc4802db9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerControllerTest
-  speed: 3.6
-  walkAudio: {fileID: 8300000, guid: 0739351ae01f2fb4a8a24341475a111a, type: 3}
 --- !u!114 &1656531904
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25897,6 +25868,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TestPlayerController
   moveSpeed: 1.5
   pathSmoothness: 0.05
+  safeDistance: 0.1
   walkAudio: {fileID: 8300000, guid: 0739351ae01f2fb4a8a24341475a111a, type: 3}
 --- !u!212 &1656531905
 SpriteRenderer:
@@ -26062,7 +26034,9 @@ Transform:
   m_LocalPosition: {x: 4.02, y: -1.42, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 868062493}
+  - {fileID: 1168816084}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: -78.26}
 --- !u!1 &1677200329
@@ -26591,7 +26565,6 @@ GameObject:
   - component: {fileID: 1724813206}
   - component: {fileID: 1724813205}
   - component: {fileID: 1724813204}
-  - component: {fileID: 1724813203}
   - component: {fileID: 1724813202}
   - component: {fileID: 1724813201}
   - component: {fileID: 1724813200}
@@ -26633,7 +26606,7 @@ LineRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 0}
+  - {fileID: 10306, guid: 0000000000000000f000000000000000, type: 0}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -26953,20 +26926,6 @@ MonoBehaviour:
   fieldOfView: 90
   detectionRadius: 10
   nearestTarget: {fileID: 0}
---- !u!114 &1724813203
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1724813194}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 123830b50b1769241b26981fc4802db9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerControllerTest
-  speed: 3.6
-  walkAudio: {fileID: 8300000, guid: 0739351ae01f2fb4a8a24341475a111a, type: 3}
 --- !u!114 &1724813204
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -26981,6 +26940,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TestPlayerController
   moveSpeed: 1.5
   pathSmoothness: 0.05
+  safeDistance: 0.1
   walkAudio: {fileID: 8300000, guid: 0739351ae01f2fb4a8a24341475a111a, type: 3}
 --- !u!212 &1724813205
 SpriteRenderer:
@@ -27450,7 +27410,6 @@ GameObject:
   - component: {fileID: 1774799221}
   - component: {fileID: 1774799220}
   - component: {fileID: 1774799219}
-  - component: {fileID: 1774799218}
   - component: {fileID: 1774799217}
   - component: {fileID: 1774799216}
   - component: {fileID: 1774799215}
@@ -27492,7 +27451,7 @@ LineRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 0}
+  - {fileID: 10306, guid: 0000000000000000f000000000000000, type: 0}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -27812,20 +27771,6 @@ MonoBehaviour:
   fieldOfView: 90
   detectionRadius: 10
   nearestTarget: {fileID: 0}
---- !u!114 &1774799218
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1774799209}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 123830b50b1769241b26981fc4802db9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerControllerTest
-  speed: 3.6
-  walkAudio: {fileID: 8300000, guid: 0739351ae01f2fb4a8a24341475a111a, type: 3}
 --- !u!114 &1774799219
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -27840,6 +27785,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TestPlayerController
   moveSpeed: 1.5
   pathSmoothness: 0.05
+  safeDistance: 0.1
   walkAudio: {fileID: 8300000, guid: 0739351ae01f2fb4a8a24341475a111a, type: 3}
 --- !u!212 &1774799220
 SpriteRenderer:
@@ -30123,7 +30069,6 @@ GameObject:
   - component: {fileID: 2137084908}
   - component: {fileID: 2137084907}
   - component: {fileID: 2137084906}
-  - component: {fileID: 2137084905}
   - component: {fileID: 2137084904}
   - component: {fileID: 2137084903}
   - component: {fileID: 2137084902}
@@ -30165,7 +30110,7 @@ LineRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 0}
+  - {fileID: 10306, guid: 0000000000000000f000000000000000, type: 0}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -30485,20 +30430,6 @@ MonoBehaviour:
   fieldOfView: 90
   detectionRadius: 10
   nearestTarget: {fileID: 0}
---- !u!114 &2137084905
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2137084896}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 123830b50b1769241b26981fc4802db9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerControllerTest
-  speed: 3.6
-  walkAudio: {fileID: 8300000, guid: 0739351ae01f2fb4a8a24341475a111a, type: 3}
 --- !u!114 &2137084906
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -30513,6 +30444,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TestPlayerController
   moveSpeed: 1.5
   pathSmoothness: 0.05
+  safeDistance: 0.1
   walkAudio: {fileID: 8300000, guid: 0739351ae01f2fb4a8a24341475a111a, type: 3}
 --- !u!212 &2137084907
 SpriteRenderer:
@@ -30619,5 +30551,3 @@ SceneRoots:
   - {fileID: 1036309469}
   - {fileID: 227786776}
   - {fileID: 1662593751}
-  - {fileID: 868062493}
-  - {fileID: 1168816084}

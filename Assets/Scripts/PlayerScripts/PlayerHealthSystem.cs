@@ -59,7 +59,7 @@ public class PlayerHealthSystem : MonoBehaviour
             currentHealth -= enterDamage;
             audioSource.PlayOneShot(damageAudio);
             //To do: Позже добавить эффект крови при попадании
-            Debug.Log($"PlayerHealthSystem: Игроку {name} нанесен: -{enterDamage}% здоровья. Текущий уровень здоровья: {currentHealth}%.");
+            Debug.Log($"PlayerHealthSystem: Боец {name} нанесен: -{enterDamage}% здоровья. Текущий уровень здоровья: {currentHealth}%.");
         }
         else 
         {
@@ -79,6 +79,6 @@ public class PlayerHealthSystem : MonoBehaviour
         
         playerWeaponSystem.enabled = false;
         playerController.enabled = false;
-        Debug.Log($"PlayerHealthSystem: Игрок {name} погиб. Скрипты {playerWeaponSystem},{playerController} отключены.");
+        Debug.Log($"PlayerHealthSystem: Боец {name} погиб. Скрипты {playerWeaponSystem},{playerController} отключены.");
     }
 }
