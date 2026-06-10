@@ -3,6 +3,8 @@ using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
+using UnityEngine.SceneManagement; // Временно потом убрать надо
+
 public class PauseManager : MonoBehaviour, IPointerEnterHandler, IPointerClickHandler
 {
     /* Hitbox:
@@ -17,7 +19,7 @@ public class PauseManager : MonoBehaviour, IPointerEnterHandler, IPointerClickHa
     [Tooltip("Спрайт при нажатии")]
     public Sprite onClickSprite;
     private Image image;
-    private bool isPaused = false;
+    private bool isPaused = true;
 
 
     [Header("Настройки звука:")]
@@ -42,10 +44,26 @@ public class PauseManager : MonoBehaviour, IPointerEnterHandler, IPointerClickHa
         {
             TogglePause(); 
         }
+
+        // ####################################################################################
+        if (Keyboard.current.rKey.wasPressedThisFrame) // Потом убрать или вынести в отдельный скрипт (можно еще обратно вернуться GameStatusManager)
+        {
+            RestartGame();
+        }
+        // #####################################################################################
     }
 
+    // ########################################################################
+    private void RestartGame() // Потом удалить метод
+    {
+        Debug.Log("PauseManager: Перезапуск игры...");
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+    // ########################################################################
 
-    public void TogglePause()
+
+    public void TogglePause() // Лучше сделать 2 методами
     {
         isPaused = !isPaused;
         Time.timeScale = isPaused ? 0f : 1f;
