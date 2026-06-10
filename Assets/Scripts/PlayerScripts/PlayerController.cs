@@ -183,7 +183,6 @@ public class PlayerController : MonoBehaviour
                 currentPointIndex++;
                 if (currentPointIndex >= pathPoints.Count)
                 {   
-                    //To do: В идеале вызывать метод очистки
                     isMoving = false;
                     pathPoints.Clear();
                     Debug.Log($"PlayerController: Боец {name} дошёл до конца пути.");
