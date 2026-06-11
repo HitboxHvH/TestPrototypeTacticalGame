@@ -33,7 +33,9 @@ public class PlayerController : MonoBehaviour
     // ######################################
 
     public GameObject uxPanel; // ренеймнуть нужно
+    public static bool isUXOpen = false; // Временно публична потом сделать приватной
     private PauseManager pauseManager;
+    private RaycastHit2D playerHit;
 
     // ######################################
 
@@ -42,7 +44,7 @@ public class PlayerController : MonoBehaviour
     [Tooltip("Звук ходьбы")]
     public AudioClip walkAudio;
     private AudioSource audioSource;
-    private Animator animator;
+    private Animator animator; // Можно будет выше вынести
 
 
 
@@ -51,7 +53,7 @@ public class PlayerController : MonoBehaviour
         rb2D = GetComponent<Rigidbody2D>();
         lineRenderer = GetComponent<LineRenderer>();
         wallLayer = LayerMask.GetMask("Wall");
-        pauseManager = FindFirstObjectByType<PauseManager>(); // Test
+        pauseManager = FindFirstObjectByType<PauseManager>();
         audioSource = transform.Find("Legs").GetComponent<AudioSource>();
         animator = transform.Find("Legs").GetComponent<Animator>();
 
@@ -67,38 +69,30 @@ public class PlayerController : MonoBehaviour
     void Update()
     {
         Vector2 mousePos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+        if (isUXOpen == false) playerHit = Physics2D.Raycast(mousePos, Vector2.zero);
 
         if (Mouse.current.leftButton.wasPressedThisFrame)
         {   
-            RaycastHit2D playerHit = Physics2D.Raycast(mousePos, Vector2.zero);
-
-            if (playerHit.collider != null && playerHit.collider.gameObject == gameObject)
+            if (playerHit.collider != null && playerHit.collider.gameObject == gameObject && isUXOpen == false)
             {
                 isDragging = true;
                 lineRenderer.positionCount = 1;
                 lineRenderer.SetPosition(0, transform.position);
+                Debug.Log($"PlayerController: Боец {name} начал строить путь.");
             }
         }
 
-        if (Mouse.current.rightButton.wasPressedThisFrame)
+        if (Mouse.current.rightButton.wasPressedThisFrame) // Можно чуть выше поставить
         {   
-            RaycastHit2D playerHit = Physics2D.Raycast(mousePos, Vector2.zero);
-
-            if (playerHit.collider != null && uxPanel != null && playerHit.collider.gameObject == gameObject)
-            {       
-                // Потом сделать такк чтобы при вызове паузы и нажатии не по UX, UX закрывался но пауза не прекращалась
+            if (playerHit.collider != null && uxPanel != null && playerHit.collider.gameObject == gameObject && isUXOpen == false)
+            {   
+                isUXOpen = true;
                 pauseManager.PauseOn();
                 uxPanel.SetActive(true);
-                uxPanel.transform.position = transform.position; // Проблема в позиции надо лишь X/Y а Z копировать не надо
+                Debug.Log($"PlayerContoller: UX панель бойца {name} активирована. Режим планирования пути для всех бойцов заблокирован. isUXOpen {isUXOpen}.");
             }
-            //else // Закрывается при этом на лкм
-            //{
-            //    uxPanel.SetActive(false);
-            //}
         }
         
-
-
 
         if (isDragging == true)
         {   
@@ -143,9 +137,10 @@ public class PlayerController : MonoBehaviour
         }
 
 
-        animator.SetBool("IsWalking", isMoving == true);
+        bool isActuallyMoving = isMoving && rb2D.linearVelocity.magnitude > 0.1f;
+        animator.SetBool("IsWalking", isActuallyMoving);
 
-        if (isMoving)
+        if (isActuallyMoving)
         {
             if (!audioSource.isPlaying)
             {
