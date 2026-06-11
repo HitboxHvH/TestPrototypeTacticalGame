@@ -29,8 +29,13 @@ public class PlayerController : MonoBehaviour
     private int currentPointIndex = 0;
     private bool isDragging = false;
 
-    private float lastRightClickTime = 0f;
-    private float doubleClickTime = 0.3f;
+
+    // ######################################
+
+    public GameObject uxPanel; // ренеймнуть нужно
+    private PauseManager pauseManager;
+
+    // ######################################
 
 
     [Header("Настройки звука:")]
@@ -46,6 +51,7 @@ public class PlayerController : MonoBehaviour
         rb2D = GetComponent<Rigidbody2D>();
         lineRenderer = GetComponent<LineRenderer>();
         wallLayer = LayerMask.GetMask("Wall");
+        pauseManager = FindFirstObjectByType<PauseManager>(); // Test
         audioSource = transform.Find("Legs").GetComponent<AudioSource>();
         animator = transform.Find("Legs").GetComponent<Animator>();
 
@@ -63,8 +69,9 @@ public class PlayerController : MonoBehaviour
         Vector2 mousePos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
 
         if (Mouse.current.leftButton.wasPressedThisFrame)
-        {
+        {   
             RaycastHit2D playerHit = Physics2D.Raycast(mousePos, Vector2.zero);
+
             if (playerHit.collider != null && playerHit.collider.gameObject == gameObject)
             {
                 isDragging = true;
@@ -72,26 +79,30 @@ public class PlayerController : MonoBehaviour
                 lineRenderer.SetPosition(0, transform.position);
             }
         }
-    
+
         if (Mouse.current.rightButton.wasPressedThisFrame)
-        {
-            if (Time.time - lastRightClickTime < doubleClickTime)
-            {
-                RaycastHit2D playerHit = Physics2D.Raycast(mousePos, Vector2.zero);
-                if (playerHit.collider != null && playerHit.collider.gameObject == gameObject)
-                {
-                    ClearPathPoints();
-                }
+        {   
+            RaycastHit2D playerHit = Physics2D.Raycast(mousePos, Vector2.zero);
+
+            if (playerHit.collider != null && uxPanel != null && playerHit.collider.gameObject == gameObject)
+            {       
+                // Потом сделать такк чтобы при вызове паузы и нажатии не по UX, UX закрывался но пауза не прекращалась
+                pauseManager.PauseOn();
+                uxPanel.SetActive(true);
+                uxPanel.transform.position = transform.position; // Проблема в позиции надо лишь X/Y а Z копировать не надо
             }
-            lastRightClickTime = Time.time;
+            //else // Закрывается при этом на лкм
+            //{
+            //    uxPanel.SetActive(false);
+            //}
         }
+        
+
 
 
         if (isDragging == true)
         {   
             //To do: Добавить возможность продолжить моделировать путь из любой точки пути
-            //To do: удалять путь если боец умер
-            //To do: если боец умер запретить движение
             //To do: Баг со звуком он идет даже тогда когда игрок не двигается
 
             RaycastHit2D wallHit = Physics2D.Raycast(mousePos, Vector2.zero, 0f, wallLayer);
@@ -153,7 +164,7 @@ public class PlayerController : MonoBehaviour
         isMoving = false;
         lineRenderer.positionCount = 0;
         pathPoints.Clear();
-        Debug.Log($"PlayerController: Путь бойца {name} очищен.");
+        Debug.Log($"PlayerController: Путь бойца {name} очищен."); // To do: Дополнить лог инфрмацией сколько точек было удаленно
     }
 
 
@@ -183,7 +194,6 @@ public class PlayerController : MonoBehaviour
                 currentPointIndex++;
                 if (currentPointIndex >= pathPoints.Count)
                 {   
-                    //To do: В идеале вызывать метод очистки
                     isMoving = false;
                     pathPoints.Clear();
                     Debug.Log($"PlayerController: Боец {name} дошёл до конца пути.");
