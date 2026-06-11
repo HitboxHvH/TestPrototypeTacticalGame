@@ -67,10 +67,11 @@ public class PlayerController : MonoBehaviour
     void Update()
     {
         Vector2 mousePos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
-        RaycastHit2D playerHit = Physics2D.Raycast(mousePos, Vector2.zero); // Стоит его просчитывать только тогда когда мы не находимся в UI
 
         if (Mouse.current.leftButton.wasPressedThisFrame)
-        {
+        {   
+            RaycastHit2D playerHit = Physics2D.Raycast(mousePos, Vector2.zero);
+
             if (playerHit.collider != null && playerHit.collider.gameObject == gameObject)
             {
                 isDragging = true;
@@ -80,27 +81,20 @@ public class PlayerController : MonoBehaviour
         }
 
         if (Mouse.current.rightButton.wasPressedThisFrame)
-        {
-            if (playerHit.collider != null && playerHit.collider.gameObject == gameObject)
+        {   
+            RaycastHit2D playerHit = Physics2D.Raycast(mousePos, Vector2.zero);
+
+            if (playerHit.collider != null && uxPanel != null && playerHit.collider.gameObject == gameObject)
             {       
                 // Потом сделать такк чтобы при вызове паузы и нажатии не по UX, UX закрывался но пауза не прекращалась
-                //pauseManager.TogglePause();
-                //uxPanel.SetActive(true);
-                //uxPanel.transform.position = transform.position;
-                
-                // По факту нажал активировал нажал деактивировал
-                if (uxPanel.activeSelf == false)
-                {
-                    pauseManager.TogglePause();
-                    uxPanel.SetActive(true);
-                    uxPanel.transform.position = transform.position;
-                }
-                else
-                {
-                    pauseManager.TogglePause();
-                    uxPanel.SetActive(false);
-                }
+                pauseManager.PauseOn();
+                uxPanel.SetActive(true);
+                uxPanel.transform.position = transform.position; // Проблема в позиции надо лишь X/Y а Z копировать не надо
             }
+            //else // Закрывается при этом на лкм
+            //{
+            //    uxPanel.SetActive(false);
+            //}
         }
         
 

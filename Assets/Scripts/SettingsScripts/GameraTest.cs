@@ -27,7 +27,9 @@ public class CameraTest : MonoBehaviour
 
 
     void Start()
-    {
+    {   
+        // Когда отдаляешься UI элементы ломаются
+        // To do: Переписать скрипт камеры
         cam = GetComponent<Camera>();
     }
 

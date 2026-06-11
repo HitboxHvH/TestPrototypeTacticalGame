@@ -14,12 +14,12 @@ public class PauseManager : MonoBehaviour, IPointerEnterHandler, IPointerClickHa
     */
 
     [Header("Настройки визуала:")]
-    [Tooltip("Дефолтный спрайт")]
-    public Sprite defaultSprite;
-    [Tooltip("Спрайт при нажатии")]
-    public Sprite onClickSprite;
+    [Tooltip("Спрайт без паузы")]
+    public Sprite unpausedSprite;
+    [Tooltip("Спрайт при паузе")]
+    public Sprite pausedSprite;
     private Image image;
-    private bool isPaused = true;
+    private bool isPaused = false;
 
 
     [Header("Настройки звука:")]
@@ -32,9 +32,10 @@ public class PauseManager : MonoBehaviour, IPointerEnterHandler, IPointerClickHa
 
 
     void Start()
-    {
+    {   
         image = GetComponent<Image>();
         audioSource = GetComponent<AudioSource>();
+        PauseOn();
     }
 
 
@@ -42,7 +43,14 @@ public class PauseManager : MonoBehaviour, IPointerEnterHandler, IPointerClickHa
     {
         if (Keyboard.current.spaceKey.wasPressedThisFrame)
         {
-            TogglePause(); 
+            if (isPaused == true)
+            {
+                PauseOff();
+            }
+            else
+            {
+                PauseOn();
+            }
         }
 
         // ####################################################################################
@@ -63,31 +71,46 @@ public class PauseManager : MonoBehaviour, IPointerEnterHandler, IPointerClickHa
     // ########################################################################
 
 
-    public void TogglePause() // Лучше сделать 2 методами
-    {
-        isPaused = !isPaused;
-        Time.timeScale = isPaused ? 0f : 1f;
-
-        if (image.sprite == defaultSprite)
+    public void PauseOn()
+    {   
+        if (isPaused == false)
         {
-            image.sprite = onClickSprite;
+            isPaused = true;
+            Time.timeScale = 0f;
+            image.sprite = pausedSprite;
+            Debug.Log($"PauseManager: Игра стоит на паузе. TimeScale: {Time.timeScale}. Image Sprite: {image.sprite}.");
         }
-        else
-        {
-            image.sprite = defaultSprite;
-        }
+    }
 
-        Debug.Log($"PauseManager: Игра {(isPaused ? "на паузе" : "продолжается")}.");
+    public void PauseOff()
+    {   
+        if (isPaused == true)
+        {
+            isPaused = false;
+            Time.timeScale = 1f;
+            image.sprite = unpausedSprite;
+            Debug.Log($"PauseManager: Игра продолжается.  TimeScale: {Time.timeScale}. Image Sprite: {image.sprite}.");
+        }
     }
 
 
+    //To do: потом отдельный скрипт для звука UI клавиш сделать
     public void OnPointerEnter(PointerEventData eventData)
     {   
         audioSource.PlayOneShot(hoverAudio);
     }
+
     public void OnPointerClick(PointerEventData eventData)
     {   
         audioSource.PlayOneShot(clickAudio);
-        TogglePause();
+
+        if (isPaused == true)
+        {
+            PauseOff();
+        }
+        else
+        {
+            PauseOn();
+        }
     }
 }
