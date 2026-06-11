@@ -97,7 +97,7 @@ public class EnemyWeaponSystem : MonoBehaviour
     }
 
 
-    IEnumerator ShotCoroutine()
+    private IEnumerator ShotCoroutine()
     {   
         isShoting = true;
         currentAmmo--;
@@ -121,7 +121,7 @@ public class EnemyWeaponSystem : MonoBehaviour
         isShoting = false;
     }
 
-    IEnumerator ReloadCorutine()
+    private IEnumerator ReloadCorutine()
     {   
         isReloading = true;    
         DropMagazine(); 

@@ -91,13 +91,13 @@ public class PlayerWeaponSystem : MonoBehaviour
         {
             if (isShoting == false && isReloading == false)
             {
-                StartCoroutine(ReloadCorutine());
+                StartCoroutine(ReloadCoroutine());
             }
         }
     }
 
 
-    IEnumerator ShotCoroutine()
+    private IEnumerator ShotCoroutine()
     {   
         isShoting = true;
         currentAmmo--;
@@ -121,7 +121,8 @@ public class PlayerWeaponSystem : MonoBehaviour
         isShoting = false;
     }
 
-    IEnumerator ReloadCorutine()
+    public void Reload() => StartCoroutine(ReloadCoroutine());
+    private IEnumerator ReloadCoroutine()
     {   
         isReloading = true;    
         DropMagazine(); 
