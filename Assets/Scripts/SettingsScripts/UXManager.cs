@@ -1,7 +1,6 @@
-using UnityEngine.EventSystems;
 using UnityEngine;
 
-public class UXManager : MonoBehaviour, IPointerEnterHandler, IPointerClickHandler
+public class UXManager : MonoBehaviour
 {       
     /* Hitbox:
     Менеджер управляющий UX панелью игрока
@@ -11,45 +10,58 @@ public class UXManager : MonoBehaviour, IPointerEnterHandler, IPointerClickHandl
     [Tooltip("Трансформ игрока")]
     public Transform playerTransform;
     private PlayerController playerController;
+    private PlayerWeaponSystem playerWeaponSystem;
     private PauseManager pauseManager;
-
-    [Header("Настройки звука:")]
-    [Tooltip("Звук при наведении")]
-    public AudioClip hoverAudio;
-    [Tooltip("Звук при нажатии")]
-    public AudioClip clickAudio;
-    private AudioSource audioSource;
+    // Добавить флажек для защиты допустим isUxOpen 
 
 
 
     void Start()
     {       
         playerController = playerTransform.GetComponent<PlayerController>();
+        playerWeaponSystem = playerTransform.GetComponent<PlayerWeaponSystem>();
         pauseManager = FindFirstObjectByType<PauseManager>();
-        audioSource = GetComponent<AudioSource>();
     }
 
 
     void Update()
     {
         transform.position = new Vector3(playerTransform.position.x, playerTransform.position.y, transform.position.z);
-
-        // Через проверку луча делать мб?
+        //To do: сделать так чтобы он подхватывал все скрипты и методы можно было вызвать в кнопках
     }
 
 
-    //To do: потом отдельный скрипт для звука UI клавиш сделать
-    public void OnPointerEnter(PointerEventData eventData)
+    public void ReloadWeapon()
     {   
-        audioSource.PlayOneShot(hoverAudio);
+        //To do: Вообще должно вызываться после того как пауза закончится (мб буфер действий поможет?)
+        pauseManager.PauseOff();
+        CloseUX();
+        playerWeaponSystem.ReloadWeapon();
     }
 
-    public void OnPointerClick(PointerEventData eventData)
-    {
-        audioSource.PlayOneShot(clickAudio);
-        PlayerController.isUXOpen = false;
+    public void ClearPathPoints()
+    {   
         pauseManager.PauseOff();
-        gameObject.SetActive(false);
-        Debug.Log("Просто тестовый лог который показывает закртие панели.");
+        CloseUX();
+        playerController.ClearPathPoints();
+    }
+
+
+    public void OpenUX()
+    {   
+        // Добавить защиту от повторного использования через флажек
+        PlayerController.isUxOpen = true;
+        pauseManager.PauseOn();
+        foreach (Transform child in transform) child.gameObject.SetActive(true);
+        Debug.Log($"UXManager: UX панель бойца {playerTransform.name} активирована. Режим планирования пути для всех бойцов заблокирован.");
+    }
+
+    public void CloseUX()
+    {   
+        // Добавить защиту от повторного использования через флажек
+        PlayerController.isUxOpen = false;
+        pauseManager.PauseOff();
+        foreach (Transform child in transform) child.gameObject.SetActive(false);
+        Debug.Log($"UXManager: UX панель бойца {playerTransform.name} деактивирована. Режим планирования пути для всех бойцов разблокирован.");
     }
 }

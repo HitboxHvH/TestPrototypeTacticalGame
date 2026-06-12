@@ -22,7 +22,7 @@ public class PlayerController : MonoBehaviour
     [Tooltip("Порог добавления точек")]
     public float pathSmoothness = 0.05f;
     [Tooltip("Минимальное расстояние до стены")]
-    public float safeDistance = 0.05f;
+    public float safeDistance = 0.115f;
     private List<Vector2> pathPoints = new List<Vector2>();
     private LineRenderer lineRenderer;
     private LayerMask wallLayer;
@@ -32,10 +32,10 @@ public class PlayerController : MonoBehaviour
 
     // ######################################
 
-    public GameObject uxPanel; // ренеймнуть нужно
-    public static bool isUXOpen = false; // Временно публична потом сделать приватной
-    private PauseManager pauseManager;
+    public GameObject uxPanel;
+    private UXManager uxManager;
     private RaycastHit2D playerHit;
+    public static bool isUxOpen = false; // Потом в идеал надо приватной сделать
 
     // ######################################
 
@@ -53,7 +53,7 @@ public class PlayerController : MonoBehaviour
         rb2D = GetComponent<Rigidbody2D>();
         lineRenderer = GetComponent<LineRenderer>();
         wallLayer = LayerMask.GetMask("Wall");
-        pauseManager = FindFirstObjectByType<PauseManager>();
+        if (uxPanel != null) uxManager = uxPanel.GetComponent<UXManager>();
         audioSource = transform.Find("Legs").GetComponent<AudioSource>();
         animator = transform.Find("Legs").GetComponent<Animator>();
 
@@ -69,24 +69,28 @@ public class PlayerController : MonoBehaviour
     void Update()
     {
         Vector2 mousePosition = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
-        if (isUXOpen == false) playerHit = Physics2D.Raycast(mousePosition, Vector2.zero);
+        if (isUxOpen == false) playerHit = Physics2D.Raycast(mousePosition, Vector2.zero);
 
-        if (Mouse.current.rightButton.wasPressedThisFrame) 
-        {   
-            if (playerHit.collider != null && uxPanel != null && playerHit.collider.gameObject == gameObject && isUXOpen == false)
+
+        if (isUxOpen == false && Mouse.current.rightButton.wasPressedThisFrame)
+        {
+            if (playerHit.collider != null && uxPanel != null && playerHit.collider.gameObject == gameObject)
             {   
-                isUXOpen = true;
-                pauseManager.PauseOn();
-                uxPanel.SetActive(true);
-                Debug.Log($"PlayerContoller: UX панель бойца {name} активирована. Режим планирования пути для всех бойцов заблокирован. isUXOpen {isUXOpen}.");
+                uxManager.OpenUX();
             }
         }
+        //else
+        //{
+        // //To do: Потом добавить закрытие UX если ты нажал на свободное место где нету UX    
+        //}
+        
 
-        if (Mouse.current.leftButton.wasPressedThisFrame)
+        if (isUxOpen == false && Mouse.current.leftButton.wasPressedThisFrame)
         {   
-            if (playerHit.collider != null && playerHit.collider.gameObject == gameObject && isUXOpen == false)
+            if (playerHit.collider != null && playerHit.collider.gameObject == gameObject)
             {   
                 //To do: Добавить возможность продолжить моделировать путь из любой точки пути
+                //To do: Сделать так чтобы боец сразу шел по пути не дожидаясь пока его достроят
                 isDragging = true;
                 lineRenderer.positionCount = 1;
                 lineRenderer.SetPosition(0, transform.position);
@@ -163,7 +167,6 @@ public class PlayerController : MonoBehaviour
 
     public void ClearPathPoints()
     {       
-        //To do: Добавить закрытие UI после использования
         isMoving = false;
         lineRenderer.positionCount = 0;
         Debug.Log($"PlayerController: Путь бойца {name} очищен. Удалено {pathPoints.Count} точек.");
