@@ -121,10 +121,16 @@ public class PlayerWeaponSystem : MonoBehaviour
         isShoting = false;
     }
 
-    public void ReloadWeapon() => StartCoroutine(ReloadCoroutine());//To do: Доработать чтобы нельзя было перезярядить заряженное оружие
+    public void ReloadWeapon() => StartCoroutine(ReloadCoroutine());
     private IEnumerator ReloadCoroutine()
-    {   
-        isReloading = true;    
+    {
+        if (currentAmmo >= magazineSize || isReloading == true)
+        {
+            Debug.Log($"PlayerWeaponSystem: Перезарядка невозможна. Магазин полный или уже идёт перезарядка.");
+            yield break;
+        }
+        
+        isReloading = true;
         DropMagazine(); 
         audioSource.PlayOneShot(reloadAudio);
         yield return new WaitForSeconds(reloadTime);  

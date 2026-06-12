@@ -49,7 +49,6 @@ public class UXManager : MonoBehaviour
 
     public void OpenUX()
     {   
-        // Добавить защиту от повторного использования через флажек
         PlayerController.isUxOpen = true;
         pauseManager.PauseOn();
         foreach (Transform child in transform) child.gameObject.SetActive(true);
@@ -58,10 +57,16 @@ public class UXManager : MonoBehaviour
 
     public void CloseUX()
     {   
-        // Добавить защиту от повторного использования через флажек
         PlayerController.isUxOpen = false;
         pauseManager.PauseOff();
         foreach (Transform child in transform) child.gameObject.SetActive(false);
         Debug.Log($"UXManager: UX панель бойца {playerTransform.name} деактивирована. Режим планирования пути для всех бойцов разблокирован.");
+    }
+
+    public static void CloseAllUX()
+    {
+        UXManager[] allManagers = FindObjectsByType<UXManager>(FindObjectsSortMode.None);
+        foreach (UXManager manager in allManagers) manager.CloseUX();
+        Debug.Log($"UXManager: Все UX панели закрыты. Кол-во закрытых панелей: {allManagers.Length}.");
     }
 }

@@ -14,6 +14,7 @@ public class PlayerController : MonoBehaviour
     [Header("Настройки передвижения:")]
     [Tooltip("Скорость передвижения")]
     public float moveSpeed;
+    private bool isPathSet = false;
     private bool isMoving = false;
     private Rigidbody2D rb2D;
 
@@ -34,6 +35,7 @@ public class PlayerController : MonoBehaviour
 
     public GameObject uxPanel;
     private UXManager uxManager;
+    private PauseManager pauseManager;
     private RaycastHit2D playerHit;
     public static bool isUxOpen = false; // Потом в идеал надо приватной сделать
 
@@ -53,7 +55,8 @@ public class PlayerController : MonoBehaviour
         rb2D = GetComponent<Rigidbody2D>();
         lineRenderer = GetComponent<LineRenderer>();
         wallLayer = LayerMask.GetMask("Wall");
-        if (uxPanel != null) uxManager = uxPanel.GetComponent<UXManager>();
+        uxManager = uxPanel.GetComponent<UXManager>();
+        pauseManager = FindFirstObjectByType<PauseManager>();
         audioSource = transform.Find("Legs").GetComponent<AudioSource>();
         animator = transform.Find("Legs").GetComponent<Animator>();
 
@@ -142,17 +145,17 @@ public class PlayerController : MonoBehaviour
             }
 
             currentPointIndex = 0;
-            isMoving = true;
+            isPathSet = true;
             Debug.Log($"PlayerController: Боец {name} идёт по пути из {pathPoints.Count} точек.");
         }
 
 
-        // To do: не много переделать
-        bool isActuallyMoving = isMoving && rb2D.linearVelocity.magnitude > 0.1f;
-        animator.SetBool("IsWalking", isActuallyMoving);
+        // To do: При планировки пути во время паузы все ок но если начать движение а потом продолжить тогда когда будет пауза будет баг со звуком
+        isMoving = isPathSet == true && rb2D.linearVelocity.magnitude > 0.1f && pauseManager.paused == false;
+        animator.SetBool("IsWalking", isMoving);
 
-        if (isActuallyMoving)
-        {
+        if (isMoving == true)
+        {   
             if (!audioSource.isPlaying)
             {
                 audioSource.PlayOneShot(walkAudio);
@@ -167,7 +170,13 @@ public class PlayerController : MonoBehaviour
 
     public void ClearPathPoints()
     {       
-        isMoving = false;
+        if (pathPoints.Count == 0 && isPathSet == false)
+        {
+            Debug.Log($"PlayerController: Путь бойца {name} уже пуст.");
+            return;
+        }
+
+        isPathSet = false;
         lineRenderer.positionCount = 0;
         Debug.Log($"PlayerController: Путь бойца {name} очищен. Удалено {pathPoints.Count} точек.");
         pathPoints.Clear(); 
@@ -176,10 +185,11 @@ public class PlayerController : MonoBehaviour
 
     void FixedUpdate()
     {
-        if (isMoving == true && pathPoints.Count > 0)
+        if (isPathSet == true && pathPoints.Count > 0)
         {
             Vector2 currentTarget = pathPoints[currentPointIndex];
-            rb2D.MovePosition(Vector2.MoveTowards(rb2D.position, currentTarget, moveSpeed * Time.fixedDeltaTime));
+            Vector2 direction = (currentTarget - rb2D.position).normalized;
+            rb2D.linearVelocity = direction * moveSpeed;
 
             Vector2 directionToTarget = currentTarget - rb2D.position;
             if (directionToTarget != Vector2.zero)
@@ -187,7 +197,6 @@ public class PlayerController : MonoBehaviour
                 float angle = Mathf.Atan2(directionToTarget.y, directionToTarget.x) * Mathf.Rad2Deg;
                 transform.rotation = Quaternion.Euler(0, 0, angle + 90f);
             }
-
 
             lineRenderer.positionCount = pathPoints.Count - currentPointIndex;
             for (int i = 0; i < lineRenderer.positionCount; i++)
@@ -200,11 +209,16 @@ public class PlayerController : MonoBehaviour
                 currentPointIndex++;
                 if (currentPointIndex >= pathPoints.Count)
                 {   
-                    isMoving = false;
+                    rb2D.linearVelocity = Vector2.zero;
+                    isPathSet = false;
                     Debug.Log($"PlayerController: Боец {name} дошёл до конца пути. Удалено {pathPoints.Count} точек.");
                     pathPoints.Clear();
                 }
             }
+        }
+        else
+        {
+            rb2D.linearVelocity = Vector2.zero;
         }
     }
 }
