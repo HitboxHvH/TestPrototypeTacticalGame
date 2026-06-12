@@ -22,7 +22,7 @@ public class PlayerController : MonoBehaviour
     [Tooltip("Порог добавления точек")]
     public float pathSmoothness = 0.05f;
     [Tooltip("Минимальное расстояние до стены")]
-    public float safeDistance = 0.05f;
+    public float safeDistance = 0.115f;
     private List<Vector2> pathPoints = new List<Vector2>();
     private LineRenderer lineRenderer;
     private LayerMask wallLayer;
@@ -32,8 +32,10 @@ public class PlayerController : MonoBehaviour
 
     // ######################################
 
-    public GameObject uxPanel; // ренеймнуть нужно
-    private PauseManager pauseManager;
+    public GameObject uxPanel;
+    private UXManager uxManager;
+    private RaycastHit2D playerHit;
+    public static bool isUxOpen = false; // Потом в идеал надо приватной сделать
 
     // ######################################
 
@@ -42,7 +44,7 @@ public class PlayerController : MonoBehaviour
     [Tooltip("Звук ходьбы")]
     public AudioClip walkAudio;
     private AudioSource audioSource;
-    private Animator animator;
+    private Animator animator; // Можно будет выше вынести
 
 
 
@@ -51,7 +53,7 @@ public class PlayerController : MonoBehaviour
         rb2D = GetComponent<Rigidbody2D>();
         lineRenderer = GetComponent<LineRenderer>();
         wallLayer = LayerMask.GetMask("Wall");
-        pauseManager = FindFirstObjectByType<PauseManager>(); // Test
+        if (uxPanel != null) uxManager = uxPanel.GetComponent<UXManager>();
         audioSource = transform.Find("Legs").GetComponent<AudioSource>();
         animator = transform.Find("Legs").GetComponent<Animator>();
 
@@ -66,63 +68,65 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
-        Vector2 mousePos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+        Vector2 mousePosition = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+        if (isUxOpen == false) playerHit = Physics2D.Raycast(mousePosition, Vector2.zero);
 
-        if (Mouse.current.leftButton.wasPressedThisFrame)
+
+        if (isUxOpen == false && Mouse.current.rightButton.wasPressedThisFrame)
+        {
+            if (playerHit.collider != null && uxPanel != null && playerHit.collider.gameObject == gameObject)
+            {   
+                uxManager.OpenUX();
+            }
+        }
+        //else
+        //{
+        // //To do: Потом добавить закрытие UX если ты нажал на свободное место где нету UX    
+        //}
+        
+
+        if (isUxOpen == false && Mouse.current.leftButton.wasPressedThisFrame)
         {   
-            RaycastHit2D playerHit = Physics2D.Raycast(mousePos, Vector2.zero);
-
             if (playerHit.collider != null && playerHit.collider.gameObject == gameObject)
-            {
+            {   
+                //To do: Добавить возможность продолжить моделировать путь из любой точки пути
+                //To do: Сделать так чтобы боец сразу шел по пути не дожидаясь пока его достроят
                 isDragging = true;
                 lineRenderer.positionCount = 1;
                 lineRenderer.SetPosition(0, transform.position);
+                Debug.Log($"PlayerController: Боец {name} начал строить путь.");
             }
         }
 
-        if (Mouse.current.rightButton.wasPressedThisFrame)
-        {   
-            RaycastHit2D playerHit = Physics2D.Raycast(mousePos, Vector2.zero);
-
-            if (playerHit.collider != null && uxPanel != null && playerHit.collider.gameObject == gameObject)
-            {       
-                // Потом сделать такк чтобы при вызове паузы и нажатии не по UX, UX закрывался но пауза не прекращалась
-                pauseManager.PauseOn();
-                uxPanel.SetActive(true);
-                uxPanel.transform.position = transform.position; // Проблема в позиции надо лишь X/Y а Z копировать не надо
-            }
-            //else // Закрывается при этом на лкм
-            //{
-            //    uxPanel.SetActive(false);
-            //}
-        }
         
-
-
-
         if (isDragging == true)
         {   
-            //To do: Добавить возможность продолжить моделировать путь из любой точки пути
-            //To do: Баг со звуком он идет даже тогда когда игрок не двигается
-
-            RaycastHit2D wallHit = Physics2D.Raycast(mousePos, Vector2.zero, 0f, wallLayer);
+            RaycastHit2D wallHit = Physics2D.Raycast(mousePosition, Vector2.zero, 0f, wallLayer);
             if (wallHit.collider == null)
             {
                 Vector2 lastPoint = lineRenderer.positionCount > 1 ? (Vector2)lineRenderer.GetPosition(lineRenderer.positionCount - 1) : rb2D.position;
-                Vector2 directionToMouse = (mousePos - lastPoint).normalized;
-                float distanceToMouse = Vector2.Distance(lastPoint, mousePos);
+                Vector2 directionToMouse = (mousePosition - lastPoint).normalized;
+                float distanceToMouse = Vector2.Distance(lastPoint, mousePosition);
 
                 RaycastHit2D wallBetween = Physics2D.Raycast(lastPoint, directionToMouse, distanceToMouse, wallLayer);
-                Collider2D nearWall = Physics2D.OverlapCircle(mousePos, safeDistance, wallLayer);
+                if (wallBetween.collider != null) Debug.Log("PlayerController: Путь заблокирован стеной между точками.");
+
+                Collider2D nearWall = Physics2D.OverlapCircle(mousePosition, safeDistance, wallLayer);
+                if (nearWall != null) Debug.Log("PlayerController: Слишком близко к стене.");
 
                 if (wallBetween.collider == null && nearWall == null)
                 {
-                    if (lineRenderer.positionCount == 0 || Vector2.Distance(lineRenderer.GetPosition(lineRenderer.positionCount - 1), mousePos) > pathSmoothness)
+                    if (lineRenderer.positionCount == 0 || Vector2.Distance(lineRenderer.GetPosition(lineRenderer.positionCount - 1), mousePosition) > pathSmoothness)
                     {
                         lineRenderer.positionCount++;
-                        lineRenderer.SetPosition(lineRenderer.positionCount - 1, mousePos);
+                        lineRenderer.SetPosition(lineRenderer.positionCount - 1, mousePosition);
+                        Debug.Log($"PlayerController: Точка пути добавлена. Всего точек: {lineRenderer.positionCount}.");
                     }
                 }
+            }
+            else
+            {
+                Debug.Log("PlayerCotroller: Курсор на стене, точка не добавлена.");
             }
         }
 
@@ -143,9 +147,11 @@ public class PlayerController : MonoBehaviour
         }
 
 
-        animator.SetBool("IsWalking", isMoving == true);
+        // To do: не много переделать
+        bool isActuallyMoving = isMoving && rb2D.linearVelocity.magnitude > 0.1f;
+        animator.SetBool("IsWalking", isActuallyMoving);
 
-        if (isMoving)
+        if (isActuallyMoving)
         {
             if (!audioSource.isPlaying)
             {
@@ -160,11 +166,11 @@ public class PlayerController : MonoBehaviour
 
 
     public void ClearPathPoints()
-    {   
+    {       
         isMoving = false;
         lineRenderer.positionCount = 0;
-        pathPoints.Clear();
-        Debug.Log($"PlayerController: Путь бойца {name} очищен."); // To do: Дополнить лог инфрмацией сколько точек было удаленно
+        Debug.Log($"PlayerController: Путь бойца {name} очищен. Удалено {pathPoints.Count} точек.");
+        pathPoints.Clear(); 
     }
 
 
@@ -195,8 +201,8 @@ public class PlayerController : MonoBehaviour
                 if (currentPointIndex >= pathPoints.Count)
                 {   
                     isMoving = false;
+                    Debug.Log($"PlayerController: Боец {name} дошёл до конца пути. Удалено {pathPoints.Count} точек.");
                     pathPoints.Clear();
-                    Debug.Log($"PlayerController: Боец {name} дошёл до конца пути.");
                 }
             }
         }

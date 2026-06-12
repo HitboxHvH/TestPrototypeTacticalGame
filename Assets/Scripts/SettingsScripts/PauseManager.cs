@@ -1,11 +1,11 @@
-using UnityEngine;
-using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
+using UnityEngine;
 
 using UnityEngine.SceneManagement; // Временно потом убрать надо
 
-public class PauseManager : MonoBehaviour, IPointerEnterHandler, IPointerClickHandler
+public class PauseManager : MonoBehaviour
 {
     /* Hitbox:
     Менеджер паузы игры
@@ -20,21 +20,14 @@ public class PauseManager : MonoBehaviour, IPointerEnterHandler, IPointerClickHa
     public Sprite pausedSprite;
     private Image image;
     private bool isPaused = false;
-
-
-    [Header("Настройки звука:")]
-    [Tooltip("Звук при наведении")]
-    public AudioClip hoverAudio;
-    [Tooltip("Звук при нажатии")]
-    public AudioClip clickAudio;
-    private AudioSource audioSource;
+    private UXManager uxManager;
 
 
 
     void Start()
     {   
         image = GetComponent<Image>();
-        audioSource = GetComponent<AudioSource>();
+        uxManager = FindFirstObjectByType<UXManager>();
         PauseOn();
     }
 
@@ -88,29 +81,9 @@ public class PauseManager : MonoBehaviour, IPointerEnterHandler, IPointerClickHa
         {
             isPaused = false;
             Time.timeScale = 1f;
+            uxManager.CloseUX(); // Добавить только проверку
             image.sprite = unpausedSprite;
-            Debug.Log($"PauseManager: Игра продолжается.  TimeScale: {Time.timeScale}. Image Sprite: {image.sprite}.");
-        }
-    }
-
-
-    //To do: потом отдельный скрипт для звука UI клавиш сделать
-    public void OnPointerEnter(PointerEventData eventData)
-    {   
-        audioSource.PlayOneShot(hoverAudio);
-    }
-
-    public void OnPointerClick(PointerEventData eventData)
-    {   
-        audioSource.PlayOneShot(clickAudio);
-
-        if (isPaused == true)
-        {
-            PauseOff();
-        }
-        else
-        {
-            PauseOn();
+            Debug.Log($"PauseManager: Игра продолжается. TimeScale: {Time.timeScale}. Image Sprite: {image.sprite}.");
         }
     }
 }

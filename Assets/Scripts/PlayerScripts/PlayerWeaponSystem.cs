@@ -37,7 +37,7 @@ public class PlayerWeaponSystem : MonoBehaviour
 
     [Header("Настройки перезарядки:")]
     [Tooltip("Размер магазина")]
-    public int magazineSize = 30;
+    public int magazineSize;
     private int currentAmmo; 
 
     [Tooltip("Время перезарядки")] //To do: Идея сделать полную и тактическую перезарядку.
@@ -91,13 +91,13 @@ public class PlayerWeaponSystem : MonoBehaviour
         {
             if (isShoting == false && isReloading == false)
             {
-                StartCoroutine(ReloadCorutine());
+                StartCoroutine(ReloadCoroutine());
             }
         }
     }
 
 
-    IEnumerator ShotCoroutine()
+    private IEnumerator ShotCoroutine()
     {   
         isShoting = true;
         currentAmmo--;
@@ -121,7 +121,8 @@ public class PlayerWeaponSystem : MonoBehaviour
         isShoting = false;
     }
 
-    IEnumerator ReloadCorutine()
+    public void ReloadWeapon() => StartCoroutine(ReloadCoroutine());//To do: Доработать чтобы нельзя было перезярядить заряженное оружие
+    private IEnumerator ReloadCoroutine()
     {   
         isReloading = true;    
         DropMagazine(); 
