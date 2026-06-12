@@ -126,7 +126,7 @@ public class PlayerWeaponSystem : MonoBehaviour
     {
         if (currentAmmo >= magazineSize || isReloading == true)
         {
-            Debug.Log($"PlayerWeaponSystem: Перезарядка невозможна. Магазин полный или уже идёт перезарядка.");
+            Debug.Log($"PlayerWeaponSystem: Бойцу {name} перезарядка невозможна. Магазин полный или уже идёт перезарядка.");
             yield break;
         }
         

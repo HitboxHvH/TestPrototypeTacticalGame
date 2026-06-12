@@ -37,14 +37,7 @@ public class PauseManager : MonoBehaviour
     {
         if (Keyboard.current.spaceKey.wasPressedThisFrame)
         {
-            if (isPaused == true)
-            {
-                PauseOff();
-            }
-            else
-            {
-                PauseOn();
-            }
+            TogglePause();
         }
 
         // ####################################################################################
@@ -85,6 +78,18 @@ public class PauseManager : MonoBehaviour
             UXManager.CloseAllUX(); // Добавить только проверку
             image.sprite = unpausedSprite;
             Debug.Log($"PauseManager: Игра продолжается. TimeScale: {Time.timeScale}. Image Sprite: {image.sprite}.");
+        }
+    }
+
+    public void TogglePause()
+    {
+        if (isPaused == true) 
+        {
+            PauseOff();
+        }
+        else 
+        {
+            PauseOn();
         }
     }
 }
