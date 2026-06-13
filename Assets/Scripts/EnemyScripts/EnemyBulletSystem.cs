@@ -44,7 +44,7 @@ public class EnemyBulletSystem : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            other.gameObject.GetComponent<PlayerHealthSystem>().DamageUpdate(bulletDamage);
+            other.gameObject.GetComponent<PlayerHealthSystem>().DamageUpdate(bulletDamage, transform.position);
             DestroyBulletByCollision(other);
         }
         else if (other.CompareTag("Wall"))

@@ -19,6 +19,7 @@ public class PlayerHealthSystem : MonoBehaviour
     private Animator animator;
     private Transform playerLegs;
     private PlayerWeaponSystem playerWeaponSystem;
+    private PlayerVisionSystem playerVisionSystem;
     private PlayerController playerController;
 
 
@@ -36,6 +37,7 @@ public class PlayerHealthSystem : MonoBehaviour
         animator = GetComponent<Animator>();
         playerLegs = transform.Find("Legs");
         playerWeaponSystem = GetComponent<PlayerWeaponSystem>();
+        playerVisionSystem = GetComponent<PlayerVisionSystem>();
         playerController = GetComponent<PlayerController>();
         audioSource = GetComponent<AudioSource>();
     }
@@ -50,9 +52,16 @@ public class PlayerHealthSystem : MonoBehaviour
         }
     }
 
-    public void DamageUpdate(float enterDamage) 
+    public void DamageUpdate(float enterDamage, Vector2 attackerPosition) 
     {
         if (isDead == true) return;
+
+        if (playerVisionSystem.nearestTarget == null)
+        {
+            Vector2 directionToAttacker = attackerPosition - (Vector2)transform.position;
+            transform.up = -directionToAttacker;
+            Debug.Log($"PlayerHealthSystem: Боец {name} развернулся к атакующему противнику.");
+        }
 
         if (currentHealth > 0 && enterDamage < currentHealth)
         {
@@ -77,9 +86,11 @@ public class PlayerHealthSystem : MonoBehaviour
         playerController.ClearPathPoints();
         animator.SetBool("IsDead", true);
         GetComponent<Collider2D>().enabled = false;
+        GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
         
         playerWeaponSystem.enabled = false;
+        playerVisionSystem.enabled = false;
         playerController.enabled = false;
-        Debug.Log($"PlayerHealthSystem: Боец {name} погиб. Скрипты {playerWeaponSystem},{playerController} отключены.");
+        Debug.Log($"PlayerHealthSystem: Боец {name} погиб. Скрипты {playerWeaponSystem},{playerController},{playerVisionSystem} отключены.");
     }
 }

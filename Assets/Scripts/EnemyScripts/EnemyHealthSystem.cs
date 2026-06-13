@@ -18,6 +18,7 @@ public class EnemyHealthSystem : MonoBehaviour
     private Animator animator;
     private Transform enemyLegs;
     private EnemyWeaponSystem enemyWeaponSystem;
+    private EnemyVisionSystem enemyVisionSystem;
     private EnemyController enemyController;
 
 
@@ -35,6 +36,7 @@ public class EnemyHealthSystem : MonoBehaviour
         animator = GetComponent<Animator>();
         enemyLegs = transform.Find("Legs");
         enemyWeaponSystem = GetComponent<EnemyWeaponSystem>();
+        enemyVisionSystem = GetComponent<EnemyVisionSystem>();
         enemyController = GetComponent<EnemyController>();
         audioSource = GetComponent<AudioSource>();
     }
@@ -42,22 +44,29 @@ public class EnemyHealthSystem : MonoBehaviour
 
     void Update()
     {
-        if (currentHealth > maxHealth)
+        if (currentHealth > maxHealth) // Лучше это считать в демедж апдейте
         {
             currentHealth = maxHealth;
         }
     }
 
-    public void DamageUpdate(float enterDamage) 
+    public void DamageUpdate(float enterDamage, Vector2 attackerPosition)
     {
         if (isDead == true) return;
+
+        if (enemyVisionSystem.nearestTarget == null)
+        {
+            Vector2 directionToAttacker = attackerPosition - (Vector2)transform.position;
+            transform.up = -directionToAttacker;
+            Debug.Log($"EnemyHealthSystem: Противник {name} развернулся к атакующему бойцу.");
+        }
 
         if (currentHealth > 0 && enterDamage < currentHealth)
         {
             currentHealth -= enterDamage;
             audioSource.PlayOneShot(damageAudio);
             //To do: Позже добавить эффект крови при попадании
-            Debug.Log($"PlayerHealthSystem: Противнику: {name} нанесен: -{enterDamage}% здоровья. Текущий уровень здоровья: {currentHealth}%.");
+            Debug.Log($"EnemyHealthSystem: Противнику: {name} нанесен: -{enterDamage}% здоровья. Текущий уровень здоровья: {currentHealth}%.");
         }
         else 
         {
@@ -74,9 +83,11 @@ public class EnemyHealthSystem : MonoBehaviour
         enemyLegs.gameObject.SetActive(false);
         animator.SetBool("IsDead", true);
         GetComponent<Collider2D>().enabled = false;
+        // To do: Позже как будет ригидбоди динамик добавить обнуление велосити
 
         enemyWeaponSystem.enabled = false;
+        enemyVisionSystem.enabled = false;
         enemyController.enabled = false;
-        Debug.Log($"EnemyHealthSystem: Противник: {name} погиб. Скрипты {enemyWeaponSystem}(здесь скрипты дописать) отключены."); 
+        Debug.Log($"EnemyHealthSystem: Противник: {name} погиб. Скрипты {enemyWeaponSystem},{enemyVisionSystem},{enemyController} отключены."); 
     }
 }
