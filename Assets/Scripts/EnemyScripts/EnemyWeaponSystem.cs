@@ -123,6 +123,12 @@ public class EnemyWeaponSystem : MonoBehaviour
 
     private IEnumerator ReloadCorutine()
     {   
+        if (currentAmmo >= magazineSize || isReloading == true)
+        {
+            Debug.Log($"EnemyWeaponSystem: Противнику {name} перезарядка невозможна. Магазин полный или уже идёт перезарядка.");
+            yield break;
+        }
+
         isReloading = true;    
         DropMagazine(); 
         audioSource.PlayOneShot(reloadAudio);

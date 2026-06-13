@@ -39,6 +39,10 @@ public class PlayerController : MonoBehaviour
     private RaycastHit2D playerHit;
     public static bool isUxOpen = false; // Потом в идеал надо приватной сделать
 
+    // #############################################
+
+    private PlayerGrenadeSystem grenadeSystem;
+
     // ######################################
 
 
@@ -58,6 +62,7 @@ public class PlayerController : MonoBehaviour
         uxManager = uxPanel.GetComponent<UXManager>();
         pauseManager = FindFirstObjectByType<PauseManager>();
         audioSource = transform.Find("Legs").GetComponent<AudioSource>();
+        grenadeSystem = GetComponent<PlayerGrenadeSystem>();// Test
         animator = transform.Find("Legs").GetComponent<Animator>();
 
         // To do: потом поиграться с значениями и выставить их вручную
@@ -75,7 +80,26 @@ public class PlayerController : MonoBehaviour
         if (isUxOpen == false) playerHit = Physics2D.Raycast(mousePosition, Vector2.zero);
 
 
-        if (isUxOpen == false && Mouse.current.rightButton.wasPressedThisFrame)
+        // ##############################################################
+        //if (Keyboard.current.gKey.isPressed && playerHit.collider != null && playerHit.collider.gameObject == gameObject)
+        //{
+        //
+        //    if (Keyboard.current.gKey.wasPressedThisFrame) 
+        //    {
+        //        grenadeSystem.StartPlanning(transform.position);
+        //    }
+        //
+        //    grenadeSystem.UpdatePlanning(mousePosition);
+        //}
+
+        //if (Keyboard.current.gKey.wasReleasedThisFrame)
+        //{
+        //    grenadeSystem.ThrowGrenade();
+        //}   
+        // ##############################################################
+
+
+        if (isUxOpen == false && Mouse.current.rightButton.wasReleasedThisFrame)
         {
             if (playerHit.collider != null && uxPanel != null && playerHit.collider.gameObject == gameObject)
             {   

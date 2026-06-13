@@ -12431,8 +12431,9 @@ GameObject:
   - component: {fileID: 567588610}
   - component: {fileID: 567588620}
   - component: {fileID: 567588619}
-  - component: {fileID: 567588615}
   - component: {fileID: 567588618}
+  - component: {fileID: 567588615}
+  - component: {fileID: 567588622}
   - component: {fileID: 567588613}
   - component: {fileID: 567588617}
   - component: {fileID: 567588614}
@@ -12884,6 +12885,21 @@ LineRenderer:
   m_UseWorldSpace: 1
   m_Loop: 0
   m_ApplyActiveColorSpace: 1
+--- !u!114 &567588622
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 567588609}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9abd5f37c3561b142802772e3bd5184a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerGrenadeSystem
+  grenadePrefab: {fileID: 4359804760745582139, guid: add0feaccbdaabb4fb55ece489f6eb3d, type: 3}
+  grenadeSpeed: 5
+  maxThrowDistance: 10
 --- !u!1 &569628414
 GameObject:
   m_ObjectHideFlags: 0
@@ -24015,8 +24031,9 @@ GameObject:
   - component: {fileID: 1656531905}
   - component: {fileID: 1656531904}
   - component: {fileID: 1656531902}
-  - component: {fileID: 1656531901}
   - component: {fileID: 1656531900}
+  - component: {fileID: 1656531901}
+  - component: {fileID: 1656531907}
   - component: {fileID: 1656531899}
   - component: {fileID: 1656531898}
   - component: {fileID: 1656531897}
@@ -24468,6 +24485,21 @@ Transform:
   - {fileID: 276380318}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 90}
+--- !u!114 &1656531907
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1656531894}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9abd5f37c3561b142802772e3bd5184a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerGrenadeSystem
+  grenadePrefab: {fileID: 4359804760745582139, guid: add0feaccbdaabb4fb55ece489f6eb3d, type: 3}
+  grenadeSpeed: 5
+  maxThrowDistance: 10
 --- !u!1 &1662593749
 GameObject:
   m_ObjectHideFlags: 0
@@ -26867,8 +26899,9 @@ GameObject:
   - component: {fileID: 2137084907}
   - component: {fileID: 2137084906}
   - component: {fileID: 2137084904}
-  - component: {fileID: 2137084903}
   - component: {fileID: 2137084902}
+  - component: {fileID: 2137084903}
+  - component: {fileID: 2137084909}
   - component: {fileID: 2137084901}
   - component: {fileID: 2137084900}
   - component: {fileID: 2137084899}
@@ -27320,6 +27353,21 @@ Transform:
   - {fileID: 2022155938}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 90}
+--- !u!114 &2137084909
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2137084896}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9abd5f37c3561b142802772e3bd5184a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerGrenadeSystem
+  grenadePrefab: {fileID: 4359804760745582139, guid: add0feaccbdaabb4fb55ece489f6eb3d, type: 3}
+  grenadeSpeed: 5
+  maxThrowDistance: 10
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

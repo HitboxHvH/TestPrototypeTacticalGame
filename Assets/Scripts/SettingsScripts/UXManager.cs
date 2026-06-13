@@ -57,7 +57,6 @@ public class UXManager : MonoBehaviour
 
     public void CloseUX()
     {   
-        
         PlayerController.isUxOpen = false;
         pauseManager.PauseOff();
         foreach (Transform child in transform) child.gameObject.SetActive(false);
