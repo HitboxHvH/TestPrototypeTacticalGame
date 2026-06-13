@@ -673,7 +673,7 @@ MonoBehaviour:
     m_HSlider: 0
     m_VSlider: 0
     m_IgnoreScrollWheelUntilClicked: 0
-    m_EnableMouseInput: 1
+    m_EnableMouseInput: 0
     m_EnableSliderZoomHorizontal: 0
     m_EnableSliderZoomVertical: 0
     m_UniformScale: 1
@@ -1413,9 +1413,9 @@ MonoBehaviour:
   m_AudioPlay: 0
   m_DebugDrawModesUseInteractiveLightBakingData: 0
   m_Position:
-    m_Target: {x: -1.7471876, y: -0.8915017, z: -0.0436358}
+    m_Target: {x: 1.5727788, y: -0.8553078, z: 0.01449816}
     speed: 2
-    m_Value: {x: -1.7471876, y: -0.8915017, z: -0.0436358}
+    m_Value: {x: 1.5727788, y: -0.8553078, z: 0.01449816}
   m_RenderMode: 0
   m_CameraMode:
     drawMode: 0
@@ -1465,9 +1465,9 @@ MonoBehaviour:
     speed: 2
     m_Value: {x: 0, y: 0, z: 0, w: 1}
   m_Size:
-    m_Target: 7.034638
+    m_Target: 5.5848007
     speed: 2
-    m_Value: 6.731711
+    m_Value: 5.5848007
   m_Ortho:
     m_Target: 1
     speed: 2
@@ -1550,7 +1550,7 @@ MonoBehaviour:
     m_SkipHidden: 0
     m_SearchArea: 1
     m_Folders:
-    - Assets/Prefabs
+    - Assets/Scripts/PlayerScripts
     m_Globs: []
     m_ProductIds: 
     m_AnyWithAssetOrigin: 0
@@ -1560,7 +1560,7 @@ MonoBehaviour:
   m_ViewMode: 1
   m_StartGridSize: 64
   m_LastFolders:
-  - Assets/Prefabs
+  - Assets/Scripts/PlayerScripts
   m_LastFoldersGridSize: -1
   m_LastProjectPath: C:\Users\ViCTUS\Desktop\LocalSave\TestPrototypeTacticalGame
   m_LockTracker:
@@ -1569,15 +1569,16 @@ MonoBehaviour:
   m_FolderTreeState:
     scrollPos: {x: 0, y: 97.20001}
     m_SelectedIDs:
-    - m_Data: 52722
+    - m_Data: 53028
     m_LastClickedID:
-      m_Data: 52722
+      m_Data: 53028
     m_ExpandedIDs:
     - m_Data: 0
     - m_Data: 51884
     - m_Data: 51886
     - m_Data: 51888
     - m_Data: 51890
+    - m_Data: 52726
     - m_Data: 1000000000
     m_RenameOverlay:
       m_UserAcceptedRename: 0
@@ -1643,7 +1644,7 @@ MonoBehaviour:
   m_ListAreaState:
     m_SelectedInstanceIDs: []
     m_LastClickedInstanceID: 0
-    m_HadKeyboardFocusLastEvent: 1
+    m_HadKeyboardFocusLastEvent: 0
     m_ExpandedInstanceIDs:
     - m_Data: 54008
     - m_Data: 50412
@@ -2199,8 +2200,8 @@ MonoBehaviour:
     m_DynamicPanelBehavior: 0
   m_ShowAlpha: 0
   m_MipLevel: 0
-  m_Zoom: -0.06749999
+  m_Zoom: 1
   m_ScrollPosition: {x: -2.1600037, y: 0}
   m_SelectedObject: {fileID: 0}
-  m_SelectedSpriteRectGUID: 5e97eb03825dee720800000000000000
+  m_SelectedSpriteRectGUID: 00000000000000000000000000000000
   m_LastUsedModuleTypeName: UnityEditor.U2D.Sprites.SpriteFrameModule

@@ -47,7 +47,7 @@ public class PlayerBulletSystem : MonoBehaviour
     {           
         if (other.CompareTag("Enemy"))
         {   
-            other.gameObject.GetComponent<EnemyHealthSystem>().DamageUpdate(bulletDamage);
+            other.gameObject.GetComponent<EnemyHealthSystem>().DamageUpdate(bulletDamage, transform.position);
             
             if (bulletPassMode == false)
             {   

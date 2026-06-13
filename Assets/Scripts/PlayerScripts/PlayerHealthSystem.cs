@@ -52,9 +52,16 @@ public class PlayerHealthSystem : MonoBehaviour
         }
     }
 
-    public void DamageUpdate(float enterDamage) 
+    public void DamageUpdate(float enterDamage, Vector2 attackerPosition) 
     {
         if (isDead == true) return;
+
+        if (playerVisionSystem.nearestTarget == null)
+        {
+            Vector2 directionToAttacker = attackerPosition - (Vector2)transform.position;
+            transform.up = -directionToAttacker;
+            Debug.Log($"PlayerHealthSystem: Боец {name} развернулся к атакующему противнику.");
+        }
 
         if (currentHealth > 0 && enterDamage < currentHealth)
         {

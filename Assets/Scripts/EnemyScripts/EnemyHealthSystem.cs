@@ -44,22 +44,29 @@ public class EnemyHealthSystem : MonoBehaviour
 
     void Update()
     {
-        if (currentHealth > maxHealth)
+        if (currentHealth > maxHealth) // Лучше это считать в демедж апдейте
         {
             currentHealth = maxHealth;
         }
     }
 
-    public void DamageUpdate(float enterDamage) 
+    public void DamageUpdate(float enterDamage, Vector2 attackerPosition)
     {
         if (isDead == true) return;
+
+        if (enemyVisionSystem.nearestTarget == null)
+        {
+            Vector2 directionToAttacker = attackerPosition - (Vector2)transform.position;
+            transform.up = -directionToAttacker;
+            Debug.Log($"EnemyHealthSystem: Противник {name} развернулся к атакующему бойцу.");
+        }
 
         if (currentHealth > 0 && enterDamage < currentHealth)
         {
             currentHealth -= enterDamage;
             audioSource.PlayOneShot(damageAudio);
             //To do: Позже добавить эффект крови при попадании
-            Debug.Log($"PlayerHealthSystem: Противнику: {name} нанесен: -{enterDamage}% здоровья. Текущий уровень здоровья: {currentHealth}%.");
+            Debug.Log($"EnemyHealthSystem: Противнику: {name} нанесен: -{enterDamage}% здоровья. Текущий уровень здоровья: {currentHealth}%.");
         }
         else 
         {
