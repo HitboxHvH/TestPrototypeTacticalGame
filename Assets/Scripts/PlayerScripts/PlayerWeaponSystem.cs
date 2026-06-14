@@ -20,6 +20,7 @@ public class PlayerWeaponSystem : MonoBehaviour
     public float maxShotDistance;
     private PlayerVisionSystem playerVisionSystem; // To do: Потом можно будет сделать просто 1 скрипт VisionSystem
     private Vector2 weaponDirection;
+    private LayerMask shotLayer;
     private RaycastHit2D weaponRaycast;
 
     [Tooltip("Задержка между выстрелами")]
@@ -60,6 +61,7 @@ public class PlayerWeaponSystem : MonoBehaviour
     void Start()
     {   
         playerVisionSystem = GetComponent<PlayerVisionSystem>();
+        shotLayer = shotLayer = LayerMask.GetMask("Player", "Wall"); //To do: лейер Player изменить на entity
         shotDir = transform.Find("ShotDir");
         currentAmmo = magazineSize;
         audioSource = GetComponent<AudioSource>();
@@ -71,7 +73,7 @@ public class PlayerWeaponSystem : MonoBehaviour
         if (playerVisionSystem.nearestTarget != null)
         {   
             weaponDirection = playerVisionSystem.nearestTarget.position - transform.position;
-            weaponRaycast = Physics2D.Raycast(shotDir.position, weaponDirection, maxShotDistance); //To do: потом выделение в гизмос сделать стоит
+            weaponRaycast = Physics2D.Raycast(shotDir.position, weaponDirection, maxShotDistance, shotLayer); //To do: потом выделение в гизмос сделать стоит
             transform.up = -weaponDirection;
         }
         else

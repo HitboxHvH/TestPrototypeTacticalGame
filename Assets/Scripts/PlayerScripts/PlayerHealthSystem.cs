@@ -11,7 +11,7 @@ public class PlayerHealthSystem : MonoBehaviour
     [Header("Настройки здоровья:")]
     [Tooltip("Текущий уровень здоровья")]
     public float currentHealth = 100; //To do: в теор можно сделать приватной так как нету смысла вручную выставлять все
-    private float maxHealth = 100; 
+    //private float maxHealth = 100; // To do: Когда добавится метод лечения использовать эту переменную как ограничитель
     private bool isDead = false;
     //private PlayerArmorSystem playerArmorSystem; // Потом добавить 
 
@@ -42,15 +42,6 @@ public class PlayerHealthSystem : MonoBehaviour
         audioSource = GetComponent<AudioSource>();
     }
 
-
-    void Update()
-    {   
-        // Как будто это можно добавить в DamageUpdate чтобы лишний раз не грузить операциями
-        if (currentHealth > maxHealth) 
-        {   
-            currentHealth = maxHealth;
-        }
-    }
 
     public void DamageUpdate(float enterDamage, Vector2 attackerPosition) 
     {

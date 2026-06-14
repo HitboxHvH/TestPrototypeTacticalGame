@@ -9245,7 +9245,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 147725174}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: ShotDir
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9883,7 +9883,7 @@ GameObject:
   - component: {fileID: 258431501}
   - component: {fileID: 258431500}
   - component: {fileID: 258431499}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Legs
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10095,7 +10095,7 @@ GameObject:
   - component: {fileID: 263370255}
   - component: {fileID: 263370254}
   - component: {fileID: 263370253}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Legs
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10338,7 +10338,7 @@ GameObject:
   - component: {fileID: 289669978}
   - component: {fileID: 289669977}
   - component: {fileID: 289669976}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Legs
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -12770,7 +12770,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 427f5fab46d75134dac53ba334b30561, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TestPlayerController
-  moveSpeed: 1.5
+  moveSpeed: 1
   pathSmoothness: 0.05
   safeDistance: 0.115
   uxPanel: {fileID: 140459469}
@@ -13124,7 +13124,7 @@ GameObject:
   - component: {fileID: 590852959}
   - component: {fileID: 590852958}
   - component: {fileID: 590852957}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Legs
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -13795,7 +13795,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 633455519}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: ShotDir
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14001,7 +14001,7 @@ GameObject:
   - component: {fileID: 681259687}
   - component: {fileID: 681259686}
   - component: {fileID: 681259685}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Enemy (11)
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -14344,7 +14344,7 @@ GameObject:
   - component: {fileID: 684719125}
   - component: {fileID: 684719124}
   - component: {fileID: 684719123}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Legs
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14653,7 +14653,7 @@ GameObject:
   - component: {fileID: 715458311}
   - component: {fileID: 715458310}
   - component: {fileID: 715458309}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Enemy (10)
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -14993,7 +14993,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 725604210}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: ShotDir
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -15199,7 +15199,7 @@ GameObject:
   - component: {fileID: 764458230}
   - component: {fileID: 764458229}
   - component: {fileID: 764458228}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Enemy (5)
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -15548,7 +15548,7 @@ GameObject:
   - component: {fileID: 765597806}
   - component: {fileID: 765597809}
   - component: {fileID: 765597805}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Enemy
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -16328,7 +16328,7 @@ GameObject:
   - component: {fileID: 843099391}
   - component: {fileID: 843099390}
   - component: {fileID: 843099389}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Legs
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -16872,7 +16872,7 @@ GameObject:
   - component: {fileID: 868062492}
   - component: {fileID: 868062494}
   - component: {fileID: 868062495}
-  m_Layer: 2
+  m_Layer: 7
   m_Name: TDS04_0002_Sandbags (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -17695,7 +17695,7 @@ GameObject:
   - component: {fileID: 923291387}
   - component: {fileID: 923291386}
   - component: {fileID: 923291385}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Legs
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19071,7 +19071,7 @@ GameObject:
   - component: {fileID: 1168816083}
   - component: {fileID: 1168816085}
   - component: {fileID: 1168816086}
-  m_Layer: 2
+  m_Layer: 7
   m_Name: TDS04_0002_Sandbags (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -21101,7 +21101,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1181760460}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: ShotDir
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -21516,7 +21516,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1282760950}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: ShotDir
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -22016,7 +22016,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1344138954}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: ShotDir
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -22467,7 +22467,7 @@ GameObject:
   - component: {fileID: 1363630478}
   - component: {fileID: 1363630477}
   - component: {fileID: 1363630476}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Enemy (3)
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -22807,7 +22807,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1396841392}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: ShotDir
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -23179,7 +23179,7 @@ GameObject:
   - component: {fileID: 1508574735}
   - component: {fileID: 1508574734}
   - component: {fileID: 1508574733}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Enemy (4)
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -23519,7 +23519,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1541021415}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: ShotDir
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -24404,7 +24404,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 427f5fab46d75134dac53ba334b30561, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TestPlayerController
-  moveSpeed: 1.5
+  moveSpeed: 1
   pathSmoothness: 0.05
   safeDistance: 0.115
   uxPanel: {fileID: 1205819681}
@@ -24512,7 +24512,7 @@ GameObject:
   - component: {fileID: 1662593750}
   - component: {fileID: 1662593752}
   - component: {fileID: 1662593753}
-  m_Layer: 2
+  m_Layer: 7
   m_Name: TDS04_0002_Sandbags
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -24684,7 +24684,7 @@ GameObject:
   - component: {fileID: 1677200332}
   - component: {fileID: 1677200331}
   - component: {fileID: 1677200330}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Enemy (2)
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -25245,7 +25245,7 @@ GameObject:
   - component: {fileID: 1852307549}
   - component: {fileID: 1852307548}
   - component: {fileID: 1852307547}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Enemy (1)
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -26687,7 +26687,7 @@ GameObject:
   - component: {fileID: 2032467566}
   - component: {fileID: 2032467565}
   - component: {fileID: 2032467564}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Legs
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -27272,7 +27272,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 427f5fab46d75134dac53ba334b30561, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TestPlayerController
-  moveSpeed: 1.5
+  moveSpeed: 1
   pathSmoothness: 0.05
   safeDistance: 0.115
   uxPanel: {fileID: 1564219809}
