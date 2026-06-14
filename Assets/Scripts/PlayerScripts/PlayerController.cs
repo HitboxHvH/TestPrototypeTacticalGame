@@ -26,7 +26,8 @@ public class PlayerController : MonoBehaviour
     public float safeDistance = 0.115f;
     private List<Vector2> pathPoints = new List<Vector2>();
     private LineRenderer lineRenderer;
-    private LayerMask wallLayer;
+    private LayerMask pathBlockLayer;
+    private RaycastHit2D playerHit;
     private int currentPointIndex = 0;
     private bool isDragging = false;
 
@@ -36,7 +37,6 @@ public class PlayerController : MonoBehaviour
     public GameObject uxPanel;
     private UXManager uxManager;
     private PauseManager pauseManager;
-    private RaycastHit2D playerHit;
     public static bool isUxOpen = false; // Потом в идеал надо приватной сделать
 
     // #############################################
@@ -58,7 +58,7 @@ public class PlayerController : MonoBehaviour
     {
         rb2D = GetComponent<Rigidbody2D>();
         lineRenderer = GetComponent<LineRenderer>();
-        wallLayer = LayerMask.GetMask("Wall");
+        pathBlockLayer = LayerMask.GetMask("Wall", "Obstacle");
         uxManager = uxPanel.GetComponent<UXManager>();
         pauseManager = FindFirstObjectByType<PauseManager>();
         audioSource = transform.Find("Legs").GetComponent<AudioSource>();
@@ -128,17 +128,17 @@ public class PlayerController : MonoBehaviour
         
         if (isDragging == true)
         {   
-            RaycastHit2D wallHit = Physics2D.Raycast(mousePosition, Vector2.zero, 0f, wallLayer);
+            RaycastHit2D wallHit = Physics2D.Raycast(mousePosition, Vector2.zero, 0f, pathBlockLayer);
             if (wallHit.collider == null)
             {
                 Vector2 lastPoint = lineRenderer.positionCount > 1 ? (Vector2)lineRenderer.GetPosition(lineRenderer.positionCount - 1) : rb2D.position;
                 Vector2 directionToMouse = (mousePosition - lastPoint).normalized;
                 float distanceToMouse = Vector2.Distance(lastPoint, mousePosition);
 
-                RaycastHit2D wallBetween = Physics2D.Raycast(lastPoint, directionToMouse, distanceToMouse, wallLayer);
+                RaycastHit2D wallBetween = Physics2D.Raycast(lastPoint, directionToMouse, distanceToMouse, pathBlockLayer);
                 if (wallBetween.collider != null) Debug.Log("PlayerController: Путь заблокирован стеной между точками.");
 
-                Collider2D nearWall = Physics2D.OverlapCircle(mousePosition, safeDistance, wallLayer);
+                Collider2D nearWall = Physics2D.OverlapCircle(mousePosition, safeDistance, pathBlockLayer);
                 if (nearWall != null) Debug.Log("PlayerController: Слишком близко к стене.");
 
                 if (wallBetween.collider == null && nearWall == null)

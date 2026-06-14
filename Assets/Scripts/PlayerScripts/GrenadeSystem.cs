@@ -71,7 +71,7 @@ public class GrenadeSystem : MonoBehaviour
         {
             if (hit.CompareTag("Enemy"))
             {
-                //hit.GetComponent<EnemyHealthSystem>()?.DamageUpdate(explosionDamage);
+                //hit.GetComponent<EnemyHealthSystem>()?.DamageUpdate(explosionDamage, Vector2 = null);
                 Debug.Log($"GrenadeSystem: Противник {hit.name} получил {explosionDamage} урона от взрыва.");
             }
         }

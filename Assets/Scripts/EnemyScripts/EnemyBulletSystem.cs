@@ -41,10 +41,36 @@ public class EnemyBulletSystem : MonoBehaviour
 
 
     void OnTriggerEnter2D(Collider2D other) 
-    {
+    {   
+        // Старый но рабочий вариант
+        //if (other.CompareTag("Player"))
+        //{
+        //    other.gameObject.GetComponent<PlayerHealthSystem>().DamageUpdate(bulletDamage, transform.position); // Рабочий вариант
+        //    DestroyBulletByCollision(other);
+        //}
+        //else if (other.CompareTag("Wall"))
+        //{
+        //    DestroyBulletByCollision(other);
+        //}
+
         if (other.CompareTag("Player"))
-        {
-            other.gameObject.GetComponent<PlayerHealthSystem>().DamageUpdate(bulletDamage, transform.position);
+        {   
+            //To do: Переделать потом
+
+            PlayerArmorPlate armorPlate = other.gameObject.GetComponent<PlayerArmorPlate>();
+            PlayerHealthSystem playerHealthSystem = other.gameObject.GetComponent<PlayerHealthSystem>();
+        
+            if (armorPlate != null)
+            {
+                armorPlate.TestMethod(bulletDamage, transform.position);
+                DestroyBulletByCollision(other);
+            }
+            else if (playerHealthSystem != null)
+            {
+                playerHealthSystem.DamageUpdate(bulletDamage, transform.position);
+                DestroyBulletByCollision(other);
+            }
+
             DestroyBulletByCollision(other);
         }
         else if (other.CompareTag("Wall"))
