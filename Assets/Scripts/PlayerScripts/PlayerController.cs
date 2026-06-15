@@ -28,6 +28,7 @@ public class PlayerController : MonoBehaviour
     private LineRenderer lineRenderer;
     private LayerMask pathBlockLayer;
     private RaycastHit2D playerHit;
+    private GameObject hoverIndicator;  // Test (потом ренеймнуть)
     private int currentPointIndex = 0;
     private bool isDragging = false;
 
@@ -59,6 +60,8 @@ public class PlayerController : MonoBehaviour
         rb2D = GetComponent<Rigidbody2D>();
         lineRenderer = GetComponent<LineRenderer>();
         pathBlockLayer = LayerMask.GetMask("Wall", "Obstacle");
+        hoverIndicator = transform.Find("HoverIndicator").gameObject; // Test
+        hoverIndicator.SetActive(false); // Test
         uxManager = uxPanel.GetComponent<UXManager>();
         pauseManager = FindFirstObjectByType<PauseManager>();
         audioSource = transform.Find("Legs").GetComponent<AudioSource>();
@@ -78,6 +81,19 @@ public class PlayerController : MonoBehaviour
     {
         Vector2 mousePosition = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
         if (isUxOpen == false) playerHit = Physics2D.Raycast(mousePosition, Vector2.zero);
+
+        // Визуальная обратная связь при наведении (Очень криво написанна чуть позже доработать)
+        bool isHovered = playerHit.collider != null && playerHit.collider.gameObject == gameObject && isUxOpen == false;
+
+        if (isHovered == true)
+        {
+            hoverIndicator.SetActive(isHovered);
+            hoverIndicator.GetComponent<Animator>().Play("HoverIndicatorAnimation");
+        }
+        else
+        {
+            hoverIndicator.SetActive(false);
+        }
 
 
         // ##############################################################
