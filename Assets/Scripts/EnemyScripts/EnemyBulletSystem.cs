@@ -1,3 +1,4 @@
+using UnityEditor.MPE;
 using UnityEngine;
 
 public class EnemyBulletSystem : MonoBehaviour
@@ -42,33 +43,18 @@ public class EnemyBulletSystem : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other) 
     {   
-        // Старый но рабочий вариант
-        //if (other.CompareTag("Player"))
-        //{
-        //    other.gameObject.GetComponent<PlayerHealthSystem>().DamageUpdate(bulletDamage, transform.position); // Рабочий вариант
-        //    DestroyBulletByCollision(other);
-        //}
-        //else if (other.CompareTag("Wall"))
-        //{
-        //    DestroyBulletByCollision(other);
-        //}
-
         if (other.CompareTag("Player"))
         {   
-            //To do: Переделать потом
-
-            PlayerArmorPlate armorPlate = other.gameObject.GetComponent<PlayerArmorPlate>();
-            PlayerHealthSystem playerHealthSystem = other.gameObject.GetComponent<PlayerHealthSystem>();
+            //To do: Урон может теоретически даблиться если он захватит хитбокс с броней и без брони
+            PlayerArmorPlateSystem playerArmorPlateSystem = other.gameObject.GetComponent<PlayerArmorPlateSystem>();
         
-            if (armorPlate != null)
+            if (playerArmorPlateSystem != null)
             {
-                armorPlate.TestMethod(bulletDamage, transform.position);
-                DestroyBulletByCollision(other);
+                playerArmorPlateSystem.TestMethod(bulletDamage, transform.position);
             }
-            else if (playerHealthSystem != null)
-            {
-                playerHealthSystem.DamageUpdate(bulletDamage, transform.position);
-                DestroyBulletByCollision(other);
+            else
+            {   
+                other.gameObject.GetComponent<PlayerHealthSystem>().DamageUpdate(bulletDamage, transform.position);
             }
 
             DestroyBulletByCollision(other);

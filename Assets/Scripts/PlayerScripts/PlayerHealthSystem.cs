@@ -68,12 +68,14 @@ public class PlayerHealthSystem : MonoBehaviour
     }
 
     void DeathUpdate() // Потом можно будет добавить метод нокдауна типо не умер но и не живой // To do: Потом обьеденить 2 аниматора в 1 для более понятного управления анимациями
-    {
+    {   
+        // To do: Доработать все
         isDead = true;
         currentHealth = 0;
         audioSource.PlayOneShot(deathAudio);
 
-        playerLegs.gameObject.SetActive(false);
+        // To do: Нужно просто отключать все дочерние обьекты и их компоненты
+        //playerLegs.gameObject.SetActive(false); 
         playerController.ClearPathPoints();
         animator.SetBool("IsDead", true);
         GetComponent<Collider2D>().enabled = false;
@@ -82,6 +84,7 @@ public class PlayerHealthSystem : MonoBehaviour
         playerWeaponSystem.enabled = false;
         playerVisionSystem.enabled = false;
         playerController.enabled = false;
+        foreach (Transform child in transform) child.gameObject.SetActive(false); // Test (рабочий вариант)
         Debug.Log($"PlayerHealthSystem: Боец {name} погиб. Скрипты {playerWeaponSystem},{playerController},{playerVisionSystem} отключены.");
     }
 }

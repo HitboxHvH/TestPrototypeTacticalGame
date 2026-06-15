@@ -4,21 +4,18 @@ public class PlayerArmorSystem : MonoBehaviour
 {   
     private PlayerHealthSystem playerHealthSystem;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+
+
     void Start()
     {
         playerHealthSystem = GetComponent<PlayerHealthSystem>();
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
 
     public void TestMethod(float enterDamage, Vector2 attackerPosition)
-    {
-        enterDamage = enterDamage/2;
+    {   
+        //To do: складывается мнение что не нужно делать каскадный вызов через эту систему лучше напрямую через систему плит это делать
+        //enterDamage = enterDamage/2;
         playerHealthSystem.DamageUpdate(enterDamage, attackerPosition);
     }
 }
