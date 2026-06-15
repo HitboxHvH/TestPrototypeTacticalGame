@@ -61,7 +61,7 @@ public class PlayerWeaponSystem : MonoBehaviour
     void Start()
     {   
         playerVisionSystem = GetComponent<PlayerVisionSystem>();
-        shotLayer = shotLayer = LayerMask.GetMask("Player", "Wall"); //To do: лейер Player изменить на entity
+        shotLayer = shotLayer = LayerMask.GetMask("Entity", "Wall");
         shotDir = transform.Find("ShotDir");
         currentAmmo = magazineSize;
         audioSource = GetComponent<AudioSource>();
