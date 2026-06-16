@@ -1,0 +1,80 @@
+using UnityEngine;
+
+public class PlayerGrenadePlanningSystem : MonoBehaviour
+{
+    /* Hitbox:
+    Система планирования броска гранаты игрока.
+    Отвечает за:
+    - Визуализацию траектории броска через LineRenderer
+    - Ограничение дальности броска до maxThrowDistance
+    - Спавн префаба гранаты в точке броска
+    Планируется: передача цели и скорости в скрипт гранаты,
+    логика полёта и физики гранаты
+    */
+
+    [Header("Настройки планирования гранаты:")]
+    [Tooltip("Префаб гранаты")]
+    public GameObject grenadePrefab;
+    [Tooltip("Максимальная дистанция броска")]
+    public float maxThrowDistance = 10f;
+    private LineRenderer lineRenderer;
+    private bool isPlanning = false;
+    private Vector2 throwTarget;
+
+
+
+    void Start()
+    {   
+        lineRenderer = GetComponent<LineRenderer>();
+        lineRenderer.startWidth = 0.05f;
+        lineRenderer.endWidth = 0.05f;
+        lineRenderer.startColor = Color.red;
+        lineRenderer.endColor = Color.red;
+        lineRenderer.positionCount = 0;
+    }
+
+
+    public void StartPlanning(Vector2 startPosition)
+    {
+        isPlanning = true;
+        lineRenderer.positionCount = 2;
+        lineRenderer.SetPosition(0, startPosition);
+    }
+
+    public void UpdatePlanning(Vector2 mousePosition)
+    {
+        if (!isPlanning || lineRenderer == null) return;
+
+        Vector2 direction = mousePosition - (Vector2)transform.position;
+        if (direction.magnitude > maxThrowDistance)
+        {
+            mousePosition = (Vector2)transform.position + direction.normalized * maxThrowDistance;
+        }
+
+        throwTarget = mousePosition;
+        lineRenderer.SetPosition(1, mousePosition);
+    }
+
+    public void ThrowGrenade()
+    {
+        if (!isPlanning) return;
+
+        isPlanning = false;
+        lineRenderer.positionCount = 0;
+
+        if (grenadePrefab != null)
+        {
+            GameObject grenade = Instantiate(grenadePrefab, transform.position, Quaternion.identity);
+            grenade.GetComponent<PlayerGrenadeSystem>().Initialize(throwTarget);
+            Debug.Log($"PlayerGrenadeSystem: Боец {name} бросил гранату в {throwTarget}.");
+            //To do: Добавить сюда очистку пути
+        }
+    }
+
+    public void CancelPlanning()
+    {
+        isPlanning = false;
+        lineRenderer.positionCount = 0;
+        Debug.Log($"PlayerGrenadeSystem: Бросок гранаты отменён.");
+    }
+}

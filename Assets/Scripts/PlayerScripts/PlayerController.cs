@@ -33,7 +33,7 @@ public class PlayerController : MonoBehaviour
     private LineRenderer lineRenderer;
     private List<Vector2> pathPoints = new List<Vector2>();
     private int currentPointIndex = 0;
-    private static bool isDragging = false;
+    private bool isDragging = false;
 
 
     [Header("Настройки отображения:")]
@@ -42,7 +42,13 @@ public class PlayerController : MonoBehaviour
     private UXManager uxManager;
     private PauseManager pauseManager;
     private GameObject hoverIndicator;
+    //private static bool isTestBool; //Может поможет с отображением индикатора
     private Animator animator;
+
+
+    // #########################################
+    private PlayerGrenadePlanningSystem grenadePlanning;
+    // #########################################
     
 
     [Header("Настройки звука:")]
@@ -56,12 +62,14 @@ public class PlayerController : MonoBehaviour
     {   
         rb2D = GetComponent<Rigidbody2D>();
         pathBlockLayer = LayerMask.GetMask("Wall", "Obstacle");
-        lineRenderer = GetComponent<LineRenderer>();
+        lineRenderer = transform.Find("Legs").GetComponent<LineRenderer>();
         uxManager = uxPanel.GetComponent<UXManager>();
         pauseManager = FindFirstObjectByType<PauseManager>();
         hoverIndicator = transform.Find("HoverIndicator").gameObject; 
         animator = transform.Find("Legs").GetComponent<Animator>();
         audioSource = transform.Find("Legs").GetComponent<AudioSource>();
+
+        grenadePlanning = GetComponent<PlayerGrenadePlanningSystem>(); // Временно потом удалим и перенесем в UX менеджер
 
         // To do: потом поиграться с значениями и выставить их вручную
         lineRenderer.startWidth = 0.05f;
@@ -85,6 +93,11 @@ public class PlayerController : MonoBehaviour
             playerHit = default;
         }
 
+
+        //To do: Пока временно чуть позже лучше в UX менеджер все вынести
+        HandleGrenadeInput();
+
+
         UpdateHoverIndicator();
         HandleUXInput();
         HandlePathDrawing();
@@ -92,18 +105,45 @@ public class PlayerController : MonoBehaviour
     }
 
 
+    // ##########################################################################
+    void HandleGrenadeInput()
+    {   
+        if (Mouse.current.leftButton.wasPressedThisFrame && Keyboard.current.gKey.isPressed)
+        {
+            grenadePlanning.StartPlanning(transform.position);
+        }
+
+        if (grenadePlanning != null && Keyboard.current.gKey.isPressed)
+        {
+            grenadePlanning.UpdatePlanning(mousePosition);
+        }
+
+        if (Mouse.current.leftButton.wasReleasedThisFrame && Keyboard.current.gKey.isPressed)
+        {
+            grenadePlanning.ThrowGrenade();
+        }
+
+        if (Mouse.current.rightButton.wasReleasedThisFrame && Keyboard.current.gKey.isPressed)
+        {
+            grenadePlanning.CancelPlanning();
+        }
+    }
+    // ##########################################################################
+
+
     void UpdateHoverIndicator()
     {   
+        //To do: остается баг при планировании индикатор все еще горит (сделать статик)
         bool isHovered = isDragging == false && playerHit.collider != null && playerHit.collider.gameObject == gameObject;
 
         //To do: Потом попытаться повторить эффект из дор кикерс когда при отведении а потом при обратном наведении анимация в нужном месте как буто чисто спрайт ренедер отключают
         if (isHovered == true && hoverIndicator.activeSelf == false)
-        {
+        {   
             hoverIndicator.SetActive(true);
             hoverIndicator.GetComponent<Animator>().Play("HoverIndicatorAnimation");
         }
         else if (isHovered == false && hoverIndicator.activeSelf == true)
-        {
+        {   
             hoverIndicator.SetActive(false);
         }
     }

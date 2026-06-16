@@ -1,79 +1,95 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class PlayerGrenadeSystem : MonoBehaviour
 {
     /* Hitbox:
-    Система гранат игрока
-    Планирование броска через зажатие G и тяг линии
+    Система поведения гранаты игрока.
+    Отвечает за:
+    - Полёт гранаты к целевой точке через Rigidbody2D
+    - Остановку гранаты при достижении цели
+    - Таймер взрыва и нанесение урона в радиусе
+    Планируется: эффект взрыва, передача урона в EnemyHealthSystem,
+    визуализация радиуса взрыва в рантайме
     */
 
     [Header("Настройки гранаты:")]
-    [Tooltip("Префаб гранаты")]
-    public GameObject grenadePrefab;
+    [Tooltip("Радиус взрыва")]
+    public float explosionRadius = 3f;
+    [Tooltip("Урон от взрыва")]
+    public float explosionDamage = 100f;
     [Tooltip("Скорость полета гранаты")]
     public float grenadeSpeed = 5f;
-    [Tooltip("Максимальная дистанция броска")]
-    public float maxThrowDistance = 10f;
+    [Tooltip("Таймер до взрыва")]
+    public float fuseTime = 3f;
 
-    [Header("Настройки линии броска:")]
-    private LineRenderer lineRenderer;
-    private bool isPlanning = false;
-    private Vector2 throwTarget;
+    //[Tooltip("Префаб эффекта взрыва")]
+    //public GameObject explosionEffectPrefab;
+
+    private Vector2 targetPosition;
+    private bool isFlying = false;
+    private Rigidbody2D rb2D;
 
 
 
     void Start()
-    {   
-        lineRenderer = GetComponent<LineRenderer>();
-        lineRenderer.startWidth = 0.05f;
-        lineRenderer.endWidth = 0.05f;
-        lineRenderer.startColor = Color.red;
-        lineRenderer.endColor = Color.red;
-        lineRenderer.positionCount = 0;
+    {
+        rb2D = GetComponent<Rigidbody2D>();
     }
 
 
-    public void StartPlanning(Vector2 startPosition)
+    public void Initialize(Vector2 target)
     {
-        isPlanning = true;
-        lineRenderer.positionCount = 2;
-        lineRenderer.SetPosition(0, startPosition);
+        rb2D = GetComponent<Rigidbody2D>(); // добавь эту строку
+        targetPosition = target;
+        isFlying = true;
+
+        Vector2 direction = (targetPosition - (Vector2)transform.position).normalized;
+        rb2D.linearVelocity = direction * grenadeSpeed;
+
+        Invoke("Explode", fuseTime);
+        Debug.Log($"GrenadeSystem: Граната {name} запущена к {targetPosition}.");
     }
 
-    public void UpdatePlanning(Vector2 mousePosition)
-    {
-        if (!isPlanning || lineRenderer == null) return;
 
-        Vector2 direction = mousePosition - (Vector2)transform.position;
-        if (direction.magnitude > maxThrowDistance)
+    void Update()
+    {
+        if (!isFlying) return;
+
+        if (Vector2.Distance(transform.position, targetPosition) < 0.2f)
         {
-            mousePosition = (Vector2)transform.position + direction.normalized * maxThrowDistance;
-        }
-
-        throwTarget = mousePosition;
-        lineRenderer.SetPosition(1, mousePosition);
-    }
-
-    public void ThrowGrenade()
-    {
-        if (!isPlanning) return;
-
-        isPlanning = false;
-        lineRenderer.positionCount = 0;
-
-        if (grenadePrefab != null)
-        {
-            GameObject grenade = Instantiate(grenadePrefab, transform.position, Quaternion.identity);
-            // To do: добавить логику полета гранаты
-            Debug.Log($"PlayerGrenadeSystem: Боец {name} бросил гранату в {throwTarget}.");
+            rb2D.linearVelocity = Vector2.zero;
+            isFlying = false;
         }
     }
 
-    public void CancelPlanning()
+
+    void Explode()
     {
-        isPlanning = false;
-        lineRenderer.positionCount = 0;
-        Debug.Log($"PlayerGrenadeSystem: Бросок гранаты отменён.");
+        isFlying = false;
+
+        //if (explosionEffectPrefab != null)
+        //{
+        //    Instantiate(explosionEffectPrefab, transform.position, Quaternion.identity);
+        //}
+
+        Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, explosionRadius);
+        foreach (Collider2D hit in hits)
+        {
+            if (hit.CompareTag("Enemy"))
+            {
+                //hit.GetComponent<EnemyHealthSystem>()?.DamageUpdate(explosionDamage, Vector2 = null);
+                Debug.Log($"GrenadeSystem: Противник {hit.name} получил {explosionDamage} урона от взрыва.");
+            }
+        }
+
+        Debug.Log($"GrenadeSystem: Граната {name} взорвалась. Радиус: {explosionRadius}.");
+        Destroy(gameObject);
+    }
+
+
+    void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(transform.position, explosionRadius);
     }
 }
