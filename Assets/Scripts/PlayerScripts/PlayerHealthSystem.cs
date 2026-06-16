@@ -3,21 +3,21 @@ using UnityEngine;
 public class PlayerHealthSystem : MonoBehaviour
 {
     /* Hitbox:
-    Система здоровья игрока:
-    (пока предположительно механика кровотечений)
-    (пока предположительно механика бинтов обезбола и прочих)
-    */ 
+    Система здоровья игрока включает в себя:
+    Получение урона с реакцией на атаку в спину — если боец не видит цель
+    в поле зрения, он разворачивается в сторону атакующего
+    Обработку смерти бойца: отключение дочерних объектов, скриптов,
+    физики и коллайдера, проигрывание анимации и звука смерти
+    Заготовку для будущей системы лечения
+    (планируется механика кровотечений и использования бинтов)
+    */
 
     [Header("Настройки здоровья:")]
     [Tooltip("Текущий уровень здоровья")]
-    public float currentHealth = 100; //To do: в теор можно сделать приватной так как нету смысла вручную выставлять все
+    public float currentHealth = 100f; //To do: в теор можно сделать приватной так как нету смысла вручную выставлять все
     //private float maxHealth = 100; // To do: Когда добавится метод лечения использовать эту переменную как ограничитель
     private bool isDead = false;
-    //private PlayerArmorSystem playerArmorSystem; // Потом добавить 
-
-
     private Animator animator;
-    private Transform playerLegs;
     private PlayerWeaponSystem playerWeaponSystem;
     private PlayerVisionSystem playerVisionSystem;
     private PlayerController playerController;
@@ -35,13 +35,17 @@ public class PlayerHealthSystem : MonoBehaviour
     void Start()
     {   
         animator = GetComponent<Animator>();
-        playerLegs = transform.Find("Legs");
         playerWeaponSystem = GetComponent<PlayerWeaponSystem>();
         playerVisionSystem = GetComponent<PlayerVisionSystem>();
         playerController = GetComponent<PlayerController>();
         audioSource = GetComponent<AudioSource>();
     }
 
+
+    public void HealUpdate() //To do: Потом можно чуть переименовать
+    {
+        //To do: Потом логику лечения расписать
+    }
 
     public void DamageUpdate(float enterDamage, Vector2 attackerPosition) 
     {
@@ -69,13 +73,11 @@ public class PlayerHealthSystem : MonoBehaviour
 
     void DeathUpdate() // Потом можно будет добавить метод нокдауна типо не умер но и не живой // To do: Потом обьеденить 2 аниматора в 1 для более понятного управления анимациями
     {   
-        // To do: Доработать все
         isDead = true;
         currentHealth = 0;
         audioSource.PlayOneShot(deathAudio);
 
-        // To do: Нужно просто отключать все дочерние обьекты и их компоненты
-        //playerLegs.gameObject.SetActive(false); 
+        foreach (Transform child in transform) child.gameObject.SetActive(false);
         playerController.ClearPathPoints();
         animator.SetBool("IsDead", true);
         GetComponent<Collider2D>().enabled = false;
@@ -84,7 +86,6 @@ public class PlayerHealthSystem : MonoBehaviour
         playerWeaponSystem.enabled = false;
         playerVisionSystem.enabled = false;
         playerController.enabled = false;
-        foreach (Transform child in transform) child.gameObject.SetActive(false); // Test (рабочий вариант)
-        Debug.Log($"PlayerHealthSystem: Боец {name} погиб. Скрипты {playerWeaponSystem},{playerController},{playerVisionSystem} отключены.");
+        Debug.Log($"PlayerHealthSystem: Боец {name} погиб. Скрипты {playerWeaponSystem},{playerVisionSystem},{playerController} отключены.");
     }
 }
