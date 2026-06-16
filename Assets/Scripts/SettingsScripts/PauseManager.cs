@@ -60,25 +60,21 @@ public class PauseManager : MonoBehaviour
 
     public void PauseOn()
     {   
-        if (isPaused == false)
-        {
-            isPaused = true;
-            Time.timeScale = 0f;
-            image.sprite = pausedSprite;
-            Debug.Log($"PauseManager: Игра стоит на паузе. TimeScale: {Time.timeScale}. Image Sprite: {image.sprite}.");
-        }
+        if (isPaused == true) return;
+        isPaused = true;
+        Time.timeScale = 0f;
+        image.sprite = pausedSprite;
+        Debug.Log($"PauseManager: Игра стоит на паузе. TimeScale: {Time.timeScale}. Image Sprite: {image.sprite}.");
     }
 
     public void PauseOff()
     {   
-        if (isPaused == true)
-        {
-            isPaused = false;
-            Time.timeScale = 1f;
-            UXManager.CloseAllUX(); // Добавить только проверку
-            image.sprite = unpausedSprite;
-            Debug.Log($"PauseManager: Игра продолжается. TimeScale: {Time.timeScale}. Image Sprite: {image.sprite}.");
-        }
+        if (isPaused == false) return;
+        isPaused = false;
+        Time.timeScale = 1f;
+        UXManager.CloseAllUX();
+        image.sprite = unpausedSprite;
+        Debug.Log($"PauseManager: Игра продолжается. TimeScale: {Time.timeScale}. Image Sprite: {image.sprite}."); 
     }
 
     public void TogglePause()

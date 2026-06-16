@@ -5,17 +5,20 @@ using UnityEngine;
 public class PlayerController : MonoBehaviour
 {
     /* Hitbox:
-    Система управления бойцом игроком через приказы что в них входит:
-    использование систем различных гранат от осколочных до светошумовых
-    возможность открывать различные двери различных сложностей
-    (и прочие механики которые будут добавляться)
+    Система управления бойцом игроком через приказы.
+    Отвечает за:
+    - Построение и выполнение пути движения бойца
+    - Визуальную обратную связь при наведении курсора
+    - Открытие UX-панели управления бойцом
+    - Анимацию и звук ходьбы в зависимости от состояния движения
+    Планируется: система гранат, продление пути из любой точки,
+    немедленное движение во время построения пути
     */
 
     [Header("Настройки передвижения:")]
     [Tooltip("Скорость передвижения")]
-    public float moveSpeed;
+    public float moveSpeed = 1f;
     private bool isPathSet = false;
-    private bool isMoving = false;
     private Rigidbody2D rb2D;
 
 
@@ -23,50 +26,50 @@ public class PlayerController : MonoBehaviour
     [Tooltip("Порог добавления точек")]
     public float pathSmoothness = 0.05f;
     [Tooltip("Минимальное расстояние до стены")]
-    public float safeDistance = 0.115f;
-    private List<Vector2> pathPoints = new List<Vector2>();
-    private LineRenderer lineRenderer;
-    private LayerMask pathBlockLayer;
+    public float minWallDistance = 0.115f;
+    private Vector2 mousePosition;
     private RaycastHit2D playerHit;
-    private GameObject hoverIndicator;  // Test (потом ренеймнуть)
+    private LayerMask pathBlockLayer;
+    private LineRenderer lineRenderer;
+    private List<Vector2> pathPoints = new List<Vector2>();
     private int currentPointIndex = 0;
     private bool isDragging = false;
 
 
-    // ######################################
-
+    [Header("Настройки отображения:")]
+    [Tooltip("UX панель")]
     public GameObject uxPanel;
     private UXManager uxManager;
     private PauseManager pauseManager;
-    public static bool isUxOpen = false; // Потом в идеал надо приватной сделать
+    private GameObject hoverIndicator;
+    //private static bool isTestBool; //Может поможет с отображением индикатора
+    private Animator animator;
 
-    // #############################################
 
-    private PlayerGrenadeSystem grenadeSystem;
-
-    // ######################################
-
+    // #########################################
+    private PlayerGrenadePlanningSystem grenadePlanning;
+    // #########################################
+    
 
     [Header("Настройки звука:")]
     [Tooltip("Звук ходьбы")]
     public AudioClip walkAudio;
     private AudioSource audioSource;
-    private Animator animator; // Можно будет выше вынести
 
 
 
     void Start()
-    {
+    {   
         rb2D = GetComponent<Rigidbody2D>();
-        lineRenderer = GetComponent<LineRenderer>();
         pathBlockLayer = LayerMask.GetMask("Wall", "Obstacle");
-        hoverIndicator = transform.Find("HoverIndicator").gameObject; // Test
-        hoverIndicator.SetActive(false); // Test
+        lineRenderer = transform.Find("Legs").GetComponent<LineRenderer>();
         uxManager = uxPanel.GetComponent<UXManager>();
         pauseManager = FindFirstObjectByType<PauseManager>();
-        audioSource = transform.Find("Legs").GetComponent<AudioSource>();
-        grenadeSystem = GetComponent<PlayerGrenadeSystem>();// Test
+        hoverIndicator = transform.Find("HoverIndicator").gameObject; 
         animator = transform.Find("Legs").GetComponent<Animator>();
+        audioSource = transform.Find("Legs").GetComponent<AudioSource>();
+
+        grenadePlanning = GetComponent<PlayerGrenadePlanningSystem>(); // Временно потом удалим и перенесем в UX менеджер
 
         // To do: потом поиграться с значениями и выставить их вручную
         lineRenderer.startWidth = 0.05f;
@@ -79,69 +82,99 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
-        Vector2 mousePosition = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
-        if (isUxOpen == false) playerHit = Physics2D.Raycast(mousePosition, Vector2.zero);
+        mousePosition = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
 
-        // Визуальная обратная связь при наведении (Очень криво написанна чуть позже доработать)
-        bool isHovered = playerHit.collider != null && playerHit.collider.gameObject == gameObject && isUxOpen == false;
-
-        if (isHovered == true)
+        if (UXManager.uxOpen == false) 
         {
-            hoverIndicator.SetActive(isHovered);
+            playerHit = Physics2D.Raycast(mousePosition, Vector2.zero);
+        }
+        else if (UXManager.uxOpen == true && playerHit != default)
+        {
+            playerHit = default;
+        }
+
+
+        //To do: Пока временно чуть позже лучше в UX менеджер все вынести
+        HandleGrenadeInput();
+
+
+        UpdateHoverIndicator();
+        HandleUXInput();
+        HandlePathDrawing();
+        UpdateMovementAudioAndAnimation();
+    }
+
+
+    // ##########################################################################
+    void HandleGrenadeInput()
+    {   
+        if (Mouse.current.leftButton.wasPressedThisFrame && Keyboard.current.gKey.isPressed)
+        {
+            grenadePlanning.StartPlanning(transform.position);
+        }
+
+        if (grenadePlanning != null && Keyboard.current.gKey.isPressed)
+        {
+            grenadePlanning.UpdatePlanning(mousePosition);
+        }
+
+        if (Mouse.current.leftButton.wasReleasedThisFrame && Keyboard.current.gKey.isPressed)
+        {
+            grenadePlanning.ThrowGrenade();
+        }
+
+        if (Mouse.current.rightButton.wasReleasedThisFrame && Keyboard.current.gKey.isPressed)
+        {
+            grenadePlanning.CancelPlanning();
+        }
+    }
+    // ##########################################################################
+
+
+    void UpdateHoverIndicator()
+    {   
+        //To do: остается баг при планировании индикатор все еще горит (сделать статик)
+        bool isHovered = isDragging == false && playerHit.collider != null && playerHit.collider.gameObject == gameObject;
+
+        //To do: Потом попытаться повторить эффект из дор кикерс когда при отведении а потом при обратном наведении анимация в нужном месте как буто чисто спрайт ренедер отключают
+        if (isHovered == true && hoverIndicator.activeSelf == false)
+        {   
+            hoverIndicator.SetActive(true);
             hoverIndicator.GetComponent<Animator>().Play("HoverIndicatorAnimation");
         }
-        else
-        {
+        else if (isHovered == false && hoverIndicator.activeSelf == true)
+        {   
             hoverIndicator.SetActive(false);
         }
+    }
 
-
-        // ##############################################################
-        //if (Keyboard.current.gKey.isPressed && playerHit.collider != null && playerHit.collider.gameObject == gameObject)
-        //{
-        //
-        //    if (Keyboard.current.gKey.wasPressedThisFrame) 
-        //    {
-        //        grenadeSystem.StartPlanning(transform.position);
-        //    }
-        //
-        //    grenadeSystem.UpdatePlanning(mousePosition);
-        //}
-
-        //if (Keyboard.current.gKey.wasReleasedThisFrame)
-        //{
-        //    grenadeSystem.ThrowGrenade();
-        //}   
-        // ##############################################################
-
-
-        if (isUxOpen == false && Mouse.current.rightButton.wasReleasedThisFrame)
+    void HandleUXInput()
+    {   
+        if (Mouse.current.rightButton.wasReleasedThisFrame && playerHit.collider != null && playerHit.collider.gameObject == gameObject)
         {
-            if (playerHit.collider != null && uxPanel != null && playerHit.collider.gameObject == gameObject)
-            {   
-                uxManager.OpenUX();
-            }
+            uxManager.OpenUX();
         }
         //else
         //{
         // //To do: Потом добавить закрытие UX если ты нажал на свободное место где нету UX    
         //}
-        
+    }
 
-        if (isUxOpen == false && Mouse.current.leftButton.wasPressedThisFrame)
-        {   
-            if (playerHit.collider != null && playerHit.collider.gameObject == gameObject)
-            {   
-                //To do: Добавить возможность продолжить моделировать путь из любой точки пути
-                //To do: Сделать так чтобы боец сразу шел по пути не дожидаясь пока его достроят
-                isDragging = true;
-                lineRenderer.positionCount = 1;
-                lineRenderer.SetPosition(0, transform.position);
-                Debug.Log($"PlayerController: Боец {name} начал строить путь.");
-            }
+
+    void HandlePathDrawing()
+    {
+        if (Mouse.current.leftButton.wasPressedThisFrame && playerHit.collider != null && playerHit.collider.gameObject == gameObject)
+        {     
+            //To do: Добавить возможность продолжить моделировать путь из любой точки пути
+            //To do: Сделать так чтобы боец сразу шел по пути не дожидаясь пока его достроят
+            isDragging = true;
+            lineRenderer.positionCount = 1;
+            lineRenderer.SetPosition(0, transform.position);
+            Debug.Log($"PlayerController: Боец {name} начал строить путь.");        
         }
 
         
+        //To do: можно обьеденить чтобы убрать лишнюю вложенность
         if (isDragging == true)
         {   
             RaycastHit2D wallHit = Physics2D.Raycast(mousePosition, Vector2.zero, 0f, pathBlockLayer);
@@ -154,7 +187,7 @@ public class PlayerController : MonoBehaviour
                 RaycastHit2D wallBetween = Physics2D.Raycast(lastPoint, directionToMouse, distanceToMouse, pathBlockLayer);
                 if (wallBetween.collider != null) Debug.Log("PlayerController: Путь заблокирован стеной между точками.");
 
-                Collider2D nearWall = Physics2D.OverlapCircle(mousePosition, safeDistance, pathBlockLayer);
+                Collider2D nearWall = Physics2D.OverlapCircle(mousePosition, minWallDistance, pathBlockLayer);
                 if (nearWall != null) Debug.Log("PlayerController: Слишком близко к стене.");
 
                 if (wallBetween.collider == null && nearWall == null)
@@ -188,20 +221,19 @@ public class PlayerController : MonoBehaviour
             isPathSet = true;
             Debug.Log($"PlayerController: Боец {name} идёт по пути из {pathPoints.Count} точек.");
         }
+    }
 
 
-        // To do: При планировки пути во время паузы все ок но если начать движение а потом продолжить тогда когда будет пауза будет баг со звуком
-        isMoving = isPathSet == true && rb2D.linearVelocity.magnitude > 0.1f && pauseManager.paused == false;
+    void UpdateMovementAudioAndAnimation()
+    {
+        bool isMoving = isPathSet == true && rb2D.linearVelocity.magnitude > 0.1f && pauseManager.paused == false;
         animator.SetBool("IsWalking", isMoving);
 
-        if (isMoving == true)
-        {   
-            if (!audioSource.isPlaying)
-            {
-                audioSource.PlayOneShot(walkAudio);
-            }
+        if (isMoving == true && audioSource.isPlaying == false)
+        {
+            audioSource.PlayOneShot(walkAudio);
         }
-        else
+        else if (isMoving == false && audioSource.isPlaying == true)
         {
             audioSource.Stop();
         }
@@ -212,7 +244,7 @@ public class PlayerController : MonoBehaviour
     {       
         if (pathPoints.Count == 0 && isPathSet == false)
         {
-            Debug.Log($"PlayerController: Путь бойца {name} уже пуст.");
+            Debug.Log($"PlayerController: Путь бойца {name} уже пуст, очистка невозможна.");
             return;
         }
 
@@ -238,6 +270,7 @@ public class PlayerController : MonoBehaviour
                 transform.rotation = Quaternion.Euler(0, 0, angle + 90f);
             }
 
+            //To do: Нужно работать с визуалом в Update а не в FixedUpdate иначе будут рассинхроны визуальные
             lineRenderer.positionCount = pathPoints.Count - currentPointIndex;
             for (int i = 0; i < lineRenderer.positionCount; i++)
             {

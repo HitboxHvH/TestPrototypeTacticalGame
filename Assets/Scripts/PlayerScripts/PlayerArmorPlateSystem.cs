@@ -13,30 +13,27 @@ public class PlayerArmorPlateSystem : MonoBehaviour
     public float armorBreakChance = 75f;
     [Tooltip("Уровень защиты")]
     public float protectionLevel = 50f;
-    private PlayerArmorSystem playerArmorSystem;
+    private PlayerHealthSystem playerHealthSystem;
 
 
 
     void Start()
-    {
-        playerArmorSystem = GetComponentInParent<PlayerArmorSystem>();
+    {   
+        playerHealthSystem = GetComponentInParent<PlayerHealthSystem>();
     }
 
     public void TestMethod(float enterDamage, Vector2 attackerPosition)
     {
-        //To do: Уже чуть лучше но не идеал
         float roll = Random.Range(0f, 100f);
 
         if (roll < armorBreakChance)
         {
-            // Броня пробита - урон снижается на protectionLevel%
             float reducedDamage = enterDamage * (1f - protectionLevel / 100f);
             Debug.Log($"PlayerArmorPlateSystem: Бросок {roll:F1} < {armorBreakChance} — броня пробита, урон снижен с {enterDamage} до {reducedDamage}.");
-            playerArmorSystem.TestMethod(reducedDamage, attackerPosition);
+            playerHealthSystem.DamageUpdate(reducedDamage, attackerPosition);
         }
         else
         {
-            // Броня выдержала - урон полностью заблокирован
             Debug.Log($"PlayerArmorPlateSystem: Бросок {roll:F1} >= {armorBreakChance} — броня выдержала, урон заблокирован.");
         }
     }
