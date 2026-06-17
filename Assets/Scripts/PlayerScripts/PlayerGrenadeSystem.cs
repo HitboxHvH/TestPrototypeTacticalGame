@@ -22,6 +22,11 @@ public class PlayerGrenadeSystem : MonoBehaviour
     [Tooltip("Таймер до взрыва")]
     public float fuseTime = 3f;
 
+    [Header("Настройки звука:")]
+    [Tooltip("Звук взрыва")]
+    public AudioClip explosionAudio;
+    private AudioSource audioSource;
+
     //[Tooltip("Префаб эффекта взрыва")]
     //public GameObject explosionEffectPrefab;
 
@@ -30,16 +35,23 @@ public class PlayerGrenadeSystem : MonoBehaviour
     private Rigidbody2D rb2D;
 
 
-
     void Start()
     {
         rb2D = GetComponent<Rigidbody2D>();
+        audioSource = GetComponent<AudioSource>();
     }
 
 
-    public void Initialize(Vector2 target)
+    public void Initialize(Vector2 target, Collider2D ownerCollider)
     {
-        rb2D = GetComponent<Rigidbody2D>(); // добавь эту строку
+        rb2D = GetComponent<Rigidbody2D>();
+
+        Collider2D grenadeCollider = GetComponent<Collider2D>();
+        if (grenadeCollider != null && ownerCollider != null)
+        {
+            Physics2D.IgnoreCollision(grenadeCollider, ownerCollider);
+        }
+
         targetPosition = target;
         isFlying = true;
 
@@ -67,6 +79,11 @@ public class PlayerGrenadeSystem : MonoBehaviour
     {
         isFlying = false;
 
+        if (explosionAudio != null && audioSource != null)
+        {
+            audioSource.PlayOneShot(explosionAudio);
+        }
+
         //if (explosionEffectPrefab != null)
         //{
         //    Instantiate(explosionEffectPrefab, transform.position, Quaternion.identity);
@@ -77,13 +94,13 @@ public class PlayerGrenadeSystem : MonoBehaviour
         {
             if (hit.CompareTag("Enemy"))
             {
-                //hit.GetComponent<EnemyHealthSystem>()?.DamageUpdate(explosionDamage, Vector2 = null);
+                hit.GetComponent<EnemyHealthSystem>()?.DamageUpdate(explosionDamage, transform.position);
                 Debug.Log($"GrenadeSystem: Противник {hit.name} получил {explosionDamage} урона от взрыва.");
             }
         }
 
         Debug.Log($"GrenadeSystem: Граната {name} взорвалась. Радиус: {explosionRadius}.");
-        Destroy(gameObject);
+        Destroy(gameObject, explosionAudio != null ? explosionAudio.length : 0f);
     }
 
 
