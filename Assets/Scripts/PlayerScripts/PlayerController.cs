@@ -23,8 +23,8 @@ public class PlayerController : MonoBehaviour
 
 
     [Header("Настройки пути:")]
-    [Tooltip("Порог добавления точек")]
-    public float pathSmoothness = 0.05f;
+    [Tooltip("Минимальное расстояние между точками")]
+    public float minPointDistance = 0.05f;
     [Tooltip("Минимальное расстояние до стены")]
     public float minWallDistance = 0.115f;
     private Vector2 mousePosition;
@@ -41,7 +41,7 @@ public class PlayerController : MonoBehaviour
     public GameObject uxPanel;
     private UXManager uxManager;
     private PauseManager pauseManager;
-    private GameObject hoverIndicator;
+    public SpriteRenderer hoverIndicatorSpriteRenderer;
     //private static bool isTestBool; //Может поможет с отображением индикатора
     private Animator animator;
 
@@ -65,7 +65,7 @@ public class PlayerController : MonoBehaviour
         lineRenderer = transform.Find("Legs").GetComponent<LineRenderer>();
         uxManager = uxPanel.GetComponent<UXManager>();
         pauseManager = FindFirstObjectByType<PauseManager>();
-        hoverIndicator = transform.Find("HoverIndicator").gameObject; 
+        hoverIndicatorSpriteRenderer = transform.Find("HoverIndicator").GetComponent<SpriteRenderer>();
         animator = transform.Find("Legs").GetComponent<Animator>();
         audioSource = transform.Find("Legs").GetComponent<AudioSource>();
 
@@ -136,15 +136,13 @@ public class PlayerController : MonoBehaviour
         //To do: остается баг при планировании индикатор все еще горит (сделать статик)
         bool isHovered = isDragging == false && playerHit.collider != null && playerHit.collider.gameObject == gameObject;
 
-        //To do: Потом попытаться повторить эффект из дор кикерс когда при отведении а потом при обратном наведении анимация в нужном месте как буто чисто спрайт ренедер отключают
-        if (isHovered == true && hoverIndicator.activeSelf == false)
+        if (isHovered == true && hoverIndicatorSpriteRenderer.enabled == false)
         {   
-            hoverIndicator.SetActive(true);
-            hoverIndicator.GetComponent<Animator>().Play("HoverIndicatorAnimation");
+            hoverIndicatorSpriteRenderer.enabled = true;
         }
-        else if (isHovered == false && hoverIndicator.activeSelf == true)
+        else if (isHovered == false && hoverIndicatorSpriteRenderer.enabled == true)
         {   
-            hoverIndicator.SetActive(false);
+            hoverIndicatorSpriteRenderer.enabled = false;
         }
     }
 
@@ -192,7 +190,7 @@ public class PlayerController : MonoBehaviour
 
                 if (wallBetween.collider == null && nearWall == null)
                 {
-                    if (lineRenderer.positionCount == 0 || Vector2.Distance(lineRenderer.GetPosition(lineRenderer.positionCount - 1), mousePosition) > pathSmoothness)
+                    if (lineRenderer.positionCount == 0 || Vector2.Distance(lineRenderer.GetPosition(lineRenderer.positionCount - 1), mousePosition) > minPointDistance)
                     {
                         lineRenderer.positionCount++;
                         lineRenderer.SetPosition(lineRenderer.positionCount - 1, mousePosition);
@@ -226,7 +224,7 @@ public class PlayerController : MonoBehaviour
 
     void UpdateMovementAudioAndAnimation()
     {
-        bool isMoving = isPathSet == true && rb2D.linearVelocity.magnitude > 0.1f && pauseManager.paused == false;
+        bool isMoving = isPathSet == true && rb2D.linearVelocity.magnitude > 0.1f && PauseManager.paused == false;
         animator.SetBool("IsWalking", isMoving);
 
         if (isMoving == true && audioSource.isPlaying == false)

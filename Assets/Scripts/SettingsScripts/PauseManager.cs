@@ -1,4 +1,3 @@
-using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using UnityEngine;
@@ -19,8 +18,8 @@ public class PauseManager : MonoBehaviour
     [Tooltip("Спрайт при паузе")]
     public Sprite pausedSprite;
     private Image image;
-    private bool isPaused = false;
-    public bool paused => isPaused;
+    private static bool isPaused = false; // была не статик сейчас статик
+    public static bool paused => isPaused;//To do: Можно сделать глобальной статик
     private UXManager uxManager;
 
 
@@ -60,21 +59,33 @@ public class PauseManager : MonoBehaviour
 
     public void PauseOn()
     {   
-        if (isPaused == true) return;
-        isPaused = true;
-        Time.timeScale = 0f;
-        image.sprite = pausedSprite;
-        Debug.Log($"PauseManager: Игра стоит на паузе. TimeScale: {Time.timeScale}. Image Sprite: {image.sprite}.");
+        if (isPaused == false)
+        {
+            isPaused = true;
+            Time.timeScale = 0f;
+            image.sprite = pausedSprite;
+            Debug.Log($"PauseManager: Игра стоит на паузе. TimeScale: {Time.timeScale}. Image Sprite: {image.sprite}.");
+        }
+        else
+        {
+            Debug.Log($"PauseManager: Игра уже стоит на паузе, повторное влючение паузы невозможно.");
+        }
     }
 
     public void PauseOff()
     {   
-        if (isPaused == false) return;
-        isPaused = false;
-        Time.timeScale = 1f;
-        UXManager.CloseAllUX();
-        image.sprite = unpausedSprite;
-        Debug.Log($"PauseManager: Игра продолжается. TimeScale: {Time.timeScale}. Image Sprite: {image.sprite}."); 
+        if (isPaused == true)
+        {
+            isPaused = false;
+            Time.timeScale = 1f;
+            if (UXManager.uxOpen == true) UXManager.CloseAllUX();
+            image.sprite = unpausedSprite;
+            Debug.Log($"PauseManager: Игра продолжается. TimeScale: {Time.timeScale}. Image Sprite: {image.sprite}.");
+        }
+        else
+        {
+            Debug.Log($"PauseManager: Игра уже продолжается, повторное отключение паузы невозможно.");
+        }
     }
 
     public void TogglePause()
