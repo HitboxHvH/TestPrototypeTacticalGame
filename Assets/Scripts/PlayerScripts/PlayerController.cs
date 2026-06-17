@@ -48,6 +48,7 @@ public class PlayerController : MonoBehaviour
 
     // #########################################
     private PlayerGrenadePlanningSystem grenadePlanning;
+    private bool isGrenadeMode = false;
     // #########################################
     
 
@@ -108,23 +109,32 @@ public class PlayerController : MonoBehaviour
     // ##########################################################################
     void HandleGrenadeInput()
     {   
-        if (Mouse.current.leftButton.wasPressedThisFrame && Keyboard.current.gKey.isPressed)
-        {
+        if (Keyboard.current.gKey.wasPressedThisFrame && playerHit.collider != null && playerHit.collider.gameObject == gameObject)
+        {   
+            isGrenadeMode = true;
             grenadePlanning.StartPlanning(transform.position);
         }
 
-        if (grenadePlanning != null && Keyboard.current.gKey.isPressed)
+        if (isGrenadeMode && Keyboard.current.gKey.isPressed)
         {
             grenadePlanning.UpdatePlanning(mousePosition);
+
+            if (Mouse.current.leftButton.wasReleasedThisFrame)
+            {
+                isGrenadeMode = false;
+                grenadePlanning.ThrowGrenade();
+            }
+
+            if (Mouse.current.rightButton.wasReleasedThisFrame)
+            {
+                isGrenadeMode = false;
+                grenadePlanning.CancelPlanning();
+            }
         }
 
-        if (Mouse.current.leftButton.wasReleasedThisFrame && Keyboard.current.gKey.isPressed)
+        if (Keyboard.current.gKey.wasReleasedThisFrame)
         {
-            grenadePlanning.ThrowGrenade();
-        }
-
-        if (Mouse.current.rightButton.wasReleasedThisFrame && Keyboard.current.gKey.isPressed)
-        {
+            isGrenadeMode = false;
             grenadePlanning.CancelPlanning();
         }
     }

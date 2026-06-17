@@ -60,15 +60,21 @@ public class PlayerGrenadePlanningSystem : MonoBehaviour
         if (!isPlanning) return;
 
         isPlanning = false;
-        lineRenderer.positionCount = 0;
 
         if (grenadePrefab != null)
-        {
-            GameObject grenade = Instantiate(grenadePrefab, transform.position, Quaternion.identity);
-            grenade.GetComponent<PlayerGrenadeSystem>().Initialize(throwTarget);
+        {      
+            // Test
+            //Vector2 spawnPos = lineRenderer.positionCount > 1 ? (Vector2)lineRenderer.GetPosition(1) : (Vector2)transform.position;
+            Vector2 spawnPos = (Vector2)transform.position + ((throwTarget - (Vector2)transform.position).normalized * 0.1f);
+            GameObject grenade = Instantiate(grenadePrefab, spawnPos, Quaternion.identity);     
+
+            //GameObject grenade = Instantiate(grenadePrefab, transform.position, Quaternion.identity); // рабочий вариант
+            grenade.GetComponent<PlayerGrenadeSystem>().Initialize(throwTarget, GetComponent<Collider2D>());
             Debug.Log($"PlayerGrenadeSystem: Боец {name} бросил гранату в {throwTarget}.");
             //To do: Добавить сюда очистку пути
         }
+
+        lineRenderer.positionCount = 0;
     }
 
     public void CancelPlanning()

@@ -18,8 +18,8 @@ public class PauseManager : MonoBehaviour
     [Tooltip("Спрайт при паузе")]
     public Sprite pausedSprite;
     private Image image;
-    private static bool isPaused = false; // была не статик сейчас статик
-    public static bool paused => isPaused;//To do: Можно сделать глобальной статик
+    private static bool isPaused = false;
+    public static bool paused => isPaused;
     private UXManager uxManager;
 
 
