@@ -236,7 +236,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 1
   m_Script: {fileID: 12006, guid: 0000000000000000e000000000000000, type: 0}
-  m_Name: ProjectBrowser
+  m_Name: ConsoleWindow
   m_EditorClassIdentifier: 
   m_Children: []
   m_Position:
@@ -245,14 +245,14 @@ MonoBehaviour:
     y: 455.2
     width: 1030.4
     height: 269.59998
-  m_MinSize: {x: 231, y: 276}
-  m_MaxSize: {x: 10001, y: 10026}
-  m_ActualView: {fileID: 18}
+  m_MinSize: {x: 101, y: 126}
+  m_MaxSize: {x: 4001, y: 4026}
+  m_ActualView: {fileID: 19}
   m_Panes:
   - {fileID: 18}
   - {fileID: 19}
-  m_Selected: 0
-  m_LastSelected: 1
+  m_Selected: 1
+  m_LastSelected: 0
 --- !u!114 &11
 MonoBehaviour:
   m_ObjectHideFlags: 52
@@ -277,7 +277,7 @@ MonoBehaviour:
   m_MinSize: {x: 100, y: 112}
   m_MaxSize: {x: 8096, y: 16192}
   vertical: 1
-  controlID: 125
+  controlID: 118
   draggingID: 0
 --- !u!114 &12
 MonoBehaviour:
@@ -1413,9 +1413,9 @@ MonoBehaviour:
   m_AudioPlay: 0
   m_DebugDrawModesUseInteractiveLightBakingData: 0
   m_Position:
-    m_Target: {x: 0.7064171, y: -0.19758104, z: -0.008835755}
+    m_Target: {x: 1.2811625, y: 0.49070364, z: 0.02409642}
     speed: 2
-    m_Value: {x: 0.7064171, y: -0.19758104, z: -0.008835755}
+    m_Value: {x: 1.2811625, y: 0.49070364, z: 0.02409642}
   m_RenderMode: 0
   m_CameraMode:
     drawMode: 0
@@ -1465,9 +1465,9 @@ MonoBehaviour:
     speed: 2
     m_Value: {x: 0, y: 0, z: 0, w: 1}
   m_Size:
-    m_Target: 7.0987873
+    m_Target: 6.9805603
     speed: 2
-    m_Value: 7.0987873
+    m_Value: 6.9805603
   m_Ortho:
     m_Target: 1
     speed: 2
@@ -1567,18 +1567,18 @@ MonoBehaviour:
     m_IsLocked: 0
   m_LastLocalAssetsSearchArea: 1
   m_FolderTreeState:
-    scrollPos: {x: 0, y: 64.400024}
+    scrollPos: {x: 0, y: 80.400024}
     m_SelectedIDs:
-    - m_Data: 64580
+    - m_Data: 52896
     m_LastClickedID:
-      m_Data: 64580
+      m_Data: 52896
     m_ExpandedIDs:
     - m_Data: 0
-    - m_Data: 52040
-    - m_Data: 52042
-    - m_Data: 52044
     - m_Data: 52046
-    - m_Data: 52884
+    - m_Data: 52048
+    - m_Data: 52050
+    - m_Data: 52052
+    - m_Data: 52890
     - m_Data: 1000000000
     m_RenameOverlay:
       m_UserAcceptedRename: 0
@@ -1612,10 +1612,10 @@ MonoBehaviour:
       m_Data: 0
     m_ExpandedIDs:
     - m_Data: 0
-    - m_Data: 52040
-    - m_Data: 52042
-    - m_Data: 52044
     - m_Data: 52046
+    - m_Data: 52048
+    - m_Data: 52050
+    - m_Data: 52052
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -1644,7 +1644,7 @@ MonoBehaviour:
   m_ListAreaState:
     m_SelectedInstanceIDs: []
     m_LastClickedInstanceID: 0
-    m_HadKeyboardFocusLastEvent: 0
+    m_HadKeyboardFocusLastEvent: 1
     m_ExpandedInstanceIDs:
     - m_Data: 54008
     - m_Data: 50412
@@ -1881,9 +1881,9 @@ MonoBehaviour:
       e32: 0
       e33: 1
   m_PreviewAnimator: {fileID: 0}
-  m_AnimatorController: {fileID: 9100000, guid: 2d0284bb91153cf47b77a50942965e13, type: 2}
+  m_AnimatorController: {fileID: 9100000, guid: 0dc9af7785534f74fbc8d1a514279bb8, type: 2}
   m_BreadCrumbs:
-  - m_Target: {fileID: 7863963828122140321, guid: 2d0284bb91153cf47b77a50942965e13, type: 2}
+  - m_Target: {fileID: -5127582591930540616, guid: 0dc9af7785534f74fbc8d1a514279bb8, type: 2}
     m_ScrollPosition: {x: 0, y: 0}
   stateMachineGraph: {fileID: 0}
   stateMachineGraphGUI: {fileID: 0}

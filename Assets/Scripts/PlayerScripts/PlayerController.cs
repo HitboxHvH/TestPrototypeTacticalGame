@@ -22,45 +22,39 @@ public class PlayerController : MonoBehaviour
     private Rigidbody2D rb2D;
 
 
-    [Header("Настройки пути:")]
+    [Header("Настройки построения пути:")]
     [Tooltip("Минимальное расстояние между точками")]
     public float minPointDistance = 0.05f;
     [Tooltip("Минимальное расстояние до стены")]
     public float minWallDistance = 0.115f;
-    private Vector2 mousePosition;
-    private RaycastHit2D playerHit;
-    private LayerMask pathBlockLayer;
-    private LineRenderer legsLineRenderer;
     private List<Vector2> pathPoints = new List<Vector2>();
     private int currentPointIndex = 0;
-    private bool isDragging = false;
     private static bool anyoneIsDragging = false;
+    private bool isDragging = false;
+    private LayerMask pathBlockLayer;
+    private LineRenderer legsLineRenderer;
+    private Vector2 mousePosition;
+    private RaycastHit2D playerHit;
+    private LineRenderer bodyLineRenderer;
+    private bool isRotating = false;
 
 
     [Header("Настройки отображения:")]
     [Tooltip("UX панель")]
     public GameObject uxPanel;
     private UXManager uxManager;
-    private PauseManager pauseManager;
     private SpriteRenderer hoverIndicatorSpriteRenderer;
-    private Animator animator;
+    private Animator legsAnimator;
 
 
-    // #########################################
     private PlayerGrenadePlanningSystem grenadePlanning;
     private bool isGrenadeMode = false;
-    // #########################################
-
-    // ##########################################    
-    private LineRenderer rotationLineRenderer; // Test (ренеймнуть на bodyLineRenderer)
-    private bool isRotating = false; // Test
-    // ###########################################
     
 
     [Header("Настройки звука:")]
     [Tooltip("Звук ходьбы")]
     public AudioClip walkAudio;
-    private AudioSource audioSource;
+    private AudioSource legsAudioSource;
 
 
 
@@ -69,28 +63,12 @@ public class PlayerController : MonoBehaviour
         rb2D = GetComponent<Rigidbody2D>();
         pathBlockLayer = LayerMask.GetMask("Wall", "Obstacle");
         legsLineRenderer = transform.Find("Legs").GetComponent<LineRenderer>();
+        bodyLineRenderer = GetComponent<LineRenderer>();
         uxManager = uxPanel.GetComponent<UXManager>();
-        pauseManager = FindFirstObjectByType<PauseManager>();
         hoverIndicatorSpriteRenderer = transform.Find("HoverIndicator").GetComponent<SpriteRenderer>();
-        animator = transform.Find("Legs").GetComponent<Animator>();
-        audioSource = transform.Find("Legs").GetComponent<AudioSource>();
-
-        grenadePlanning = GetComponent<PlayerGrenadePlanningSystem>(); // Временно потом удалим и перенесем в UX менеджер
-
-        //To do: потом поиграться с значениями и выставить их вручную
-        rotationLineRenderer = GetComponent<LineRenderer>();//Test
-        rotationLineRenderer.startWidth = 0.05f;
-        rotationLineRenderer.endWidth = 0.05f;
-        rotationLineRenderer.positionCount = 0;
-        rotationLineRenderer.startColor = Color.green;
-        rotationLineRenderer.endColor = Color.green;
-
-        // To do: потом поиграться с значениями и выставить их вручную (лайнрендер пути/ног)
-        legsLineRenderer.startWidth = 0.05f;
-        legsLineRenderer.endWidth = 0.05f;
-        legsLineRenderer.positionCount = 0;
-        legsLineRenderer.startColor = Color.blue;
-        legsLineRenderer.endColor = Color.blue;
+        grenadePlanning = GetComponent<PlayerGrenadePlanningSystem>(); //To do: пока временно потом будет менять либо убираться либо выпиливаться
+        legsAnimator = transform.Find("Legs").GetComponent<Animator>();
+        legsAudioSource = transform.Find("Legs").GetComponent<AudioSource>();
     }
 
 
@@ -107,113 +85,19 @@ public class PlayerController : MonoBehaviour
             playerHit = default;
         }
 
-        HandleGrenadeInput(); //To do: Пока временно чуть позже лучше в UX менеджер все вынести
-        UpdateHoverIndicator();
-        HandleUXInput();
-        HandleRotationInput();// Test
         HandlePathDrawing();
+        HandleGrenadeInput(); //To do: Пока временно чуть позже лучше в UX менеджер все вынести
+        HandleRotationInput();
+        HandleUXInput();
+        UpdateHoverIndicator();
         UpdateMovementAudioAndAnimation();
     }
-
-
-    // ##########################################################################
-    void HandleGrenadeInput()
-    {   
-        if (Keyboard.current.gKey.wasPressedThisFrame && playerHit.collider != null && playerHit.collider.gameObject == gameObject)
-        {   
-            isGrenadeMode = true;
-            grenadePlanning.StartPlanning(transform.position);
-        }
-
-        if (isGrenadeMode && Keyboard.current.gKey.isPressed)
-        {
-            grenadePlanning.UpdatePlanning(mousePosition);
-
-            if (Mouse.current.leftButton.wasReleasedThisFrame)
-            {
-                isGrenadeMode = false;
-                grenadePlanning.ThrowGrenade();
-            }
-
-            if (Mouse.current.rightButton.wasReleasedThisFrame)
-            {
-                isGrenadeMode = false;
-                grenadePlanning.CancelPlanning();
-            }
-        }
-
-        if (Keyboard.current.gKey.wasReleasedThisFrame)
-        {
-            isGrenadeMode = false;
-            grenadePlanning.CancelPlanning();
-        }
-    }
-    // ##########################################################################
-
-
-    void UpdateHoverIndicator()
-    {
-        bool isHovered = isDragging == false && anyoneIsDragging == false && playerHit.collider != null && playerHit.collider.gameObject == gameObject;
-
-        if (isHovered == true && hoverIndicatorSpriteRenderer.enabled == false)
-        {   
-            hoverIndicatorSpriteRenderer.enabled = true;
-        }
-        else if (isHovered == false && hoverIndicatorSpriteRenderer.enabled == true)
-        {
-            hoverIndicatorSpriteRenderer.enabled = false;
-        }
-    }
-
-    void HandleUXInput()
-    {   
-        //To do: Потом ограничитель поставить надо чтобы при использовании поворота игрока он случайно не открыл UX
-        if (Mouse.current.rightButton.wasReleasedThisFrame && playerHit.collider != null && playerHit.collider.gameObject == gameObject)
-        {
-            uxManager.OpenUX();
-        }
-        //else
-        //{
-        // //To do: Потом добавить закрытие UX если ты нажал на свободное место где нету UX    
-        //}
-    }
-    
-
-    // #########################################################################
-    void HandleRotationInput()
-    {   
-        if (Mouse.current.rightButton.wasPressedThisFrame && playerHit.collider != null && playerHit.collider.gameObject == gameObject && !UXManager.uxOpen)
-        {
-            isRotating = true;
-            rotationLineRenderer.positionCount = 2;
-            rotationLineRenderer.SetPosition(0, transform.position);
-        }
-
-        if (isRotating && Mouse.current.rightButton.isPressed)
-        {
-            rotationLineRenderer.SetPosition(1, mousePosition);
-        }
-
-        if (Mouse.current.rightButton.wasReleasedThisFrame && isRotating)
-        {
-            isRotating = false;
-            rotationLineRenderer.positionCount = 0;
-
-            Vector2 direction = mousePosition - (Vector2)transform.position;
-            if (direction != Vector2.zero)
-            {
-                float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
-                transform.rotation = Quaternion.Euler(0, 0, angle + 90f);
-            }
-        }
-    }
-    // ##################################################################################
 
 
     void HandlePathDrawing()
     {
         if (Mouse.current.leftButton.wasPressedThisFrame && playerHit.collider != null && playerHit.collider.gameObject == gameObject)
-        {     
+        {   
             //To do: Добавить возможность продолжить моделировать путь из любой точки пути
             //To do: Сделать так чтобы боец сразу шел по пути не дожидаясь пока его достроят
             isDragging = true;
@@ -227,6 +111,7 @@ public class PlayerController : MonoBehaviour
         if (isDragging == true)
         {   
             RaycastHit2D wallHit = Physics2D.Raycast(mousePosition, Vector2.zero, 0f, pathBlockLayer);
+
             if (wallHit.collider == null)
             {
                 Vector2 lastPoint = legsLineRenderer.positionCount > 1 ? (Vector2)legsLineRenderer.GetPosition(legsLineRenderer.positionCount - 1) : rb2D.position;
@@ -273,19 +158,118 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    void HandleGrenadeInput()
+    {   
+        //To do: Допилить/логи прикрутить
+        if (Keyboard.current.gKey.wasPressedThisFrame && playerHit.collider != null && playerHit.collider.gameObject == gameObject)
+        {   
+            isGrenadeMode = true;
+            grenadePlanning.StartPlanning(transform.position);
+        }
+
+        if (isGrenadeMode && Keyboard.current.gKey.isPressed)
+        {
+            grenadePlanning.UpdatePlanning(mousePosition);
+
+            if (Mouse.current.leftButton.wasReleasedThisFrame)
+            {
+                isGrenadeMode = false;
+                grenadePlanning.ThrowGrenade();
+            }
+
+            if (Mouse.current.rightButton.wasReleasedThisFrame)
+            {
+                isGrenadeMode = false;
+                grenadePlanning.CancelPlanning();
+            }
+        }
+
+        if (Keyboard.current.gKey.wasReleasedThisFrame)
+        {
+            isGrenadeMode = false;
+            grenadePlanning.CancelPlanning();
+        }
+    }
+
+    void HandleRotationInput()
+    {      
+        //To do: Потом в коде не много разобраться и логи прикрутить
+        //To do: не много поворачивается при испоьзовании UX (недочет - не критично)
+        if (Mouse.current.rightButton.wasPressedThisFrame && playerHit.collider != null && playerHit.collider.gameObject == gameObject && UXManager.uxOpen == false)
+        {
+            isRotating = true;
+            anyoneIsDragging = true;
+            bodyLineRenderer.positionCount = 2;
+            bodyLineRenderer.SetPosition(0, transform.position);
+        }
+
+        if (isRotating && Mouse.current.rightButton.isPressed)
+        {
+            bodyLineRenderer.SetPosition(1, mousePosition);
+        }
+
+        if (Mouse.current.rightButton.wasReleasedThisFrame && isRotating)
+        {
+            isRotating = false;
+            anyoneIsDragging = false;
+            bodyLineRenderer.positionCount = 0;
+
+            Vector2 direction = mousePosition - (Vector2)transform.position;
+            if (direction != Vector2.zero)
+            {
+                float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+                transform.rotation = Quaternion.Euler(0, 0, angle + 90f);
+            }
+        }
+    }
+
+    void HandleUXInput()
+    {   
+        //To do: Добавить потом сюда отображение Значка стоп когда механику добавлю
+        //if (Mouse.current.leftButton.wasReleasedThisFrame && isRotating == false && playerHit.collider != null && playerHit.collider.gameObject == gameObject)
+        //{   
+        //    rb2D.linearVelocity = Vector2.zero;
+        //    Debug.Log($"PlayerController: Боец {name} остановлен."); // Test
+        //}
+
+        if (Mouse.current.rightButton.wasReleasedThisFrame && isRotating == false && playerHit.collider != null && playerHit.collider.gameObject == gameObject)
+        {
+            uxManager.OpenUX();
+        }
+        //else
+        //{
+        // //To do: Потом добавить закрытие UX если ты нажал на свободное место где нету UX    
+        //}
+    }
+
+
+    void UpdateHoverIndicator()
+    {
+        bool isHovered = isDragging == false && anyoneIsDragging == false && playerHit.collider != null && playerHit.collider.gameObject == gameObject;
+
+        //To do: Сделать так чтобы индикатор во время поворота на бойце работал а на других бойцах не работал
+        if (isHovered == true && hoverIndicatorSpriteRenderer.enabled == false)
+        {   
+            hoverIndicatorSpriteRenderer.enabled = true;
+        }
+        else if (isHovered == false && hoverIndicatorSpriteRenderer.enabled == true)
+        {
+            hoverIndicatorSpriteRenderer.enabled = false;
+        }
+    }
 
     void UpdateMovementAudioAndAnimation()
     {
         bool isMoving = isPathSet == true && rb2D.linearVelocity.magnitude > 0.1f && PauseManager.paused == false;
-        animator.SetBool("IsWalking", isMoving);
+        legsAnimator.SetBool("IsWalking", isMoving);
 
-        if (isMoving == true && audioSource.isPlaying == false)
+        if (isMoving == true && legsAudioSource.isPlaying == false)
         {
-            audioSource.PlayOneShot(walkAudio);
+            legsAudioSource.PlayOneShot(walkAudio);
         }
-        else if (isMoving == false && audioSource.isPlaying == true)
+        else if (isMoving == false && legsAudioSource.isPlaying == true)
         {
-            audioSource.Stop();
+            legsAudioSource.Stop();
         }
     }
 

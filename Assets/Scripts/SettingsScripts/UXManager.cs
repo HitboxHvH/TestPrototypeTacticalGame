@@ -39,13 +39,13 @@ public class UXManager : MonoBehaviour
     public void ReloadWeapon()
     {   
         //To do: Вообще должно вызываться после того как пауза закончится (мб буфер действий поможет?)
-        CloseUX();
+        CloseUX();// Ссылаться на другой клоуз без связи с паузой
         playerWeaponSystem.ReloadWeapon();
     }
 
     public void ClearPathPoints()
     {   
-        CloseUX();
+        CloseUX(); // Ссылаться на другой клоуз без связи с паузой
         playerController.ClearPathPoints();
     }
 
@@ -54,7 +54,7 @@ public class UXManager : MonoBehaviour
     {
         isUxOpen = true;
         foreach (Transform child in transform) child.gameObject.SetActive(true);
-        pauseManager.PauseOn();
+        pauseManager.PauseOn(); //To do: Потом регулирование паузы сделать отдельно
         Debug.Log($"UXManager: UX панель бойца {playerTransform.name} активирована. Режим планирования пути для всех бойцов заблокирован.");
     }
 
@@ -62,7 +62,7 @@ public class UXManager : MonoBehaviour
     {   
         isUxOpen = false;
         foreach (Transform child in transform) child.gameObject.SetActive(false);
-        pauseManager.PauseOff();
+        pauseManager.PauseOff();//To do: Потом регулирование паузы сделать отдельно
         Debug.Log($"UXManager: UX панель бойца {playerTransform.name} деактивирована. Режим планирования пути для всех бойцов разблокирован.");
     }
 
