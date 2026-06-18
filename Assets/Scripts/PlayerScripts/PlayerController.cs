@@ -30,10 +30,11 @@ public class PlayerController : MonoBehaviour
     private Vector2 mousePosition;
     private RaycastHit2D playerHit;
     private LayerMask pathBlockLayer;
-    private LineRenderer lineRenderer;
+    private LineRenderer legsLineRenderer;
     private List<Vector2> pathPoints = new List<Vector2>();
     private int currentPointIndex = 0;
     private bool isDragging = false;
+    private static bool anyoneIsDragging = false;
 
 
     [Header("Настройки отображения:")]
@@ -41,8 +42,7 @@ public class PlayerController : MonoBehaviour
     public GameObject uxPanel;
     private UXManager uxManager;
     private PauseManager pauseManager;
-    public SpriteRenderer hoverIndicatorSpriteRenderer;
-    //private static bool isTestBool; //Может поможет с отображением индикатора
+    private SpriteRenderer hoverIndicatorSpriteRenderer;
     private Animator animator;
 
 
@@ -50,6 +50,11 @@ public class PlayerController : MonoBehaviour
     private PlayerGrenadePlanningSystem grenadePlanning;
     private bool isGrenadeMode = false;
     // #########################################
+
+    // ##########################################    
+    private LineRenderer rotationLineRenderer; // Test (ренеймнуть на bodyLineRenderer)
+    private bool isRotating = false; // Test
+    // ###########################################
     
 
     [Header("Настройки звука:")]
@@ -63,7 +68,7 @@ public class PlayerController : MonoBehaviour
     {   
         rb2D = GetComponent<Rigidbody2D>();
         pathBlockLayer = LayerMask.GetMask("Wall", "Obstacle");
-        lineRenderer = transform.Find("Legs").GetComponent<LineRenderer>();
+        legsLineRenderer = transform.Find("Legs").GetComponent<LineRenderer>();
         uxManager = uxPanel.GetComponent<UXManager>();
         pauseManager = FindFirstObjectByType<PauseManager>();
         hoverIndicatorSpriteRenderer = transform.Find("HoverIndicator").GetComponent<SpriteRenderer>();
@@ -72,12 +77,20 @@ public class PlayerController : MonoBehaviour
 
         grenadePlanning = GetComponent<PlayerGrenadePlanningSystem>(); // Временно потом удалим и перенесем в UX менеджер
 
-        // To do: потом поиграться с значениями и выставить их вручную
-        lineRenderer.startWidth = 0.05f;
-        lineRenderer.endWidth = 0.05f;
-        lineRenderer.positionCount = 0;
-        lineRenderer.startColor = Color.blue;
-        lineRenderer.endColor = Color.blue;
+        //To do: потом поиграться с значениями и выставить их вручную
+        rotationLineRenderer = GetComponent<LineRenderer>();//Test
+        rotationLineRenderer.startWidth = 0.05f;
+        rotationLineRenderer.endWidth = 0.05f;
+        rotationLineRenderer.positionCount = 0;
+        rotationLineRenderer.startColor = Color.green;
+        rotationLineRenderer.endColor = Color.green;
+
+        // To do: потом поиграться с значениями и выставить их вручную (лайнрендер пути/ног)
+        legsLineRenderer.startWidth = 0.05f;
+        legsLineRenderer.endWidth = 0.05f;
+        legsLineRenderer.positionCount = 0;
+        legsLineRenderer.startColor = Color.blue;
+        legsLineRenderer.endColor = Color.blue;
     }
 
 
@@ -94,13 +107,10 @@ public class PlayerController : MonoBehaviour
             playerHit = default;
         }
 
-
-        //To do: Пока временно чуть позже лучше в UX менеджер все вынести
-        HandleGrenadeInput();
-
-
+        HandleGrenadeInput(); //To do: Пока временно чуть позже лучше в UX менеджер все вынести
         UpdateHoverIndicator();
         HandleUXInput();
+        HandleRotationInput();// Test
         HandlePathDrawing();
         UpdateMovementAudioAndAnimation();
     }
@@ -142,22 +152,22 @@ public class PlayerController : MonoBehaviour
 
 
     void UpdateHoverIndicator()
-    {   
-        //To do: остается баг при планировании индикатор все еще горит (сделать статик)
-        bool isHovered = isDragging == false && playerHit.collider != null && playerHit.collider.gameObject == gameObject;
+    {
+        bool isHovered = isDragging == false && anyoneIsDragging == false && playerHit.collider != null && playerHit.collider.gameObject == gameObject;
 
         if (isHovered == true && hoverIndicatorSpriteRenderer.enabled == false)
         {   
             hoverIndicatorSpriteRenderer.enabled = true;
         }
         else if (isHovered == false && hoverIndicatorSpriteRenderer.enabled == true)
-        {   
+        {
             hoverIndicatorSpriteRenderer.enabled = false;
         }
     }
 
     void HandleUXInput()
     {   
+        //To do: Потом ограничитель поставить надо чтобы при использовании поворота игрока он случайно не открыл UX
         if (Mouse.current.rightButton.wasReleasedThisFrame && playerHit.collider != null && playerHit.collider.gameObject == gameObject)
         {
             uxManager.OpenUX();
@@ -167,6 +177,37 @@ public class PlayerController : MonoBehaviour
         // //To do: Потом добавить закрытие UX если ты нажал на свободное место где нету UX    
         //}
     }
+    
+
+    // #########################################################################
+    void HandleRotationInput()
+    {   
+        if (Mouse.current.rightButton.wasPressedThisFrame && playerHit.collider != null && playerHit.collider.gameObject == gameObject && !UXManager.uxOpen)
+        {
+            isRotating = true;
+            rotationLineRenderer.positionCount = 2;
+            rotationLineRenderer.SetPosition(0, transform.position);
+        }
+
+        if (isRotating && Mouse.current.rightButton.isPressed)
+        {
+            rotationLineRenderer.SetPosition(1, mousePosition);
+        }
+
+        if (Mouse.current.rightButton.wasReleasedThisFrame && isRotating)
+        {
+            isRotating = false;
+            rotationLineRenderer.positionCount = 0;
+
+            Vector2 direction = mousePosition - (Vector2)transform.position;
+            if (direction != Vector2.zero)
+            {
+                float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+                transform.rotation = Quaternion.Euler(0, 0, angle + 90f);
+            }
+        }
+    }
+    // ##################################################################################
 
 
     void HandlePathDrawing()
@@ -176,19 +217,19 @@ public class PlayerController : MonoBehaviour
             //To do: Добавить возможность продолжить моделировать путь из любой точки пути
             //To do: Сделать так чтобы боец сразу шел по пути не дожидаясь пока его достроят
             isDragging = true;
-            lineRenderer.positionCount = 1;
-            lineRenderer.SetPosition(0, transform.position);
+            anyoneIsDragging = true;
+            legsLineRenderer.positionCount = 1;
+            legsLineRenderer.SetPosition(0, transform.position);
             Debug.Log($"PlayerController: Боец {name} начал строить путь.");        
         }
 
         
-        //To do: можно обьеденить чтобы убрать лишнюю вложенность
         if (isDragging == true)
         {   
             RaycastHit2D wallHit = Physics2D.Raycast(mousePosition, Vector2.zero, 0f, pathBlockLayer);
             if (wallHit.collider == null)
             {
-                Vector2 lastPoint = lineRenderer.positionCount > 1 ? (Vector2)lineRenderer.GetPosition(lineRenderer.positionCount - 1) : rb2D.position;
+                Vector2 lastPoint = legsLineRenderer.positionCount > 1 ? (Vector2)legsLineRenderer.GetPosition(legsLineRenderer.positionCount - 1) : rb2D.position;
                 Vector2 directionToMouse = (mousePosition - lastPoint).normalized;
                 float distanceToMouse = Vector2.Distance(lastPoint, mousePosition);
 
@@ -200,11 +241,11 @@ public class PlayerController : MonoBehaviour
 
                 if (wallBetween.collider == null && nearWall == null)
                 {
-                    if (lineRenderer.positionCount == 0 || Vector2.Distance(lineRenderer.GetPosition(lineRenderer.positionCount - 1), mousePosition) > minPointDistance)
+                    if (legsLineRenderer.positionCount == 0 || Vector2.Distance(legsLineRenderer.GetPosition(legsLineRenderer.positionCount - 1), mousePosition) > minPointDistance)
                     {
-                        lineRenderer.positionCount++;
-                        lineRenderer.SetPosition(lineRenderer.positionCount - 1, mousePosition);
-                        Debug.Log($"PlayerController: Точка пути добавлена. Всего точек: {lineRenderer.positionCount}.");
+                        legsLineRenderer.positionCount++;
+                        legsLineRenderer.SetPosition(legsLineRenderer.positionCount - 1, mousePosition);
+                        Debug.Log($"PlayerController: Точка пути добавлена. Всего точек: {legsLineRenderer.positionCount}.");
                     }
                 }
             }
@@ -218,11 +259,12 @@ public class PlayerController : MonoBehaviour
         if (Mouse.current.leftButton.wasReleasedThisFrame && isDragging == true)
         {
             isDragging = false;
+            anyoneIsDragging = false;
             pathPoints.Clear();
 
-            for (int i = 0; i < lineRenderer.positionCount; i++)
+            for (int i = 0; i < legsLineRenderer.positionCount; i++)
             {
-                pathPoints.Add(lineRenderer.GetPosition(i));
+                pathPoints.Add(legsLineRenderer.GetPosition(i));
             }
 
             currentPointIndex = 0;
@@ -257,7 +299,7 @@ public class PlayerController : MonoBehaviour
         }
 
         isPathSet = false;
-        lineRenderer.positionCount = 0;
+        legsLineRenderer.positionCount = 0;
         Debug.Log($"PlayerController: Путь бойца {name} очищен. Удалено {pathPoints.Count} точек.");
         pathPoints.Clear(); 
     }
@@ -279,10 +321,10 @@ public class PlayerController : MonoBehaviour
             }
 
             //To do: Нужно работать с визуалом в Update а не в FixedUpdate иначе будут рассинхроны визуальные
-            lineRenderer.positionCount = pathPoints.Count - currentPointIndex;
-            for (int i = 0; i < lineRenderer.positionCount; i++)
+            legsLineRenderer.positionCount = pathPoints.Count - currentPointIndex;
+            for (int i = 0; i < legsLineRenderer.positionCount; i++)
             {
-                lineRenderer.SetPosition(i, pathPoints[currentPointIndex + i]);
+                legsLineRenderer.SetPosition(i, pathPoints[currentPointIndex + i]);
             }
 
             if (Vector2.Distance(rb2D.position, currentTarget) < 0.1f)
