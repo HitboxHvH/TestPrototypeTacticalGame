@@ -25,7 +25,7 @@ public class PlayerGrenadePlanningSystem : MonoBehaviour
 
     void Start()
     {   
-        lineRenderer = GetComponent<LineRenderer>();
+        lineRenderer = transform.Find("Armor").GetComponent<LineRenderer>();
         lineRenderer.startWidth = 0.05f;
         lineRenderer.endWidth = 0.05f;
         lineRenderer.startColor = Color.red;
