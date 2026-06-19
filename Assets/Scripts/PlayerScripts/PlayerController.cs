@@ -7,11 +7,13 @@ public class PlayerController : MonoBehaviour
     /* Hitbox:
     Система управления бойцом игроком через приказы.
     Отвечает за:
-    - Построение и выполнение пути движения бойца
+    - Построение и выполнение пути движения бойца (ЛКМ тяг)
+    - Остановку и возобновление движения бойца (ЛКМ клик)
+    - Поворот бойца (ПКМ тяг)
+    - Открытие UX-панели управления бойцом (ПКМ клик)
     - Визуальную обратную связь при наведении курсора
-    - Открытие UX-панели управления бойцом
     - Анимацию и звук ходьбы в зависимости от состояния движения
-    Планируется: система гранат, продление пути из любой точки,
+    Планируется: продление пути из любой точки, 
     немедленное движение во время построения пути
     */
 
@@ -22,27 +24,33 @@ public class PlayerController : MonoBehaviour
     private Rigidbody2D rb2D;
 
 
-    [Header("Настройки построения пути:")]
+    [Header("Настройки построения пути:")] 
     [Tooltip("Минимальное расстояние между точками")]
     public float minPointDistance = 0.05f;
     [Tooltip("Минимальное расстояние до стены")]
     public float minWallDistance = 0.115f;
     private List<Vector2> pathPoints = new List<Vector2>();
     private int currentPointIndex = 0;
+    [Tooltip("Минимальное расстояние для драга")]
+    public float minDragDistance = 0.1f;
+    private Vector2 leftClickPressPosition;
+    private Vector2 rightClickPressPosition;
     private static bool anyoneIsDragging = false;
     private bool isDragging = false;
+    private bool isStopped = false;
     private LayerMask pathBlockLayer;
+    private LineRenderer bodyLineRenderer;
     private LineRenderer legsLineRenderer;
+    private bool isRotating = false;
     private Vector2 mousePosition;
     private RaycastHit2D playerHit;
-    private LineRenderer bodyLineRenderer;
-    private bool isRotating = false;
 
 
     [Header("Настройки отображения:")]
     [Tooltip("UX панель")]
     public GameObject uxPanel;
     private UXManager uxManager;
+    private GameObject stopIndicator; // Test
     private SpriteRenderer hoverIndicatorSpriteRenderer;
     private Animator legsAnimator;
 
@@ -62,12 +70,13 @@ public class PlayerController : MonoBehaviour
     {   
         rb2D = GetComponent<Rigidbody2D>();
         pathBlockLayer = LayerMask.GetMask("Wall", "Obstacle");
-        legsLineRenderer = transform.Find("Legs").GetComponent<LineRenderer>();
         bodyLineRenderer = GetComponent<LineRenderer>();
+        legsLineRenderer = transform.Find("Legs").GetComponent<LineRenderer>();
         uxManager = uxPanel.GetComponent<UXManager>();
+        stopIndicator = uxPanel.transform.Find("StopIndicator").gameObject; // Test
         hoverIndicatorSpriteRenderer = transform.Find("HoverIndicator").GetComponent<SpriteRenderer>();
-        grenadePlanning = GetComponent<PlayerGrenadePlanningSystem>(); //To do: пока временно потом будет менять либо убираться либо выпиливаться
         legsAnimator = transform.Find("Legs").GetComponent<Animator>();
+        grenadePlanning = GetComponent<PlayerGrenadePlanningSystem>(); //To do: пока временно потом будет менять либо убираться либо выпиливаться
         legsAudioSource = transform.Find("Legs").GetComponent<AudioSource>();
     }
 
@@ -85,76 +94,149 @@ public class PlayerController : MonoBehaviour
             playerHit = default;
         }
 
-        HandlePathDrawing();
-        HandleGrenadeInput(); //To do: Пока временно чуть позже лучше в UX менеджер все вынести
-        HandleRotationInput();
-        HandleUXInput();
-        UpdateHoverIndicator();
+        HandleLeftClick();
+        HandleRightClick();
+        HandleGrenadeInput(); //To do: Потом интегрировать в UX менеджер (переделать в общем)
+        UpdateStopIndicator(); // To do: можно обьеденить индикаторы в 1 метод допустим UpdateUXIndicators
+        UpdateHoverIndicator(); // To do: можно обьеденить индикаторы в 1 метод допустим UpdateUXIndicators
         UpdateMovementAudioAndAnimation();
     }
 
 
-    void HandlePathDrawing()
-    {
+    void HandleLeftClick()
+    {   
         if (Mouse.current.leftButton.wasPressedThisFrame && playerHit.collider != null && playerHit.collider.gameObject == gameObject)
-        {   
-            //To do: Добавить возможность продолжить моделировать путь из любой точки пути
-            //To do: Сделать так чтобы боец сразу шел по пути не дожидаясь пока его достроят
+        {
+            leftClickPressPosition = mousePosition;
             isDragging = true;
-            anyoneIsDragging = true;
-            legsLineRenderer.positionCount = 1;
-            legsLineRenderer.SetPosition(0, transform.position);
-            Debug.Log($"PlayerController: Боец {name} начал строить путь.");        
         }
-
-        
+ 
         if (isDragging == true)
-        {   
-            RaycastHit2D wallHit = Physics2D.Raycast(mousePosition, Vector2.zero, 0f, pathBlockLayer);
-
-            if (wallHit.collider == null)
+        {
+            if (anyoneIsDragging == false && Vector2.Distance(mousePosition, leftClickPressPosition) > minDragDistance)
             {
-                Vector2 lastPoint = legsLineRenderer.positionCount > 1 ? (Vector2)legsLineRenderer.GetPosition(legsLineRenderer.positionCount - 1) : rb2D.position;
-                Vector2 directionToMouse = (mousePosition - lastPoint).normalized;
-                float distanceToMouse = Vector2.Distance(lastPoint, mousePosition);
-
-                RaycastHit2D wallBetween = Physics2D.Raycast(lastPoint, directionToMouse, distanceToMouse, pathBlockLayer);
-                if (wallBetween.collider != null) Debug.Log("PlayerController: Путь заблокирован стеной между точками.");
-
-                Collider2D nearWall = Physics2D.OverlapCircle(mousePosition, minWallDistance, pathBlockLayer);
-                if (nearWall != null) Debug.Log("PlayerController: Слишком близко к стене.");
-
-                if (wallBetween.collider == null && nearWall == null)
+                anyoneIsDragging = true;
+                legsLineRenderer.positionCount = 1;
+                legsLineRenderer.SetPosition(0, transform.position);
+                Debug.Log($"PlayerController: Боец {name} начал строить путь.");
+            }
+ 
+            if (anyoneIsDragging == true)
+            {
+                RaycastHit2D wallHit = Physics2D.Raycast(mousePosition, Vector2.zero, 0f, pathBlockLayer);
+ 
+                if (wallHit.collider == null)
                 {
-                    if (legsLineRenderer.positionCount == 0 || Vector2.Distance(legsLineRenderer.GetPosition(legsLineRenderer.positionCount - 1), mousePosition) > minPointDistance)
+                    Vector2 lastPoint = legsLineRenderer.positionCount > 1 ? (Vector2)legsLineRenderer.GetPosition(legsLineRenderer.positionCount - 1) : rb2D.position;
+                    Vector2 directionToMouse = (mousePosition - lastPoint).normalized;
+                    float distanceToMouse = Vector2.Distance(lastPoint, mousePosition);
+ 
+                    RaycastHit2D wallBetween = Physics2D.Raycast(lastPoint, directionToMouse, distanceToMouse, pathBlockLayer);
+                    if (wallBetween.collider != null) Debug.Log("PlayerController: Путь заблокирован стеной между точками.");
+ 
+                    Collider2D nearWall = Physics2D.OverlapCircle(mousePosition, minWallDistance, pathBlockLayer);
+                    if (nearWall != null) Debug.Log("PlayerController: Слишком близко к стене.");
+ 
+                    if (wallBetween.collider == null && nearWall == null)
                     {
-                        legsLineRenderer.positionCount++;
-                        legsLineRenderer.SetPosition(legsLineRenderer.positionCount - 1, mousePosition);
-                        Debug.Log($"PlayerController: Точка пути добавлена. Всего точек: {legsLineRenderer.positionCount}.");
+                        if (legsLineRenderer.positionCount == 0 || Vector2.Distance(legsLineRenderer.GetPosition(legsLineRenderer.positionCount - 1), mousePosition) > minPointDistance)
+                        {
+                            legsLineRenderer.positionCount++;
+                            legsLineRenderer.SetPosition(legsLineRenderer.positionCount - 1, mousePosition);
+                            Debug.Log($"PlayerController: Точка пути добавлена. Всего точек: {legsLineRenderer.positionCount}.");
+                        }
                     }
                 }
-            }
-            else
-            {
-                Debug.Log("PlayerCotroller: Курсор на стене, точка не добавлена.");
+                else
+                {
+                    Debug.Log("PlayerController: Курсор на стене, точка не добавлена.");
+                }
             }
         }
-
 
         if (Mouse.current.leftButton.wasReleasedThisFrame && isDragging == true)
         {
             isDragging = false;
-            anyoneIsDragging = false;
-            pathPoints.Clear();
 
-            for (int i = 0; i < legsLineRenderer.positionCount; i++)
+            if (anyoneIsDragging == true)
             {
-                pathPoints.Add(legsLineRenderer.GetPosition(i));
+                anyoneIsDragging = false;
+                isStopped = false;
+                pathPoints.Clear();
+        
+                for (int i = 0; i < legsLineRenderer.positionCount; i++) 
+                {
+                    pathPoints.Add(legsLineRenderer.GetPosition(i));
+                }
+        
+                currentPointIndex = 0;
+                isPathSet = true;
+                Debug.Log($"PlayerController: Боец {name} идёт по пути из {pathPoints.Count} точек.");
             }
+            else // добавить потом связующий метод в UX для отображения (Стоп индикатор потом добавить по аналогии с ховер индикатор)
+            {
+                if (isStopped == false)
+                {
+                    isStopped = true;
+                    rb2D.linearVelocity = Vector2.zero;
+                    isPathSet = false;
+                    Debug.Log($"PlayerController: Боец {name} остановлен."); //Допилить лог
+                }
+                else
+                {
+                    isStopped = false;
+                    isPathSet = true;
+                    Debug.Log($"PlayerController: Боец {name} продолжает путь."); //Допилить лог
+                }
+            }
+        }
+    }
 
-            currentPointIndex = 0;
-            isPathSet = true;
-            Debug.Log($"PlayerController: Боец {name} идёт по пути из {pathPoints.Count} точек.");
+    void HandleRightClick() //Не много потом подразобраться в коде
+    {   
+        if (Mouse.current.rightButton.wasPressedThisFrame && playerHit.collider != null && playerHit.collider.gameObject == gameObject && UXManager.uxOpen == false)
+        {
+            rightClickPressPosition = mousePosition;
+            isRotating = true;
+        }
+ 
+        if (isRotating == true)
+        {
+            if (anyoneIsDragging == false && Vector2.Distance(mousePosition, rightClickPressPosition) > minDragDistance)
+            {
+                anyoneIsDragging = true;
+                bodyLineRenderer.positionCount = 2;
+                bodyLineRenderer.SetPosition(0, transform.position);
+            }
+ 
+            if (anyoneIsDragging == true)
+            {
+                bodyLineRenderer.SetPosition(1, mousePosition);
+            }
+        }
+ 
+        if (Mouse.current.rightButton.wasReleasedThisFrame && isRotating == true)
+        {
+            isRotating = false;
+ 
+            if (anyoneIsDragging == true)
+            {
+                // Тяг — поворот
+                anyoneIsDragging = false;
+                bodyLineRenderer.positionCount = 0;
+ 
+                Vector2 direction = mousePosition - (Vector2)transform.position;
+                if (direction != Vector2.zero)
+                {
+                    float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+                    transform.rotation = Quaternion.Euler(0, 0, angle + 90f);
+                }
+            }
+            else
+            {
+                // Клик — открываем UX
+                uxManager.OpenUX();
+            }
         }
     }
 
@@ -191,57 +273,11 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    void HandleRotationInput()
-    {      
-        //To do: Потом в коде не много разобраться и логи прикрутить
-        //To do: не много поворачивается при испоьзовании UX (недочет - не критично)
-        if (Mouse.current.rightButton.wasPressedThisFrame && playerHit.collider != null && playerHit.collider.gameObject == gameObject && UXManager.uxOpen == false)
-        {
-            isRotating = true;
-            anyoneIsDragging = true;
-            bodyLineRenderer.positionCount = 2;
-            bodyLineRenderer.SetPosition(0, transform.position);
-        }
 
-        if (isRotating && Mouse.current.rightButton.isPressed)
-        {
-            bodyLineRenderer.SetPosition(1, mousePosition);
-        }
-
-        if (Mouse.current.rightButton.wasReleasedThisFrame && isRotating)
-        {
-            isRotating = false;
-            anyoneIsDragging = false;
-            bodyLineRenderer.positionCount = 0;
-
-            Vector2 direction = mousePosition - (Vector2)transform.position;
-            if (direction != Vector2.zero)
-            {
-                float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
-                transform.rotation = Quaternion.Euler(0, 0, angle + 90f);
-            }
-        }
+    void UpdateStopIndicator()
+    {
+        stopIndicator.SetActive(isStopped);
     }
-
-    void HandleUXInput()
-    {   
-        //To do: Добавить потом сюда отображение Значка стоп когда механику добавлю
-        //if (Mouse.current.leftButton.wasReleasedThisFrame && isRotating == false && playerHit.collider != null && playerHit.collider.gameObject == gameObject)
-        //{   
-        //    rb2D.linearVelocity = Vector2.zero;
-        //    Debug.Log($"PlayerController: Боец {name} остановлен."); // Test
-        //}
-
-        if (Mouse.current.rightButton.wasReleasedThisFrame && isRotating == false && playerHit.collider != null && playerHit.collider.gameObject == gameObject)
-        {
-            uxManager.OpenUX();
-        }
-        //else
-        //{
-        // //To do: Потом добавить закрытие UX если ты нажал на свободное место где нету UX    
-        //}
-    }
-
 
     void UpdateHoverIndicator()
     {
