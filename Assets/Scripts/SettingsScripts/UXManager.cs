@@ -17,6 +17,7 @@ public class UXManager : MonoBehaviour
     private PlayerController playerController;
     private PlayerWeaponSystem playerWeaponSystem;
     private PauseManager pauseManager;
+    private GameObject stopIndicator;
     private static bool isUxOpen = false;
     public static bool uxOpen => isUxOpen;
 
@@ -27,6 +28,7 @@ public class UXManager : MonoBehaviour
         playerController = playerTransform.GetComponent<PlayerController>();
         playerWeaponSystem = playerTransform.GetComponent<PlayerWeaponSystem>();
         pauseManager = FindFirstObjectByType<PauseManager>();
+        stopIndicator = transform.Find("StopIndicator").gameObject;
     }
 
 
@@ -53,7 +55,7 @@ public class UXManager : MonoBehaviour
     public void OpenUX()
     {
         isUxOpen = true;
-        foreach (Transform child in transform) child.gameObject.SetActive(true);
+        foreach (Transform child in transform) if (child.gameObject != stopIndicator) child.gameObject.SetActive(true);
         pauseManager.PauseOn(); //To do: Потом регулирование паузы сделать отдельно
         Debug.Log($"UXManager: UX панель бойца {playerTransform.name} активирована. Режим планирования пути для всех бойцов заблокирован.");
     }
