@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 7920053161721836532}
   - component: {fileID: 1452953245784138464}
   - component: {fileID: 8532712416012051757}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: GrenadePrefab
   m_TagString: Untagged
   m_Icon: {fileID: 0}
