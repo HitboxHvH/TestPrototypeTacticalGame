@@ -50,13 +50,14 @@ public class PlayerController : MonoBehaviour
     [Tooltip("UX панель")]
     public GameObject uxPanel;
     private UXManager uxManager;
-    private GameObject stopIndicator; // Test
+    private GameObject stopIndicator;
     private SpriteRenderer hoverIndicatorSpriteRenderer;
     private Animator legsAnimator;
 
 
     private PlayerGrenadePlanningSystem grenadePlanning;
-    private bool isGrenadeMode = false;
+    private bool grenadeInputReady = false;
+    private bool isGrenadeMode = false; //To do: скорее всего надо сделать локальной в методе
     
 
     [Header("Настройки звука:")]
@@ -73,7 +74,7 @@ public class PlayerController : MonoBehaviour
         bodyLineRenderer = GetComponent<LineRenderer>();
         legsLineRenderer = transform.Find("Legs").GetComponent<LineRenderer>();
         uxManager = uxPanel.GetComponent<UXManager>();
-        stopIndicator = uxPanel.transform.Find("StopIndicator").gameObject; // Test
+        stopIndicator = uxPanel.transform.Find("StopIndicator").gameObject;
         hoverIndicatorSpriteRenderer = transform.Find("HoverIndicator").GetComponent<SpriteRenderer>();
         legsAnimator = transform.Find("Legs").GetComponent<Animator>();
         grenadePlanning = GetComponent<PlayerGrenadePlanningSystem>(); //To do: пока временно потом будет менять либо убираться либо выпиливаться
@@ -96,9 +97,8 @@ public class PlayerController : MonoBehaviour
 
         HandleLeftClick();
         HandleRightClick();
-        HandleGrenadeInput(); //To do: Потом интегрировать в UX менеджер (переделать в общем)
-        UpdateStopIndicator(); // To do: можно обьеденить индикаторы в 1 метод допустим UpdateUXIndicators
-        UpdateHoverIndicator(); // To do: можно обьеденить индикаторы в 1 метод допустим UpdateUXIndicators
+        UpdateGrenadeInput(); //To do: Потом интегрировать в UX менеджер (переделать в общем)
+        UpdateUXIndicators();
         UpdateMovementAudioAndAnimation();
     }
 
@@ -173,26 +173,26 @@ public class PlayerController : MonoBehaviour
                 isPathSet = true;
                 Debug.Log($"PlayerController: Боец {name} идёт по пути из {pathPoints.Count} точек.");
             }
-            else // добавить потом связующий метод в UX для отображения (Стоп индикатор потом добавить по аналогии с ховер индикатор)
+            else 
             {
                 if (isStopped == false)
                 {
                     isStopped = true;
                     rb2D.linearVelocity = Vector2.zero;
                     isPathSet = false;
-                    Debug.Log($"PlayerController: Боец {name} остановлен."); //Допилить лог
+                    Debug.Log($"PlayerController: Боец {name} остановлен.");
                 }
                 else
                 {
                     isStopped = false;
                     isPathSet = true;
-                    Debug.Log($"PlayerController: Боец {name} продолжает путь."); //Допилить лог
+                    Debug.Log($"PlayerController: Боец {name} продолжает путь.");
                 }
             }
         }
     }
 
-    void HandleRightClick() //Не много потом подразобраться в коде
+    void HandleRightClick()
     {   
         if (Mouse.current.rightButton.wasPressedThisFrame && playerHit.collider != null && playerHit.collider.gameObject == gameObject && UXManager.uxOpen == false)
         {
@@ -221,7 +221,6 @@ public class PlayerController : MonoBehaviour
  
             if (anyoneIsDragging == true)
             {
-                // Тяг — поворот
                 anyoneIsDragging = false;
                 bodyLineRenderer.positionCount = 0;
  
@@ -234,53 +233,59 @@ public class PlayerController : MonoBehaviour
             }
             else
             {
-                // Клик — открываем UX
                 uxManager.OpenUX();
             }
         }
     }
 
-    void HandleGrenadeInput()
+    // ########################################
+    public void HandleGrenadeInput()//To do: Чуть позже допилить
     {   
-        //To do: Допилить/логи прикрутить
-        if (Keyboard.current.gKey.wasPressedThisFrame && playerHit.collider != null && playerHit.collider.gameObject == gameObject)
-        {   
-            isGrenadeMode = true;
-            grenadePlanning.StartPlanning(transform.position);
-        }
+        isGrenadeMode = true;
+        grenadeInputReady = false;
+        grenadePlanning.StartPlanning(transform.position);
+        Debug.Log($"PlayerController: Боец {name} в режиме броска гранаты.");
+    }
 
-        if (isGrenadeMode && Keyboard.current.gKey.isPressed)
+    void UpdateGrenadeInput()
+    {   
+        if (isGrenadeMode == false) return;
+
+        if (grenadeInputReady == false)
         {
-            grenadePlanning.UpdatePlanning(mousePosition);
+            grenadeInputReady = true;
+            return;
+       }
 
-            if (Mouse.current.leftButton.wasReleasedThisFrame)
-            {
-                isGrenadeMode = false;
-                grenadePlanning.ThrowGrenade();
-            }
+        grenadePlanning.UpdatePlanning(mousePosition);
 
-            if (Mouse.current.rightButton.wasReleasedThisFrame)
-            {
-                isGrenadeMode = false;
-                grenadePlanning.CancelPlanning();
-            }
+        if (Mouse.current.leftButton.wasReleasedThisFrame)
+        {
+            isGrenadeMode = false;
+            grenadePlanning.ThrowGrenade();
         }
 
-        if (Keyboard.current.gKey.wasReleasedThisFrame)
+        if (Mouse.current.rightButton.wasReleasedThisFrame)
         {
             isGrenadeMode = false;
             grenadePlanning.CancelPlanning();
         }
     }
+    // ##########################################
 
 
-    void UpdateStopIndicator()
-    {
-        stopIndicator.SetActive(isStopped);
-    }
+    void UpdateUXIndicators()
+    {   
+        if (isStopped == true && stopIndicator.activeSelf == false)
+        {
+            stopIndicator.SetActive(true);
+        }
+        else if (isStopped == false && stopIndicator.activeSelf == true)
+        {
+            stopIndicator.SetActive(false);
+        }
 
-    void UpdateHoverIndicator()
-    {
+
         bool isHovered = isDragging == false && anyoneIsDragging == false && playerHit.collider != null && playerHit.collider.gameObject == gameObject;
 
         //To do: Сделать так чтобы индикатор во время поворота на бойце работал а на других бойцах не работал
