@@ -20,14 +20,13 @@ public class PauseManager : MonoBehaviour
     private Image image;
     private static bool isPaused = false;
     public static bool paused => isPaused;
-    private UXManager uxManager;
 
 
 
     void Start()
     {   
         image = GetComponent<Image>();
-        uxManager = FindFirstObjectByType<UXManager>();
+        isPaused = false;
         PauseOn();
     }
 

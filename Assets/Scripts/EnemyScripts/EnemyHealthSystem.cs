@@ -16,7 +16,6 @@ public class EnemyHealthSystem : MonoBehaviour
 
 
     private Animator animator;
-    private Transform enemyLegs;
     private EnemyWeaponSystem enemyWeaponSystem;
     private EnemyVisionSystem enemyVisionSystem;
     private EnemyController enemyController;
@@ -34,13 +33,17 @@ public class EnemyHealthSystem : MonoBehaviour
     void Start()
     {   
         animator = GetComponent<Animator>();
-        enemyLegs = transform.Find("Legs");
         enemyWeaponSystem = GetComponent<EnemyWeaponSystem>();
         enemyVisionSystem = GetComponent<EnemyVisionSystem>();
         enemyController = GetComponent<EnemyController>();
         audioSource = GetComponent<AudioSource>();
     }
 
+
+    public void HealUpdate() //To do: Потом можно чуть переименовать
+    {
+        //To do: Потом логику лечения расписать
+    }
 
     public void DamageUpdate(float enterDamage, Vector2 attackerPosition)
     {
@@ -70,16 +73,14 @@ public class EnemyHealthSystem : MonoBehaviour
     {
         isDead = true;
         currentHealth = 0;
-        audioSource.PlayOneShot(deathAudio);
-
-        enemyLegs.gameObject.SetActive(false);
-        animator.SetBool("IsDead", true);
         GetComponent<Collider2D>().enabled = false;
-        // To do: Позже как будет ригидбоди динамик добавить обнуление велосити
-
+        GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
         enemyWeaponSystem.enabled = false;
         enemyVisionSystem.enabled = false;
         enemyController.enabled = false;
+        audioSource.PlayOneShot(deathAudio);
+        foreach (Transform child in transform) child.gameObject.SetActive(false);
+        animator.SetBool("IsDead", true);
         Debug.Log($"EnemyHealthSystem: Противник: {name} погиб. Скрипты {enemyWeaponSystem},{enemyVisionSystem},{enemyController} отключены."); 
     }
 }

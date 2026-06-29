@@ -32,7 +32,7 @@ public class PlayerController : MonoBehaviour
     private List<Vector2> pathPoints = new List<Vector2>();
     private int currentPointIndex = 0;
     [Tooltip("Минимальное расстояние для драга")]
-    public float minDragDistance = 0.1f;
+    public float minDragDistance = 0.1f; //To do: Сделать приватной переменной
     private Vector2 leftClickPressPosition;
     private Vector2 rightClickPressPosition;
     private static bool anyoneIsDragging = false;
@@ -70,6 +70,7 @@ public class PlayerController : MonoBehaviour
     void Start()
     {   
         rb2D = GetComponent<Rigidbody2D>();
+        if (anyoneIsDragging == true) anyoneIsDragging = false; //To do: Если потом будет механика спавна бойцов она может поломать логику
         pathBlockLayer = LayerMask.GetMask("Wall", "Obstacle");
         bodyLineRenderer = GetComponent<LineRenderer>();
         legsLineRenderer = transform.Find("Legs").GetComponent<LineRenderer>();
@@ -79,6 +80,7 @@ public class PlayerController : MonoBehaviour
         legsAnimator = transform.Find("Legs").GetComponent<Animator>();
         grenadePlanning = GetComponent<PlayerGrenadePlanningSystem>(); //To do: пока временно потом будет менять либо убираться либо выпиливаться
         legsAudioSource = transform.Find("Legs").GetComponent<AudioSource>();
+        legsAudioSource.clip = walkAudio;
     }
 
 
@@ -100,6 +102,19 @@ public class PlayerController : MonoBehaviour
         UpdateGrenadeInput(); //To do: Потом интегрировать в UX менеджер (переделать в общем)
         UpdateUXIndicators();
         UpdateMovementAudioAndAnimation();
+
+        //To do: Потом можно будет вынести весь лишний код апдейта в метод(я про обновление позиции мыши рейкаста и лайнрендера)
+        //To do: В теор можно потом в отдельный метод вынести UpdateLegsLineRenderer()
+        //To do: Сделать так чтобы участок пути не удалялся пока его полностью не пройдешь или сделать чтобы путь рисовался более корректно
+        //To do: Сделать механику построения пути через обьект который идет за мышью во время планирования так можно будет избежать баг с некорректным исчезновением пути
+        if (isPathSet == true && pathPoints.Count > 0)
+        {
+            legsLineRenderer.positionCount = pathPoints.Count - currentPointIndex;
+            for (int i = 0; i < legsLineRenderer.positionCount; i++)
+            {
+                legsLineRenderer.SetPosition(i, pathPoints[currentPointIndex + i]);
+            }
+        }
     }
 
 
@@ -143,7 +158,9 @@ public class PlayerController : MonoBehaviour
                         {
                             legsLineRenderer.positionCount++;
                             legsLineRenderer.SetPosition(legsLineRenderer.positionCount - 1, mousePosition);
-                            Debug.Log($"PlayerController: Точка пути добавлена. Всего точек: {legsLineRenderer.positionCount}.");
+                            pathPoints.Add(mousePosition);
+                            isPathSet = true;
+                            Debug.Log($"PlayerController: Точка пути добавлена. Всего точек: {legsLineRenderer.positionCount}.");//лог потом убрать или сделать только в редакторе
                         }
                     }
                 }
@@ -162,14 +179,6 @@ public class PlayerController : MonoBehaviour
             {
                 anyoneIsDragging = false;
                 isStopped = false;
-                pathPoints.Clear();
-        
-                for (int i = 0; i < legsLineRenderer.positionCount; i++) 
-                {
-                    pathPoints.Add(legsLineRenderer.GetPosition(i));
-                }
-        
-                currentPointIndex = 0;
                 isPathSet = true;
                 Debug.Log($"PlayerController: Боец {name} идёт по пути из {pathPoints.Count} точек.");
             }
@@ -306,7 +315,7 @@ public class PlayerController : MonoBehaviour
 
         if (isMoving == true && legsAudioSource.isPlaying == false)
         {
-            legsAudioSource.PlayOneShot(walkAudio);
+            legsAudioSource.Play();
         }
         else if (isMoving == false && legsAudioSource.isPlaying == true)
         {
@@ -316,7 +325,7 @@ public class PlayerController : MonoBehaviour
 
 
     public void ClearPathPoints()
-    {       
+    {      
         if (pathPoints.Count == 0 && isPathSet == false)
         {
             Debug.Log($"PlayerController: Путь бойца {name} уже пуст, очистка невозможна.");
@@ -324,6 +333,8 @@ public class PlayerController : MonoBehaviour
         }
 
         isPathSet = false;
+        isDragging = false;
+        anyoneIsDragging = false;
         legsLineRenderer.positionCount = 0;
         Debug.Log($"PlayerController: Путь бойца {name} очищен. Удалено {pathPoints.Count} точек.");
         pathPoints.Clear(); 
@@ -343,13 +354,6 @@ public class PlayerController : MonoBehaviour
             {
                 float angle = Mathf.Atan2(directionToTarget.y, directionToTarget.x) * Mathf.Rad2Deg;
                 transform.rotation = Quaternion.Euler(0, 0, angle + 90f);
-            }
-
-            //To do: Нужно работать с визуалом в Update а не в FixedUpdate иначе будут рассинхроны визуальные
-            legsLineRenderer.positionCount = pathPoints.Count - currentPointIndex;
-            for (int i = 0; i < legsLineRenderer.positionCount; i++)
-            {
-                legsLineRenderer.SetPosition(i, pathPoints[currentPointIndex + i]);
             }
 
             if (Vector2.Distance(rb2D.position, currentTarget) < 0.1f)

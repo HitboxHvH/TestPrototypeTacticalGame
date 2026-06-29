@@ -12,19 +12,19 @@ public class PlayerWeaponSystem : MonoBehaviour
 
     [Header("Настройки стрельбы:")]
     [Tooltip("Кол-во выпускаемых пуль")]
-    public int bulletCount; 
+    public int bulletCount = 1; 
     [Tooltip("Разброс оружия")]
-    public float weaponSpread;
+    public float weaponSpread = 5f;
 
     [Tooltip("Максимальная дистанция выстрела")]
-    public float maxShotDistance;
+    public float maxShotDistance = 10f;
     private PlayerVisionSystem playerVisionSystem; // To do: Потом можно будет сделать просто 1 скрипт VisionSystem
     private Vector2 weaponDirection;
     private LayerMask shotLayer;
     private RaycastHit2D weaponRaycast;
 
     [Tooltip("Задержка между выстрелами")]
-    public float shotTime;
+    public float shotTime = 0.5f;
     private bool isShoting;
     private Transform shotDir;
 
@@ -38,11 +38,11 @@ public class PlayerWeaponSystem : MonoBehaviour
 
     [Header("Настройки перезарядки:")]
     [Tooltip("Размер магазина")]
-    public int magazineSize;
+    public int magazineSize = 12;
     private int currentAmmo; 
 
     [Tooltip("Время перезарядки")] //To do: Идея сделать полную и тактическую перезарядку.
-    public float reloadTime;
+    public float reloadTime = 3f;
     private bool isReloading = false;
 
     [Tooltip("Префаб сбрасываемого магазина")]

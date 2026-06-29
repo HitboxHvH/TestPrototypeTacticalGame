@@ -29,6 +29,7 @@ public class UXManager : MonoBehaviour
         playerWeaponSystem = playerTransform.GetComponent<PlayerWeaponSystem>();
         pauseManager = FindFirstObjectByType<PauseManager>();
         stopIndicator = transform.Find("StopIndicator").gameObject;
+        if (isUxOpen == true) isUxOpen = false;
     }
 
 
