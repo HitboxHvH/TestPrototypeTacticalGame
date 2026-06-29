@@ -18,6 +18,7 @@ public class PlayerHealthSystem : MonoBehaviour
     //private float maxHealth = 100; // To do: Когда добавится метод лечения использовать эту переменную как ограничитель
     private bool isDead = false;
     private Animator animator;
+    private LineRenderer bodyLineRenderer; //To do: пока временно потом не много изменю
     private PlayerWeaponSystem playerWeaponSystem;
     private PlayerVisionSystem playerVisionSystem;
     private PlayerController playerController;
@@ -35,6 +36,7 @@ public class PlayerHealthSystem : MonoBehaviour
     void Start()
     {   
         animator = GetComponent<Animator>();
+        bodyLineRenderer = GetComponent<LineRenderer>(); //Пока временно так потом надо будет очищать
         playerWeaponSystem = GetComponent<PlayerWeaponSystem>();
         playerVisionSystem = GetComponent<PlayerVisionSystem>();
         playerController = GetComponent<PlayerController>();
@@ -75,17 +77,16 @@ public class PlayerHealthSystem : MonoBehaviour
     {   
         isDead = true;
         currentHealth = 0;
-        audioSource.PlayOneShot(deathAudio);
-
-        foreach (Transform child in transform) child.gameObject.SetActive(false);
-        playerController.ClearPathPoints();
-        animator.SetBool("IsDead", true);
         GetComponent<Collider2D>().enabled = false;
         GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
-        
+        playerController.ClearPathPoints();
+        bodyLineRenderer.enabled = false; //To do Пока просто компонент отрубаем но в будующем надо будет именно очищать
         playerWeaponSystem.enabled = false;
         playerVisionSystem.enabled = false;
         playerController.enabled = false;
+        audioSource.PlayOneShot(deathAudio);
+        foreach (Transform child in transform) child.gameObject.SetActive(false);
+        animator.SetBool("IsDead", true);
         Debug.Log($"PlayerHealthSystem: Боец {name} погиб. Скрипты {playerWeaponSystem},{playerVisionSystem},{playerController} отключены.");
     }
 }
