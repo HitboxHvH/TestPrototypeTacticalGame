@@ -100,7 +100,6 @@ public class PlayerController : MonoBehaviour
         //To do: Сделать так чтобы участок пути не удалялся пока его полностью не пройдешь или сделать чтобы путь рисовался более корректно
         //To do: Сделать механику построения пути через обьект который идет за мышью во время планирования так можно будет избежать баг с некорректным исчезновением пути
 
-        // Новое тестовое решение (допилить потом)
         if (isPathSet && pathPoints.Count > 0 && currentPointIndex < pathPoints.Count)
         {
             int pointsToDraw = pathPoints.Count - currentPointIndex + 1;
