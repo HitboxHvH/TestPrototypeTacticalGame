@@ -31,8 +31,7 @@ public class PlayerController : MonoBehaviour
     public float minWallDistance = 0.115f;
     private List<Vector2> pathPoints = new List<Vector2>();
     private int currentPointIndex = 0;
-    [Tooltip("Минимальное расстояние для драга")]
-    public float minDragDistance = 0.1f; //To do: Сделать приватной переменной
+    private float minDragDistance = 0.1f;
     private Vector2 leftClickPressPosition;
     private Vector2 rightClickPressPosition;
     private static bool anyoneIsDragging = false;
@@ -87,16 +86,9 @@ public class PlayerController : MonoBehaviour
     void Update()
     {
         mousePosition = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
-
-        if (UXManager.uxOpen == false) 
-        {
-            playerHit = Physics2D.Raycast(mousePosition, Vector2.zero);
-        }
-        else if (UXManager.uxOpen == true && playerHit != default)
-        {
-            playerHit = default;
-        }
-
+        if (UXManager.uxOpen == false) playerHit = Physics2D.Raycast(mousePosition, Vector2.zero);
+        else if (UXManager.uxOpen == true && playerHit != default) playerHit = default;
+    
         HandleLeftClick();
         HandleRightClick();
         UpdateGrenadeInput(); //To do: Потом интегрировать в UX менеджер (переделать в общем)
@@ -107,12 +99,16 @@ public class PlayerController : MonoBehaviour
         //To do: В теор можно потом в отдельный метод вынести UpdateLegsLineRenderer()
         //To do: Сделать так чтобы участок пути не удалялся пока его полностью не пройдешь или сделать чтобы путь рисовался более корректно
         //To do: Сделать механику построения пути через обьект который идет за мышью во время планирования так можно будет избежать баг с некорректным исчезновением пути
-        if (isPathSet == true && pathPoints.Count > 0)
+
+        if (isPathSet && pathPoints.Count > 0 && currentPointIndex < pathPoints.Count)
         {
-            legsLineRenderer.positionCount = pathPoints.Count - currentPointIndex;
-            for (int i = 0; i < legsLineRenderer.positionCount; i++)
+            int pointsToDraw = pathPoints.Count - currentPointIndex + 1;
+            legsLineRenderer.positionCount = pointsToDraw;
+            legsLineRenderer.SetPosition(0, transform.position);
+
+            for (int i = 1; i < pointsToDraw; i++)
             {
-                legsLineRenderer.SetPosition(i, pathPoints[currentPointIndex + i]);
+                legsLineRenderer.SetPosition(i, pathPoints[currentPointIndex + i - 1]);
             }
         }
     }
@@ -121,7 +117,7 @@ public class PlayerController : MonoBehaviour
     void HandleLeftClick()
     {   
         if (Mouse.current.leftButton.wasPressedThisFrame && playerHit.collider != null && playerHit.collider.gameObject == gameObject)
-        {
+        {   
             leftClickPressPosition = mousePosition;
             isDragging = true;
         }
@@ -129,7 +125,10 @@ public class PlayerController : MonoBehaviour
         if (isDragging == true)
         {
             if (anyoneIsDragging == false && Vector2.Distance(mousePosition, leftClickPressPosition) > minDragDistance)
-            {
+            {   
+                pathPoints.Clear();
+                legsLineRenderer.positionCount = 0;
+                currentPointIndex = 0;
                 anyoneIsDragging = true;
                 legsLineRenderer.positionCount = 1;
                 legsLineRenderer.SetPosition(0, transform.position);
@@ -147,10 +146,7 @@ public class PlayerController : MonoBehaviour
                     float distanceToMouse = Vector2.Distance(lastPoint, mousePosition);
  
                     RaycastHit2D wallBetween = Physics2D.Raycast(lastPoint, directionToMouse, distanceToMouse, pathBlockLayer);
-                    if (wallBetween.collider != null) Debug.Log("PlayerController: Путь заблокирован стеной между точками.");
- 
                     Collider2D nearWall = Physics2D.OverlapCircle(mousePosition, minWallDistance, pathBlockLayer);
-                    if (nearWall != null) Debug.Log("PlayerController: Слишком близко к стене.");
  
                     if (wallBetween.collider == null && nearWall == null)
                     {
@@ -159,8 +155,7 @@ public class PlayerController : MonoBehaviour
                             legsLineRenderer.positionCount++;
                             legsLineRenderer.SetPosition(legsLineRenderer.positionCount - 1, mousePosition);
                             pathPoints.Add(mousePosition);
-                            isPathSet = true;
-                            Debug.Log($"PlayerController: Точка пути добавлена. Всего точек: {legsLineRenderer.positionCount}.");//лог потом убрать или сделать только в редакторе
+                            isPathSet = true;    
                         }
                     }
                 }
@@ -264,7 +259,7 @@ public class PlayerController : MonoBehaviour
         {
             grenadeInputReady = true;
             return;
-       }
+        }
 
         grenadePlanning.UpdatePlanning(mousePosition);
 
@@ -342,8 +337,8 @@ public class PlayerController : MonoBehaviour
 
 
     void FixedUpdate()
-    {
-        if (isPathSet == true && pathPoints.Count > 0)
+    {   
+        if (isPathSet && pathPoints.Count > 0 && currentPointIndex < pathPoints.Count)
         {
             Vector2 currentTarget = pathPoints[currentPointIndex];
             Vector2 direction = (currentTarget - rb2D.position).normalized;

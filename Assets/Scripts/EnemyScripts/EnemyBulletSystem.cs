@@ -35,30 +35,36 @@ public class EnemyBulletSystem : MonoBehaviour
 
     void DestroyBulletByCollision(Collider2D other) 
     {   
-        Debug.Log($"EnemyBulletSystem: Пуля {name} попала в {other.name} с тегом {other.tag}.");
+        Debug.Log($"EnemyBulletSystem: Пуля {name} попала в {other.name} на слое {other.gameObject.layer} (Layer: {LayerMask.LayerToName(other.gameObject.layer)}) с тегом {other.tag}.");
         Destroy(gameObject);
     }
 
 
     void OnTriggerEnter2D(Collider2D other) 
-    {   
+    {
         if (other.CompareTag("Player"))
         {   
-            //To do: Урон может теоретически даблиться если он захватит хитбокс с броней и без брони
-            PlayerArmorPlateSystem playerArmorPlateSystem = other.gameObject.GetComponent<PlayerArmorPlateSystem>();
-        
-            if (playerArmorPlateSystem != null)
+            if (other.TryGetComponent<PlayerArmorPlateSystem>(out var playerArmorPlateSystem))
             {
                 playerArmorPlateSystem.TestMethod(bulletDamage, transform.position);
             }
             else
             {   
-                other.gameObject.GetComponent<PlayerHealthSystem>().DamageUpdate(bulletDamage, transform.position);
-            }
+                Debug.LogWarning($"EnemyBulletSystem: Пуля {name} попала в {other.name}, но у него нет брони, проверяем здоровье...");
 
+                if (other.TryGetComponent<PlayerHealthSystem>(out var playerHealthSystem))
+                {
+                    playerHealthSystem.DamageUpdate(bulletDamage, transform.position);
+                }
+                else
+                {
+                    Debug.LogWarning($"EnemyBulletSystem: Пуля {name} попала в {other.name}, но у него нет компонента PlayerHealthSystem.");
+                }
+            }
+        
             DestroyBulletByCollision(other);
         }
-        else if (other.CompareTag("Wall"))
+        else if (other.gameObject.layer == LayerMask.NameToLayer("Wall")) //To do: Добавить получение слоя в старте или через метод инициализации
         {
             DestroyBulletByCollision(other);
         }

@@ -9032,7 +9032,7 @@ GameObject:
   - component: {fileID: 101372902}
   m_Layer: 3
   m_Name: SmallHouse (13)
-  m_TagString: Wall
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -9327,7 +9327,7 @@ GameObject:
   - component: {fileID: 227786779}
   m_Layer: 3
   m_Name: SmallHouse (12)
-  m_TagString: Wall
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -9522,7 +9522,7 @@ GameObject:
   - component: {fileID: 256926017}
   m_Layer: 3
   m_Name: SmallHouse (29)
-  m_TagString: Wall
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -9767,7 +9767,7 @@ GameObject:
   - component: {fileID: 327224868}
   m_Layer: 3
   m_Name: SmallHouse (24)
-  m_TagString: Wall
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -9933,7 +9933,7 @@ GameObject:
   - component: {fileID: 384023533}
   m_Layer: 3
   m_Name: SmallHouse (30)
-  m_TagString: Wall
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -10132,7 +10132,7 @@ GameObject:
   - component: {fileID: 439953954}
   m_Layer: 3
   m_Name: SmallHouse (2)
-  m_TagString: Wall
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -11032,7 +11032,7 @@ GameObject:
   - component: {fileID: 622915607}
   m_Layer: 3
   m_Name: SmallHouse (10)
-  m_TagString: Wall
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -11198,7 +11198,7 @@ GameObject:
   - component: {fileID: 637292564}
   m_Layer: 3
   m_Name: SmallHouse (17)
-  m_TagString: Wall
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -11700,7 +11700,7 @@ GameObject:
   - component: {fileID: 748153539}
   m_Layer: 3
   m_Name: SmallHouse (21)
-  m_TagString: Wall
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -12096,7 +12096,7 @@ GameObject:
   - component: {fileID: 782423067}
   m_Layer: 3
   m_Name: SmallHouse (4)
-  m_TagString: Wall
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -12262,7 +12262,7 @@ GameObject:
   - component: {fileID: 785479575}
   m_Layer: 3
   m_Name: SmallHouse (40)
-  m_TagString: Wall
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -12662,7 +12662,7 @@ GameObject:
   - component: {fileID: 844092451}
   m_Layer: 3
   m_Name: SmallHouse (5)
-  m_TagString: Wall
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -12965,7 +12965,7 @@ GameObject:
   - component: {fileID: 852307107}
   m_Layer: 3
   m_Name: SmallHouse (32)
-  m_TagString: Wall
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -13788,7 +13788,7 @@ GameObject:
   - component: {fileID: 908957308}
   m_Layer: 3
   m_Name: SmallHouse (18)
-  m_TagString: Wall
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -13954,7 +13954,7 @@ GameObject:
   - component: {fileID: 930873607}
   m_Layer: 3
   m_Name: SmallHouse (20)
-  m_TagString: Wall
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -14238,7 +14238,7 @@ GameObject:
   - component: {fileID: 1008663283}
   m_Layer: 3
   m_Name: BTR
-  m_TagString: Wall
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -14650,7 +14650,7 @@ GameObject:
   - component: {fileID: 1036309466}
   m_Layer: 3
   m_Name: BTR (1)
-  m_TagString: Wall
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -14892,7 +14892,7 @@ GameObject:
   - component: {fileID: 1057454341}
   m_Layer: 3
   m_Name: SmallHouse (31)
-  m_TagString: Wall
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -15058,7 +15058,7 @@ GameObject:
   - component: {fileID: 1091215980}
   m_Layer: 3
   m_Name: SmallHouse (11)
-  m_TagString: Wall
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -15224,7 +15224,7 @@ GameObject:
   - component: {fileID: 1093760776}
   m_Layer: 3
   m_Name: SmallHouse (14)
-  m_TagString: Wall
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -15390,7 +15390,7 @@ GameObject:
   - component: {fileID: 1093869917}
   m_Layer: 3
   m_Name: SmallHouse (39)
-  m_TagString: Wall
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -17589,7 +17589,7 @@ GameObject:
   - component: {fileID: 1212341559}
   m_Layer: 3
   m_Name: SmallHouse (41)
-  m_TagString: Wall
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -18000,7 +18000,7 @@ GameObject:
   - component: {fileID: 1235194033}
   m_Layer: 3
   m_Name: SmallHouse (3)
-  m_TagString: Wall
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -18166,7 +18166,7 @@ GameObject:
   - component: {fileID: 1287907034}
   m_Layer: 3
   m_Name: SmallHouse (6)
-  m_TagString: Wall
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -18808,7 +18808,7 @@ GameObject:
   - component: {fileID: 1334102262}
   m_Layer: 3
   m_Name: SmallHouse (19)
-  m_TagString: Wall
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -18974,7 +18974,7 @@ GameObject:
   - component: {fileID: 1357494636}
   m_Layer: 3
   m_Name: SmallHouse (27)
-  m_TagString: Wall
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -19140,7 +19140,7 @@ GameObject:
   - component: {fileID: 1411517856}
   m_Layer: 3
   m_Name: SmallHouse (28)
-  m_TagString: Wall
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -19551,7 +19551,7 @@ GameObject:
   - component: {fileID: 1444608622}
   m_Layer: 3
   m_Name: SmallHouse (1)
-  m_TagString: Wall
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -19845,7 +19845,7 @@ GameObject:
   - component: {fileID: 1541307507}
   m_Layer: 3
   m_Name: SmallHouse (26)
-  m_TagString: Wall
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -20850,7 +20850,7 @@ GameObject:
   - component: {fileID: 1849762665}
   m_Layer: 3
   m_Name: SmallHouse (7)
-  m_TagString: Wall
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -21016,7 +21016,7 @@ GameObject:
   - component: {fileID: 1856020182}
   m_Layer: 3
   m_Name: SmallHouse
-  m_TagString: Wall
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -21427,7 +21427,7 @@ GameObject:
   - component: {fileID: 1927227833}
   m_Layer: 3
   m_Name: SmallHouse (16)
-  m_TagString: Wall
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -21947,11 +21947,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7004333636978463216, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -3.11
+      value: -3.1
       objectReference: {fileID: 0}
     - target: {fileID: 7004333636978463216, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.17
+      value: -0.13
       objectReference: {fileID: 0}
     - target: {fileID: 7004333636978463216, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
       propertyPath: m_LocalPosition.z

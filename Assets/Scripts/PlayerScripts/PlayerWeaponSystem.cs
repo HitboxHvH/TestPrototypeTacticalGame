@@ -61,7 +61,7 @@ public class PlayerWeaponSystem : MonoBehaviour
     void Start()
     {   
         playerVisionSystem = GetComponent<PlayerVisionSystem>();
-        shotLayer = shotLayer = LayerMask.GetMask("Entity", "Wall");
+        shotLayer = LayerMask.GetMask("Entity", "Wall");
         shotDir = transform.Find("ShotDir");
         currentAmmo = magazineSize;
         audioSource = GetComponent<AudioSource>();
@@ -81,7 +81,7 @@ public class PlayerWeaponSystem : MonoBehaviour
             weaponRaycast = default;
         }
         
-
+        
         if (currentAmmo > 0)
         {   
             if (isShoting == false && isReloading == false && weaponRaycast.collider != null && weaponRaycast.collider.CompareTag("Enemy"))
@@ -135,7 +135,8 @@ public class PlayerWeaponSystem : MonoBehaviour
         isReloading = true;
         DropMagazine(); 
         audioSource.PlayOneShot(reloadAudio);
-        yield return new WaitForSeconds(reloadTime);  
+        //yield return new WaitForSeconds(reloadTime); //Старое решение но рабочее но при паузе не работало
+        yield return new WaitForSecondsRealtime(reloadTime); // Работает во время паузы временное решение потом добавить буфер действий
         currentAmmo = magazineSize;
         isReloading = false;  
         Debug.Log($"PlayerWeaponSystem: Боец {name} заменил магазин на новый. Текущий обьем магазина: {currentAmmo}/{magazineSize}");
