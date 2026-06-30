@@ -61,7 +61,7 @@ public class EnemyWeaponSystem : MonoBehaviour
     void Start()
     {   
         enemyVisionSystem = GetComponent<EnemyVisionSystem>();
-        shotLayer = shotLayer = LayerMask.GetMask("Entity", "Wall");
+        shotLayer = LayerMask.GetMask("Entity", "Wall");
         shotDir = transform.Find("ShotDir");
         currentAmmo = magazineSize;
         audioSource = GetComponent<AudioSource>();

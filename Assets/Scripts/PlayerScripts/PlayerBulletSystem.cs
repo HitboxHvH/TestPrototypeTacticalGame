@@ -10,20 +10,17 @@ public class PlayerBulletSystem : MonoBehaviour
 
     [Header("Настройки пули:")]
     [Tooltip("Скорость пули")]
-    public float bulletSpeed; 
+    public float bulletSpeed = 5f; 
     [Tooltip("Урон пули")]
-    public float bulletDamage;
+    public float bulletDamage = 35f;
     [Tooltip("Время жизни пули (в секундах)")]
-    public float destroyTime;  
-    
-    [Tooltip("Режим прострела через врагов")]
-    public bool bulletPassMode; 
+    public float destroyTime = 2f;
     private Rigidbody2D rb2D;
     
 
 
     public void BulletInitializtion(Vector2 moveDirection)
-    {    
+    {
         rb2D = GetComponent<Rigidbody2D>();
         rb2D.linearVelocity = moveDirection * bulletSpeed;
         Invoke("DestroyByLifetime", destroyTime);
@@ -38,24 +35,28 @@ public class PlayerBulletSystem : MonoBehaviour
 
     void DestroyBulletByCollision(Collider2D other) 
     {   
-        Debug.Log($"PlayerBulletSystem: Пуля {name} попала в {other.name} с тегом {other.tag}.");
+        Debug.Log($"PlayerBulletSystem: Пуля {name} попала в {other.name} на слое {other.gameObject.layer} (Layer: {LayerMask.LayerToName(other.gameObject.layer)}) с тегом {other.tag}.");
         Destroy(gameObject);
     }
 
 
     void OnTriggerEnter2D(Collider2D other) 
-    {           
+    {
         if (other.CompareTag("Enemy"))
         {   
-            other.gameObject.GetComponent<EnemyHealthSystem>().DamageUpdate(bulletDamage, transform.position);
-            
-            if (bulletPassMode == false)
-            {   
-                DestroyBulletByCollision(other);          
+            if (other.TryGetComponent<EnemyHealthSystem>(out var enemyHealthSystem))
+            {
+                enemyHealthSystem.DamageUpdate(bulletDamage, transform.position);
             }
+            else
+            {
+                Debug.LogWarning($"PlayerBulletSystem: Пуля {name} попала в {other.name}, но у него нет компонента EnemyHealthSystem.");
+            }
+
+            DestroyBulletByCollision(other);          
         }
-        else if (other.CompareTag("Wall"))
-        {   
+        else if (other.gameObject.layer == LayerMask.NameToLayer("Wall")) //To do: Добавить получение слоя в старте или через метод инициализации
+        {
             DestroyBulletByCollision(other);
         }
     }
