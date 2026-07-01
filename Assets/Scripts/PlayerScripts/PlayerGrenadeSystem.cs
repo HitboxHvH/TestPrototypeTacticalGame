@@ -76,7 +76,7 @@ public class PlayerGrenadeSystem : MonoBehaviour
 
 
     void Explode()
-    {
+    {   
         isFlying = false;
 
         if (explosionAudio != null && audioSource != null)
@@ -84,18 +84,32 @@ public class PlayerGrenadeSystem : MonoBehaviour
             audioSource.PlayOneShot(explosionAudio);
         }
 
-        //if (explosionEffectPrefab != null)
-        //{
-        //    Instantiate(explosionEffectPrefab, transform.position, Quaternion.identity);
-        //}
-
         Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, explosionRadius);
+        LayerMask wallMask = LayerMask.GetMask("Wall");
+    
         foreach (Collider2D hit in hits)
         {
             if (hit.CompareTag("Enemy"))
             {
-                hit.GetComponent<EnemyHealthSystem>()?.DamageUpdate(explosionDamage, transform.position);
-                Debug.Log($"GrenadeSystem: Противник {hit.name} получил {explosionDamage} урона от взрыва.");
+                Vector2 directionToEnemy = hit.transform.position - transform.position;
+                float distanceToEnemy = directionToEnemy.magnitude;
+            
+                RaycastHit2D wallCheck = Physics2D.Raycast(
+                    transform.position, 
+                    directionToEnemy.normalized, 
+                    distanceToEnemy, 
+                    wallMask
+                );
+            
+                if (wallCheck.collider == null)
+                {
+                    hit.GetComponent<EnemyHealthSystem>()?.DamageUpdate(explosionDamage, transform.position);
+                    Debug.Log($"GrenadeSystem: Противник {hit.name} получил {explosionDamage} урона от взрыва.");
+                }
+                else
+                {
+                    Debug.Log($"GrenadeSystem: Противник {hit.name} за стеной, урон не нанесён.");
+                }
             }
         }
 
