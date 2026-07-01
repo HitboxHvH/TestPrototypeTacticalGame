@@ -132,7 +132,7 @@ public class PlayerController : MonoBehaviour
                 anyoneIsDragging = true;
                 legsLineRenderer.positionCount = 1;
                 legsLineRenderer.SetPosition(0, transform.position);
-                Debug.Log($"PlayerController: Боец {name} начал строить путь.");
+                //Debug.Log($"PlayerController: Боец {name} начал строить путь.");
             }
  
             if (anyoneIsDragging == true)
@@ -356,9 +356,11 @@ public class PlayerController : MonoBehaviour
                 currentPointIndex++;
                 if (currentPointIndex >= pathPoints.Count)
                 {   
+                    //To do: Когда боец практически дошел и если продолжить строить путь он остановится
                     rb2D.linearVelocity = Vector2.zero;
+                    anyoneIsDragging = false; // TEst
                     isPathSet = false;
-                    Debug.Log($"PlayerController: Боец {name} дошёл до конца пути. Удалено {pathPoints.Count} точек.");
+                    //Debug.Log($"PlayerController: Боец {name} дошёл до конца пути. Удалено {pathPoints.Count} точек.");
                     pathPoints.Clear();
                 }
             }
