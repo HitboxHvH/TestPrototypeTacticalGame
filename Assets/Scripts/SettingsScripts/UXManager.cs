@@ -18,6 +18,8 @@ public class UXManager : MonoBehaviour
     private PlayerWeaponSystem playerWeaponSystem;
     private PauseManager pauseManager;
     private GameObject stopIndicator;
+    private bool isStopped = false;
+    public bool stopped => isStopped;
     private static bool isUxOpen = false;
     public static bool uxOpen => isUxOpen;
 
@@ -25,16 +27,17 @@ public class UXManager : MonoBehaviour
 
     void Start()
     {       
+        if (isUxOpen == true) isUxOpen = false;
         playerController = playerTransform.GetComponent<PlayerController>();
         playerWeaponSystem = playerTransform.GetComponent<PlayerWeaponSystem>();
         pauseManager = FindFirstObjectByType<PauseManager>();
         stopIndicator = transform.Find("StopIndicator").gameObject;
-        if (isUxOpen == true) isUxOpen = false;
     }
 
 
     void Update()
-    {
+    {   
+        //To do: Потом проблему с постоянной сменой позиции надо будет решить
         transform.position = new Vector3(playerTransform.position.x, playerTransform.position.y, transform.position.z);
     }
 
@@ -45,6 +48,11 @@ public class UXManager : MonoBehaviour
         playerWeaponSystem.ReloadWeapon();
         CloseUX();
     }
+    public void ClearPathPoints()
+    {   
+        playerController.ClearPathPoints();
+        CloseUX();
+    }
 
     public void UseGrenade() // Test
     {   
@@ -52,10 +60,19 @@ public class UXManager : MonoBehaviour
         CloseUX();
     }
 
-    public void ClearPathPoints()
+    
+    public void OpenStopIdicator() //Добавить потом защиту (не критично)
+    {
+        isStopped = true; 
+        stopIndicator.SetActive(true);
+        Debug.Log($"UXManager: StopIndicator бойца {playerTransform.name} активирован.");
+    }
+
+    public void CloseStopIndicator() //Добавить потом защиту (не критично)
     {   
-        playerController.ClearPathPoints();
-        CloseUX();
+        isStopped = false;
+        stopIndicator.SetActive(false);
+        Debug.Log($"UXManager: StopIndicator бойца {playerTransform.name} деактивирован.");
     }
 
 
