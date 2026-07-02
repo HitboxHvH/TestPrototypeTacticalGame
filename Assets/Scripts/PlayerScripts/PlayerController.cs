@@ -5,6 +5,7 @@ using UnityEngine;
 public class PlayerController : MonoBehaviour
 {
     /* Hitbox:
+    Переписать систему управления бойцом есть много не особо гуд решений нужно будет переработать (но не сейчас ближе к 3 этапу)
     Система управления бойцом игроком через приказы.
     Отвечает за:
     - Построение и выполнение пути движения бойца (ЛКМ тяг)
@@ -53,6 +54,7 @@ public class PlayerController : MonoBehaviour
     private SpriteRenderer hoverIndicatorSpriteRenderer;
     private Animator legsAnimator;
 
+    private Camera cam; // Test
 
     private PlayerGrenadePlanningSystem grenadePlanning;
     private bool grenadeInputReady = false;
@@ -68,6 +70,7 @@ public class PlayerController : MonoBehaviour
 
     void Start()
     {   
+        //To do: S2 — добавить null-проверки на transform.Find или перейти на SerializeField
         rb2D = GetComponent<Rigidbody2D>();
         if (anyoneIsDragging == true) anyoneIsDragging = false; //To do: Если потом будет механика спавна бойцов она может поломать логику
         pathBlockLayer = LayerMask.GetMask("Wall", "Obstacle");
@@ -77,6 +80,7 @@ public class PlayerController : MonoBehaviour
         stopIndicator = uxPanel.transform.Find("StopIndicator").gameObject;
         hoverIndicatorSpriteRenderer = transform.Find("HoverIndicator").GetComponent<SpriteRenderer>();
         legsAnimator = transform.Find("Legs").GetComponent<Animator>();
+        cam = Camera.main; // Test
         grenadePlanning = GetComponent<PlayerGrenadePlanningSystem>(); //To do: пока временно потом будет менять либо убираться либо выпиливаться
         legsAudioSource = transform.Find("Legs").GetComponent<AudioSource>();
         legsAudioSource.clip = walkAudio;
@@ -85,7 +89,7 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
-        mousePosition = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+        mousePosition = cam.ScreenToWorldPoint(Mouse.current.position.ReadValue());
         if (UXManager.uxOpen == false) playerHit = Physics2D.Raycast(mousePosition, Vector2.zero);
         else if (UXManager.uxOpen == true && playerHit != default) playerHit = default;
     

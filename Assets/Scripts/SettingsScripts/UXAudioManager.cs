@@ -25,11 +25,11 @@ public class UXAudioManager : MonoBehaviour, IPointerEnterHandler, IPointerClick
 
     public void OnPointerEnter(PointerEventData eventData)
     {
-        audioSource.PlayOneShot(hoverAudio);
+        if (audioSource != null) audioSource.PlayOneShot(hoverAudio);
     }
 
     public void OnPointerClick(PointerEventData eventData)
     {
-        audioSource.PlayOneShot(clickAudio);
+        if (audioSource != null) audioSource.PlayOneShot(clickAudio);
     }
 }

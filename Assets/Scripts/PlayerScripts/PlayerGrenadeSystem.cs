@@ -77,7 +77,6 @@ public class PlayerGrenadeSystem : MonoBehaviour
 
     void Explode()
     {   
-        //To do: Сделать потом гранату по маске Wall/Obstacle (пока временно кривое решение)
         isFlying = false;
 
         if (explosionAudio != null && audioSource != null)

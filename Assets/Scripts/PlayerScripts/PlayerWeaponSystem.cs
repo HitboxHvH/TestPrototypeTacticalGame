@@ -63,6 +63,7 @@ public class PlayerWeaponSystem : MonoBehaviour
         playerVisionSystem = GetComponent<PlayerVisionSystem>();
         shotLayer = LayerMask.GetMask("Entity", "Wall");
         shotDir = transform.Find("ShotDir");
+        if (shotDir == null) Debug.LogError($"PlayerWeaponSystem: {name}: объект 'ShotDir' не найден!");
         currentAmmo = magazineSize;
         audioSource = GetComponent<AudioSource>();
     }
