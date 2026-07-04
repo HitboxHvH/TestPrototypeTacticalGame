@@ -25,7 +25,7 @@ public class PlayerWeaponSystem : MonoBehaviour
 
     [Tooltip("Задержка между выстрелами")]
     public float shotTime = 0.5f;
-    private bool isShoting;
+    private bool isShooting = false;
     private Transform shotDir;
 
     [Tooltip("Префаб вспышки от выстрела")]
@@ -85,14 +85,14 @@ public class PlayerWeaponSystem : MonoBehaviour
         
         if (currentAmmo > 0)
         {   
-            if (isShoting == false && isReloading == false && weaponRaycast.collider != null && weaponRaycast.collider.CompareTag("Enemy"))
+            if (isShooting == false && isReloading == false && weaponRaycast.collider != null && weaponRaycast.collider.CompareTag("Enemy"))
             {
                 StartCoroutine(ShotCoroutine());
             }
         }
         else if (currentAmmo <= 0)
         {
-            if (isShoting == false && isReloading == false)
+            if (isShooting == false && isReloading == false)
             {
                 StartCoroutine(ReloadCoroutine());
             }
@@ -102,7 +102,7 @@ public class PlayerWeaponSystem : MonoBehaviour
 
     private IEnumerator ShotCoroutine()
     {   
-        isShoting = true;
+        isShooting = true;
         currentAmmo--;
 
         for (int i = 0; i < bulletCount; i++)
@@ -110,7 +110,7 @@ public class PlayerWeaponSystem : MonoBehaviour
             float randomSpread = Random.Range(-weaponSpread/2, weaponSpread/2);
             Quaternion bulletRotation = transform.rotation * Quaternion.Euler(0, 0, randomSpread);
             GameObject bullet = Instantiate(bulletPrefab, shotDir.position, bulletRotation);
-            bullet.GetComponent<PlayerBulletSystem>().BulletInitializtion(bulletRotation * -Vector2.up);
+            bullet.GetComponent<PlayerBulletSystem>().BulletInitialization(bulletRotation * -Vector2.up);
         }
 
         GameObject flashShotObject = Instantiate(flashShotPrefab, shotDir.position, shotDir.rotation);
@@ -121,7 +121,7 @@ public class PlayerWeaponSystem : MonoBehaviour
         audioSource.PlayOneShot(shotAudio);
         Debug.Log($"PlayerWeaponSystem: Боец {name} выстрелил {bulletCount} пуль. Текущий обьем магазина: {currentAmmo}/{magazineSize}.");
         yield return new WaitForSeconds(shotTime);
-        isShoting = false;
+        isShooting = false;
     }
 
     public void ReloadWeapon() => StartCoroutine(ReloadCoroutine());

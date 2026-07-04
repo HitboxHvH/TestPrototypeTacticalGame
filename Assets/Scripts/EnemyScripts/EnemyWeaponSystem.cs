@@ -25,7 +25,7 @@ public class EnemyWeaponSystem : MonoBehaviour
  
     [Tooltip("Задержка между выстрелами")]
     public float shotTime = 1.5f; 
-    private bool isShoting;
+    private bool isShooting = false;
     private Transform shotDir;
 
     [Tooltip("Префаб вспышки от выстрела")]
@@ -85,16 +85,16 @@ public class EnemyWeaponSystem : MonoBehaviour
 
         if (currentAmmo > 0)
         {   
-            if (isShoting == false && isReloading == false && weaponRaycast.collider != null && weaponRaycast.collider.CompareTag("Player"))
+            if (isShooting == false && isReloading == false && weaponRaycast.collider != null && weaponRaycast.collider.CompareTag("Player"))
             {
                 StartCoroutine(ShotCoroutine());
             }
         }
         else if (currentAmmo <= 0)
         {
-            if (isShoting == false && isReloading == false)
+            if (isShooting == false && isReloading == false)
             {
-                StartCoroutine(ReloadCorutine());
+                StartCoroutine(ReloadCoroutine());
             }
         }
     }
@@ -102,7 +102,7 @@ public class EnemyWeaponSystem : MonoBehaviour
 
     private IEnumerator ShotCoroutine()
     {   
-        isShoting = true;
+        isShooting = true;
         currentAmmo--;
 
         for (int i = 0; i < bulletCount; i++)
@@ -110,7 +110,7 @@ public class EnemyWeaponSystem : MonoBehaviour
             float randomSpread = Random.Range(-weaponSpread/2, weaponSpread/2);
             Quaternion bulletRotation = transform.rotation * Quaternion.Euler(0, 0, randomSpread);
             GameObject bullet = Instantiate(bulletPrefab, shotDir.position, bulletRotation);
-            bullet.GetComponent<EnemyBulletSystem>().BulletInitializtion(bulletRotation * -Vector2.up);
+            bullet.GetComponent<EnemyBulletSystem>().BulletInitialization(bulletRotation * -Vector2.up);
         }
 
         GameObject flashShotObject = Instantiate(flashShotPrefab, shotDir.position, shotDir.rotation);
@@ -121,10 +121,10 @@ public class EnemyWeaponSystem : MonoBehaviour
         audioSource.PlayOneShot(shotAudio);
         Debug.Log($"EnemyWeaponSystem: Противник {name} выстрелил {bulletCount} пуль. Текущий обьем магазина: {currentAmmo}/{magazineSize}.");
         yield return new WaitForSeconds(shotTime);
-        isShoting = false;
+        isShooting = false;
     }
 
-    private IEnumerator ReloadCorutine()
+    private IEnumerator ReloadCoroutine()
     {   
         if (currentAmmo >= magazineSize || isReloading == true)
         {
