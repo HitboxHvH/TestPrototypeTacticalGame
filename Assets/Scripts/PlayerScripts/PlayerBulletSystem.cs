@@ -19,7 +19,7 @@ public class PlayerBulletSystem : MonoBehaviour
     
 
 
-    public void BulletInitializtion(Vector2 moveDirection)
+    public void BulletInitialization(Vector2 moveDirection)
     {
         rb2D = GetComponent<Rigidbody2D>();
         rb2D.linearVelocity = moveDirection * bulletSpeed;

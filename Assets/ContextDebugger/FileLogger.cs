@@ -9,6 +9,7 @@ public class FileLogger : MonoBehaviour
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void Init()
     {
+    #if !UNITY_EDITOR
         logPath = Path.Combine(Application.dataPath, "..", $"log_{DateTime.Now:yyyy-MM-dd_HH-mm-ss}.txt");
 
         Application.logMessageReceived += (condition, stackTrace, type) =>
@@ -20,5 +21,6 @@ public class FileLogger : MonoBehaviour
         };
 
         File.AppendAllText(logPath, $"=== Session start: {DateTime.Now} ===\n");
+    #endif
     }
 }
