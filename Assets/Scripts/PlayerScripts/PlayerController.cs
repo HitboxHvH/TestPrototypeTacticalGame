@@ -63,19 +63,19 @@ public class PlayerController : MonoBehaviour
 
 
 
-    void Start() //To do: S2 — добавить null-проверки на transform.Find или перейти на SerializeField
+    void Start()
     {   
         if (isGlobalDragging == true) isGlobalDragging = false; //To do: Если потом будет механика спавна бойцов она может поломать логику
-        rb2D = GetComponent<Rigidbody2D>();
-        cam = Camera.main;
+        rb2D = GetComponent<Rigidbody2D>(); if (rb2D == null) Debug.LogError($"PlayerController: Компонент Rigidbody2D не найден!");
+        cam = Camera.main; if (cam == null) Debug.LogError($"PlayerController: Компонент Camera не найден!");
         pathBlockLayer = LayerMask.GetMask("Wall", "Obstacle");
-        grenadePlanning = GetComponent<PlayerGrenadePlanningSystem>(); //To do: пока временно потом будет менять либо убираться либо выпиливаться
-        uxManager = uxPanel.GetComponent<UXManager>();
-        indicatorSpriteRenderer = transform.Find("HoverIndicator").GetComponent<SpriteRenderer>();
-        bodyLineRenderer = GetComponent<LineRenderer>();
-        legsLineRenderer = transform.Find("Legs").GetComponent<LineRenderer>();
-        legsAnimator = transform.Find("Legs").GetComponent<Animator>();
-        legsAudioSource = transform.Find("Legs").GetComponent<AudioSource>();
+        grenadePlanning = GetComponent<PlayerGrenadePlanningSystem>(); if (grenadePlanning == null) Debug.LogError($"PlayerController: Компонент PlayerGrenadePlanningSystem не найден!");  //To do: пока временно потом будет менять либо убираться либо выпиливаться
+        uxManager = uxPanel.GetComponent<UXManager>(); if (uxManager == null) Debug.LogError($"PlayerController: Компонент UXManager не найден!");
+        indicatorSpriteRenderer = transform.Find("HoverIndicator").GetComponent<SpriteRenderer>(); if (indicatorSpriteRenderer == null) Debug.LogError($"PlayerController: Компонент SpriteRenderer на обьекте HoverIndicator не найден!");
+        bodyLineRenderer = GetComponent<LineRenderer>(); if (bodyLineRenderer == null) Debug.LogError($"PlayerController: Компонент bodyLineRederer не найден!");
+        legsLineRenderer = transform.Find("Legs").GetComponent<LineRenderer>(); if (legsLineRenderer == null) Debug.LogError($"PlayerController: Компонент legsLineRederer не найден!");
+        legsAnimator = transform.Find("Legs").GetComponent<Animator>(); if (legsAnimator == null) Debug.LogError($"PlayerController: Компонент legsAnimator не найден!");
+        legsAudioSource = transform.Find("Legs").GetComponent<AudioSource>(); if (legsAudioSource == null) Debug.LogError($"PlayerController: Компонент legsAudioSource не найден!");
         legsAudioSource.clip = walkAudio;
     }
 
@@ -102,7 +102,8 @@ public class PlayerController : MonoBehaviour
             leftClickPressPosition = mousePosition;
             isLocalDragging = true;
         }
- 
+
+        //To do: Сделать так чтобы не было перехода из локального драга в глобальный а сделать паралель если локальный True то и глобальный True (но пока не критично лучше отложить)
         if (isLocalDragging == true)
         {
             if (isGlobalDragging == false && Vector2.Distance(mousePosition, leftClickPressPosition) > minDragDistance)
@@ -132,11 +133,12 @@ public class PlayerController : MonoBehaviour
                     if (wallBetween.collider == null && nearWall == null)
                     {
                         if (legsLineRenderer.positionCount == 0 || Vector2.Distance(legsLineRenderer.GetPosition(legsLineRenderer.positionCount - 1), mousePosition) > minPointDistance)
-                        {
+                        {   
+                            isPathSet = true;
+                            pathPoints.Add(mousePosition);
                             legsLineRenderer.positionCount++;
                             legsLineRenderer.SetPosition(legsLineRenderer.positionCount - 1, mousePosition);
-                            pathPoints.Add(mousePosition);
-                            isPathSet = true;    
+                            //Тут лога не хватает надо дополнить   
                         }
                     }
                 }
@@ -154,9 +156,9 @@ public class PlayerController : MonoBehaviour
             if (isGlobalDragging == true)
             {
                 isGlobalDragging = false;
-                uxManager.CloseStopIndicator();
                 isPathSet = true;
-                Debug.Log($"PlayerController: Боец {name} идёт по пути из {pathPoints.Count} точек.");
+                uxManager.CloseStopIndicator();
+                Debug.Log($"PlayerController: Боец {name} идёт по пути из {pathPoints.Count} точек. (тест isGlobalDragging {isGlobalDragging})");
             }
             else
             {
@@ -307,6 +309,7 @@ public class PlayerController : MonoBehaviour
 
     public void ClearPathPoints()
     {      
+        //To do: Есть предположение о том что при смерти бойца обнулять глобальный драг не стоит так как если игрок будет тянуть бойца произойдет баг
         if (pathPoints.Count == 0 && isPathSet == false)
         {
             Debug.Log($"PlayerController: Путь бойца {name} уже пуст, очистка невозможна.");
@@ -314,7 +317,7 @@ public class PlayerController : MonoBehaviour
         }
 
         isPathSet = false;
-        isGlobalDragging = false;
+        isGlobalDragging = false; 
         legsLineRenderer.positionCount = 0;
         Debug.Log($"PlayerController: Путь бойца {name} очищен. Удалено {pathPoints.Count} точек.");
         pathPoints.Clear(); 
@@ -341,8 +344,11 @@ public class PlayerController : MonoBehaviour
                 currentPointIndex++;
                 if (currentPointIndex >= pathPoints.Count)
                 {   
-                    rb2D.linearVelocity = Vector2.zero;
-                    isGlobalDragging = false;
+                    /*To do:
+                    Есть предположение что надо делать глобал драг зависимым от локального пока это не критично 
+                    но в будующем стоит что то с этим сделать
+                    */
+                    rb2D.linearVelocity = Vector2.zero; 
                     isPathSet = false;
                     Debug.Log($"PlayerController: Боец {name} дошёл до конца пути. Удалено {pathPoints.Count} точек.");
                     pathPoints.Clear();

@@ -61,15 +61,27 @@ public class UXManager : MonoBehaviour
     }
 
     
-    public void OpenStopIdicator() //Добавить потом защиту (не критично)
-    {
+    public void OpenStopIdicator()
+    {   
+        if (isStopped == false)
+        {
+            Debug.Log($"UXManager: StopIndicator бойца {playerTransform.name} уже активирован, повторная активация не возможна.");
+            return;
+        }
+
         isStopped = true; 
         stopIndicator.SetActive(true);
         Debug.Log($"UXManager: StopIndicator бойца {playerTransform.name} активирован.");
     }
 
-    public void CloseStopIndicator() //Добавить потом защиту (не критично)
+    public void CloseStopIndicator()
     {   
+        if (isStopped == true)
+        {
+            Debug.Log($"UXManager: StopIndicator бойца {playerTransform.name} уже деактивирован, повторная деактивация не возможна.");
+            return;
+        }
+
         isStopped = false;
         stopIndicator.SetActive(false);
         Debug.Log($"UXManager: StopIndicator бойца {playerTransform.name} деактивирован.");
