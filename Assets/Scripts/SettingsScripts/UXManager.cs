@@ -61,7 +61,7 @@ public class UXManager : MonoBehaviour
     }
 
     
-    public void OpenStopIdicator()
+    public void OpenStopIndicator()
     {   
         if (isStopped == false)
         {

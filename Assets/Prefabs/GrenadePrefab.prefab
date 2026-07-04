@@ -107,10 +107,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 77fe0697279e5614fbbb0ee83519643c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GrenadeSystem
-  explosionRadius: 1.5
-  explosionDamage: 100
-  grenadeSpeed: 5
-  fuseTime: 3
+  flyingSpeed: 5
+  explosionDelay: 3
+  explosionEffectPrefab: {fileID: 1237349823748804550, guid: e11c1e56ad0d3184ba97dc36ffaf17de, type: 3}
   explosionAudio: {fileID: 8300000, guid: 6486a22510cd1a249b823361cf007481, type: 3}
 --- !u!50 &7920053161721836532
 Rigidbody2D:

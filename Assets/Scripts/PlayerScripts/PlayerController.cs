@@ -23,7 +23,7 @@ public class PlayerController : MonoBehaviour
     private Rigidbody2D rb2D;
     private List<Vector2> pathPoints = new List<Vector2>();
     private int currentPointIndex = 0;
-    private bool isPathSet = false; // Надо будет что то с этим флагом сделать
+    private bool isPathSet = false;
 
 
     private Camera cam;
@@ -64,7 +64,8 @@ public class PlayerController : MonoBehaviour
 
 
     void Start()
-    {   
+    {       
+        //To do: Потом когда систему гранат вынесу отдельно надо сделать будет изменение пути из любой точки +когда добавляешь гранату на N точке чтобы боец подходя к ней останавливался и кидал гранату а потом как кинул продолжал путь
         if (isGlobalDragging == true) isGlobalDragging = false; //To do: Если потом будет механика спавна бойцов она может поломать логику
         rb2D = GetComponent<Rigidbody2D>(); if (rb2D == null) Debug.LogError($"PlayerController: Компонент Rigidbody2D не найден!");
         cam = Camera.main; if (cam == null) Debug.LogError($"PlayerController: Компонент Camera не найден!");
@@ -166,7 +167,7 @@ public class PlayerController : MonoBehaviour
                 {   
                     rb2D.linearVelocity = Vector2.zero;
                     isPathSet = false;
-                    uxManager.OpenStopIdicator();
+                    uxManager.OpenStopIndicator();
                     Debug.Log($"PlayerController: Боец {name} остановлен isPathSet: {isPathSet}.");
                 }
                 else
