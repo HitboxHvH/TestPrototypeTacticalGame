@@ -1,3 +1,5 @@
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityEngine;
 
 public class UXManager : MonoBehaviour
@@ -18,9 +20,11 @@ public class UXManager : MonoBehaviour
     private PlayerWeaponSystem playerWeaponSystem;
     private PauseManager pauseManager;
     private GameObject stopIndicator;
+    private EventSystem eventSystem;
+    private Camera cam;
     private bool isStopped = false;
     public bool stopped => isStopped;
-    private static bool isUxOpen = false;
+    private static bool isUxOpen = false; //To do: Потом на будующее можно будет сделать по аналогии с глобальной и локальной переменной как isdragging(global/local)
     public static bool uxOpen => isUxOpen;
 
 
@@ -32,13 +36,34 @@ public class UXManager : MonoBehaviour
         playerWeaponSystem = playerTransform.GetComponent<PlayerWeaponSystem>();
         pauseManager = FindFirstObjectByType<PauseManager>();
         stopIndicator = transform.Find("StopIndicator").gameObject;
+        eventSystem = EventSystem.current;
+        cam = Camera.main;
     }
 
 
     void Update()
-    {   
-        //To do: Потом проблему с постоянной сменой позиции надо будет решить
+    {
+        if (isUxOpen == false) return;
+
         transform.position = new Vector3(playerTransform.position.x, playerTransform.position.y, transform.position.z);
+
+        if (Mouse.current.leftButton.wasPressedThisFrame && (IsPointerOverUI() == false || IsPointerOverWorldObject() == true))
+        {
+            CloseAllUX();
+        }
+    }
+
+
+    private bool IsPointerOverUI()
+    {
+        return eventSystem != null && eventSystem.IsPointerOverGameObject();
+    }
+
+    private bool IsPointerOverWorldObject()
+    {   
+        Vector2 mousePosition = cam.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+        RaycastHit2D worldObjectHit = Physics2D.Raycast(mousePosition, Vector2.zero);
+        return worldObjectHit.collider != null;
     }
 
 
@@ -63,7 +88,7 @@ public class UXManager : MonoBehaviour
     
     public void OpenStopIndicator()
     {   
-        if (isStopped == false)
+        if (isStopped == true)
         {
             Debug.Log($"UXManager: StopIndicator бойца {playerTransform.name} уже активирован, повторная активация не возможна.");
             return;
@@ -76,7 +101,7 @@ public class UXManager : MonoBehaviour
 
     public void CloseStopIndicator()
     {   
-        if (isStopped == true)
+        if (isStopped == false)
         {
             Debug.Log($"UXManager: StopIndicator бойца {playerTransform.name} уже деактивирован, повторная деактивация не возможна.");
             return;
@@ -86,6 +111,7 @@ public class UXManager : MonoBehaviour
         stopIndicator.SetActive(false);
         Debug.Log($"UXManager: StopIndicator бойца {playerTransform.name} деактивирован.");
     }
+
 
 
     public void OpenUX()
