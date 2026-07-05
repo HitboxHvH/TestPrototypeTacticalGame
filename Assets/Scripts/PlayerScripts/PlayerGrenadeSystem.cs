@@ -18,7 +18,7 @@ public class PlayerGrenadeSystem : MonoBehaviour
     public float flyingSpeed = 5f;
     [Tooltip("Задержка до взрыва")]
     public float explosionDelay = 3f;
-    private float smallExplosionRadius = 1.5f; //3
+    private float smallExplosionRadius = 1.5f;
     private float largeExplosionDamage = 100f;
     private float mediumExplosionRadius = 0f; //Test Потом значения подобрать (А также можно будет ренейм сделать в упор на опасность зоны чтобы не путать)
     private float mediumExplosionDamage = 0f; //Test Потом значения подобрать
@@ -26,12 +26,14 @@ public class PlayerGrenadeSystem : MonoBehaviour
     private float smallExplosionDamage = 0f; //Test Потом значения подобрать
     private bool isFlying = false; //можно ренеймнуть
     private Vector2 targetPosition;
+    private LayerMask wallMask;
     private Rigidbody2D rb2D;
 
 
     [Header("Настройки отображения")]
     [Tooltip("Префаб эффекта взрыва")]
     public GameObject explosionEffectPrefab;
+    private SpriteRenderer spriteRenderer; //Test
 
 
     [Header("Настройки звука:")]
@@ -41,17 +43,13 @@ public class PlayerGrenadeSystem : MonoBehaviour
 
 
 
-    void Start() //To do: Добавить нулл гарды потом а после как билды более стабильными будут от них можно будет отказаться
+    public void GrenadeInitialization(Vector2 target, Collider2D ownerCollider)
     {   
-        // To do: Потом полностью переписать скрипт
+        //To do: null гарды потом добавить
+        wallMask = LayerMask.GetMask("Wall");
         rb2D = GetComponent<Rigidbody2D>();
+        spriteRenderer = GetComponent<SpriteRenderer>();//Test
         audioSource = GetComponent<AudioSource>();
-    }
-
-
-    public void Initialize(Vector2 target, Collider2D ownerCollider)
-    {
-        rb2D = GetComponent<Rigidbody2D>();
 
         Collider2D grenadeCollider = GetComponent<Collider2D>();
         if (grenadeCollider != null && ownerCollider != null)
@@ -62,16 +60,26 @@ public class PlayerGrenadeSystem : MonoBehaviour
         targetPosition = target;
         isFlying = true;
 
+        // To do: теоретически можно в скрипте планнинг получать и передавать сюда
         Vector2 direction = (targetPosition - (Vector2)transform.position).normalized;
         rb2D.linearVelocity = direction * flyingSpeed;
 
-        Invoke("Explode", explosionDelay);
-        Debug.Log($"GrenadeSystem: Граната {name} запущена к {targetPosition}.");
+        Invoke("GrenadeExplode", explosionDelay);
+        Debug.Log($"PlayerGrenadeSystem: Граната {name} запущена к {targetPosition}.");
     }
 
 
     void Update()
-    {
+    {   
+        //Test (плохой вариант но что есть)
+        //if (spriteRenderer != null)
+        if (spriteRenderer != null && isFlying == true)
+        {
+            spriteRenderer.enabled = !PauseManager.paused;
+        }
+
+
+        //To do: Потом переделать не много
         if (!isFlying) return;
 
         if (Vector2.Distance(transform.position, targetPosition) < 0.2f)
@@ -82,66 +90,47 @@ public class PlayerGrenadeSystem : MonoBehaviour
     }
 
 
-    void Explode()
+    void GrenadeExplode()
     {   
+        //To do: Не много переставить потом
         isFlying = false;
-
-        // Отключаем визуал (спрайт)
-        SpriteRenderer spriteRenderer = GetComponent<SpriteRenderer>();
-        if (spriteRenderer != null) spriteRenderer.enabled = false;
-
-        // Отключаем коллайдер
-        Collider2D collider = GetComponent<Collider2D>();
-        if (collider != null) collider.enabled = false;
-
-        if (explosionEffectPrefab != null)
-        {
-            GameObject effect = Instantiate(explosionEffectPrefab, transform.position, Quaternion.identity);
-            Destroy(effect, 0.3f); // уничтожить через 0.3 секунды
-        }
-
-
-        if (explosionAudio != null && audioSource != null)
-        {
-            audioSource.PlayOneShot(explosionAudio);
-        }
-
-        Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, smallExplosionRadius);
-        LayerMask wallMask = LayerMask.GetMask("Wall");
+        //GetComponent<SpriteRenderer>().enabled = false; //старый рабочий вариант
+        spriteRenderer.enabled = false;//New
+        GetComponent<Collider2D>().enabled = false;
+        //To do: Потом анимацию добавить на префаб через код или встроенным инструментами Unity 
+        GameObject explosionEffect = Instantiate(explosionEffectPrefab, transform.position, Quaternion.identity);
+        Destroy(explosionEffect, 0.3f);
+        audioSource.PlayOneShot(explosionAudio);
+        Collider2D[] targetsInRadius = Physics2D.OverlapCircleAll(transform.position, smallExplosionRadius); //To do: Потом поставить по самому большому радиусу
     
-        foreach (Collider2D hit in hits)
+        foreach (Collider2D target in targetsInRadius)
         {
-            if (hit.CompareTag("Enemy"))
+            if (target.CompareTag("Enemy"))
             {
-                Vector2 directionToEnemy = hit.transform.position - transform.position;
+                Vector2 directionToEnemy = target.transform.position - transform.position;
                 float distanceToEnemy = directionToEnemy.magnitude;
-            
-                RaycastHit2D wallCheck = Physics2D.Raycast(
-                    transform.position, 
-                    directionToEnemy.normalized, 
-                    distanceToEnemy, 
-                    wallMask
-                );
+                RaycastHit2D wallCheck = Physics2D.Raycast(transform.position, directionToEnemy.normalized, distanceToEnemy, wallMask);
             
                 if (wallCheck.collider == null)
                 {
-                    hit.GetComponent<EnemyHealthSystem>()?.DamageUpdate(largeExplosionDamage, transform.position);
-                    Debug.Log($"GrenadeSystem: Противник {hit.name} получил {largeExplosionDamage} урона от взрыва.");
+                    target.GetComponent<EnemyHealthSystem>()?.DamageUpdate(largeExplosionDamage, transform.position);
+                    Debug.Log($"PlayerGrenadeSystem: Противник {target.name} получил {largeExplosionDamage} урона от взрыва.");
                 }
                 else
                 {
-                    Debug.Log($"GrenadeSystem: Противник {hit.name} за стеной, урон не нанесён.");
+                    Debug.Log($"PlayerGrenadeSystem: Противник {target.name} за стеной, урон не нанесён.");
                 }
             }
         }
 
-        Debug.Log($"GrenadeSystem: Граната {name} взорвалась. Радиус: {smallExplosionRadius}.");
-        Destroy(gameObject, explosionAudio != null ? explosionAudio.length : 0f);
+        Debug.Log($"PlayerGrenadeSystem: Граната {name} взорвалась. Радиус: {smallExplosionRadius}.");
+        Destroy(gameObject, explosionAudio != null ? explosionAudio.length : 0f); //?
     }
 
 
     void OnDrawGizmosSelected()
-    {
+    {   
+        //To do: Потом сделать отображение всех слоев гранаты/круги/зоны
         Gizmos.color = Color.red;
         Gizmos.DrawWireSphere(transform.position, smallExplosionRadius);
     }

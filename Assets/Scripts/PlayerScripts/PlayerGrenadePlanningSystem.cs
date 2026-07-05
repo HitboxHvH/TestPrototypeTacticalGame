@@ -12,12 +12,12 @@ public class PlayerGrenadePlanningSystem : MonoBehaviour
     логика полёта и физики гранаты
     */
 
-    [Header("Настройки планирования гранаты:")]
+    [Header("Настройки планирования гранаты:")] //Rename
     [Tooltip("Префаб гранаты")]
     public GameObject grenadePrefab;
     [Tooltip("Максимальная дистанция броска")]
     public float maxThrowDistance = 10f;
-    private LineRenderer lineRenderer;
+    private LineRenderer lineRenderer; //Ренеймнуть на армор лайнрендер допустим
     private bool isPlanning = false;
     private Vector2 throwTarget;
 
@@ -25,12 +25,8 @@ public class PlayerGrenadePlanningSystem : MonoBehaviour
 
     void Start()
     {   
+        //To do: Потом переписать скрипт
         lineRenderer = transform.Find("Armor").GetComponent<LineRenderer>();
-        lineRenderer.startWidth = 0.05f;
-        lineRenderer.endWidth = 0.05f;
-        lineRenderer.startColor = Color.red;
-        lineRenderer.endColor = Color.red;
-        lineRenderer.positionCount = 0;
     }
 
 
@@ -69,8 +65,8 @@ public class PlayerGrenadePlanningSystem : MonoBehaviour
             GameObject grenade = Instantiate(grenadePrefab, spawnPos, Quaternion.identity);     
 
             //GameObject grenade = Instantiate(grenadePrefab, transform.position, Quaternion.identity); // рабочий вариант
-            grenade.GetComponent<PlayerGrenadeSystem>().Initialize(throwTarget, GetComponent<Collider2D>());
-            Debug.Log($"PlayerGrenadeSystem: Боец {name} бросил гранату в {throwTarget}.");
+            grenade.GetComponent<PlayerGrenadeSystem>().GrenadeInitialization(throwTarget, GetComponent<Collider2D>());
+            Debug.Log($"PlayerGrenadePlanningSystem: Боец {name} бросил гранату в {throwTarget}.");
             //To do: Добавить сюда очистку пути
         }
 
@@ -81,6 +77,6 @@ public class PlayerGrenadePlanningSystem : MonoBehaviour
     {
         isPlanning = false;
         lineRenderer.positionCount = 0;
-        Debug.Log($"PlayerGrenadeSystem: Бросок гранаты отменён.");
+        Debug.Log($"PlayerGrenadePlanningSystem: Бросок гранаты отменён.");
     }
 }
