@@ -5,6 +5,7 @@ public static class GameLogger
 {   
     /* Hitbox:
     Временный вариант сбора логов враппер
+    GameLogger.Log(gameObject, "Сообщение"); чтобы воспользоваться
     */
 
 

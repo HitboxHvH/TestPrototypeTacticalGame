@@ -109,10 +109,10 @@ public class PlayerController : MonoBehaviour
         {
             if (isGlobalDragging == false && Vector2.Distance(mousePosition, leftClickPressPosition) > minDragDistance)
             {   
-                pathPoints.Clear();
-                legsLineRenderer.positionCount = 0;
-                currentPointIndex = 0;
                 isGlobalDragging = true;
+                pathPoints.Clear();
+                currentPointIndex = 0;
+                uxManager.CloseStopIndicator();
                 legsLineRenderer.positionCount = 1;
                 legsLineRenderer.SetPosition(0, transform.position);
                 Debug.Log($"PlayerController: Боец {name} начал строить путь.");
@@ -158,8 +158,7 @@ public class PlayerController : MonoBehaviour
             {
                 isGlobalDragging = false;
                 isPathSet = true;
-                uxManager.CloseStopIndicator();
-                Debug.Log($"PlayerController: Боец {name} идёт по пути из {pathPoints.Count} точек. (тест isGlobalDragging {isGlobalDragging})");
+                Debug.Log($"PlayerController: Боец {name} идёт по пути из {pathPoints.Count} точек.");
             }
             else
             {
@@ -353,6 +352,7 @@ public class PlayerController : MonoBehaviour
                     isPathSet = false;
                     Debug.Log($"PlayerController: Боец {name} дошёл до конца пути. Удалено {pathPoints.Count} точек.");
                     pathPoints.Clear();
+                    currentPointIndex = 0;
                 }
             }
         }

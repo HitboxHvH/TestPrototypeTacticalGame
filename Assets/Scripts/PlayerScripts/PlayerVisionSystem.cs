@@ -19,7 +19,7 @@ public class PlayerVisionSystem : MonoBehaviour
     [Tooltip("Радиус обнаружения")]
     public float detectionRadius = 10f;
     [Tooltip("Ближайщая цель")]
-    public Transform nearestTarget;
+    public Transform nearestTarget; //To do: Потом просто передавать в скрипт в идеал сделать приватной
     private LayerMask wallLayer;
 
 
