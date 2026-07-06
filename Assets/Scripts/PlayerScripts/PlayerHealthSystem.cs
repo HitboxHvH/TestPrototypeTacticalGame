@@ -17,6 +17,9 @@ public class PlayerHealthSystem : MonoBehaviour
     public float currentHealth = 100f; //To do: в теор можно сделать приватной так как нету смысла вручную выставлять все
     //private float maxHealth = 100; // To do: Когда добавится метод лечения использовать эту переменную как ограничитель
     private bool isDead = false;
+    public bool dead => isDead;
+
+
     private Animator animator;
     private LineRenderer bodyLineRenderer; //To do: пока временно потом не много изменю
     private PlayerWeaponSystem playerWeaponSystem;
