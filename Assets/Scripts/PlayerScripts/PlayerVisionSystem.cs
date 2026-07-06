@@ -23,31 +23,60 @@ public class PlayerVisionSystem : MonoBehaviour
     private LayerMask wallLayer;
 
 
+    private Transform currentTarget; //Test new code
+
 
     void Start()
-    {
+    {   
+        //To do: Полностью переписать систему обзора
         wallLayer = LayerMask.GetMask("Wall");
     }
-
+    
 
     void Update()
-    {   
-        /*To do(не срочно): 
-        На будущее сделать систему обнаружения более честной,
-        допустим спотнул противника и пока ты его не убил на другого не переводишься
-        */
+    {
+        if (currentTarget != null && IsTargetValid(currentTarget))
+        {
+            nearestTarget = currentTarget;
+            return;
+        }
 
-        //To do: Сделать либо 1 скрипт VisionSystem и прото сделать возможность тег менять
-
-        FindNearestTarget();
+        // Ищем новую цель
+        currentTarget = FindNewTarget();
+        nearestTarget = currentTarget;
     }
 
 
-    void FindNearestTarget()
+    bool IsTargetValid(Transform target)
     {
-        nearestTarget = null; 
+        if (target == null) return false;
+
+        // Проверка, жив ли враг
+        EnemyHealthSystem health = target.GetComponent<EnemyHealthSystem>();
+        if (health == null || health.dead) return false;
+
+        Vector2 directionToTarget = (target.position - transform.position).normalized;
+        float distance = Vector2.Distance(transform.position, target.position);
+
+        // Проверка радиуса
+        if (distance > detectionRadius) return false;
+
+        // Проверка FOV
+        float angle = Vector2.Angle(-transform.up, directionToTarget);
+        if (angle > fieldOfView / 2) return false;
+
+        // Проверка стены
+        RaycastHit2D hit = Physics2D.Raycast(transform.position, directionToTarget, distance, wallLayer);
+        if (hit.collider != null) return false;
+
+        return true;
+    }
+
+    Transform FindNewTarget()
+    {
         float nearestDistance = Mathf.Infinity;
-        Collider2D[] allHitColliders = Physics2D.OverlapCircleAll(transform.position, detectionRadius); 
+        Transform newTarget = null;
+        Collider2D[] allHitColliders = Physics2D.OverlapCircleAll(transform.position, detectionRadius);
 
         foreach (Collider2D hitCollider in allHitColliders)
         {
@@ -65,10 +94,11 @@ public class PlayerVisionSystem : MonoBehaviour
                 if (distance < nearestDistance)
                 {
                     nearestDistance = distance;
-                    nearestTarget = hitCollider.transform;
+                    newTarget = hitCollider.transform;
                 }
             }
         }
+        return newTarget;
     }
 
 
@@ -76,7 +106,6 @@ public class PlayerVisionSystem : MonoBehaviour
     {
         Gizmos.color = Color.yellow;
         Gizmos.DrawWireSphere(transform.position, detectionRadius);
-
         Vector3 leftBorder = Quaternion.Euler(0, 0, fieldOfView / 2) * -transform.up * detectionRadius;
         Vector3 rightBorder = Quaternion.Euler(0, 0, -fieldOfView / 2) * -transform.up * detectionRadius;
         Gizmos.DrawLine(transform.position, transform.position + leftBorder);

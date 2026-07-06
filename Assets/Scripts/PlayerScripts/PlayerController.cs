@@ -37,8 +37,8 @@ public class PlayerController : MonoBehaviour
     private float minDragDistance = 0.1f;
     private static bool isGlobalDragging = false; 
     private bool isLocalDragging = false;
-    private static bool isGlobalRotating = false; //Test
-    private bool isLocalRotating = false;//To do: (а также потом понадобится проперти для проверки в оружии)
+    private static bool isGlobalRotating = false;
+    private bool isLocalRotating = false;
 
 
     //To do: В теор по идее можно сделать отдельным скриптом это
@@ -100,14 +100,12 @@ public class PlayerController : MonoBehaviour
 
     void HandleLeftClick()
     {   
-        //if (Mouse.current.leftButton.wasPressedThisFrame && playerHit.collider != null && playerHit.collider.gameObject == gameObject)// old code
         if (Mouse.current.leftButton.wasPressedThisFrame && isGlobalRotating == false && playerHit.collider != null && playerHit.collider.gameObject == gameObject)
         {   
             leftClickPressPosition = mousePosition;
             isLocalDragging = true;
         }
 
-        //To do: Сделать так чтобы не было перехода из локального драга в глобальный а сделать паралель если локальный True то и глобальный True (но пока не критично лучше отложить)
         if (isLocalDragging == true)
         {
             if (isGlobalDragging == false && Vector2.Distance(mousePosition, leftClickPressPosition) > minDragDistance)
@@ -183,9 +181,7 @@ public class PlayerController : MonoBehaviour
     }
 
     void HandleRightClick()
-    {       
-        //To do: Зачем проверка ux? она скорее всего не нужна
-        //if (Mouse.current.rightButton.wasPressedThisFrame && playerHit.collider != null && playerHit.collider.gameObject == gameObject && UXManager.uxOpen == false)
+    {
         if (Mouse.current.rightButton.wasPressedThisFrame && isGlobalDragging == false && playerHit.collider != null && playerHit.collider.gameObject == gameObject)
         {
             rightClickPressPosition = mousePosition;
@@ -193,24 +189,19 @@ public class PlayerController : MonoBehaviour
         }
 
         //To do: Боец поворачивается во время паузы хотя не должен
-        //Боец должен моментально поворачиваться + поворот приоритетней чем автонаводка
         if (isLocalRotating == true)
         {
-            //if (isGlobalDragging == false && Vector2.Distance(mousePosition, rightClickPressPosition) > minDragDistance) //Старый но рабочий
-            if (isGlobalRotating == false && Vector2.Distance(mousePosition, rightClickPressPosition) > minDragDistance) // Test new code
+            if (isGlobalRotating == false && Vector2.Distance(mousePosition, rightClickPressPosition) > minDragDistance)
             {
-                //isGlobalDragging = true; //Old code
-                isGlobalRotating = true; // Test new code
+                isGlobalRotating = true;
                 bodyLineRenderer.positionCount = 2;
                 bodyLineRenderer.SetPosition(0, transform.position);
             }
- 
-            //if (isGlobalDragging == true) //Old code
-            if (isGlobalRotating == true) //Test new code
+
+            if (isGlobalRotating == true)
             {
                 bodyLineRenderer.SetPosition(1, mousePosition);
 
-                //Test
                 Vector2 direction = mousePosition - (Vector2)transform.position;
                 if (direction != Vector2.zero)
                 {
@@ -223,20 +214,11 @@ public class PlayerController : MonoBehaviour
         if (Mouse.current.rightButton.wasReleasedThisFrame && isLocalRotating == true)
         {
             isLocalRotating = false;
- 
-            //if (isGlobalDragging == true) //Old code
-            if (isGlobalRotating == true) // Test new code
+
+            if (isGlobalRotating == true)
             {
-                //isGlobalDragging = false; //Old code
-                isGlobalRotating = false; //Test new code
+                isGlobalRotating = false;
                 bodyLineRenderer.positionCount = 0;
- 
-                //Vector2 direction = mousePosition - (Vector2)transform.position;
-                //if (direction != Vector2.zero)
-                //{
-                //    float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
-                //    transform.rotation = Quaternion.Euler(0, 0, angle + 90f);
-                //}
             }
             else
             {
@@ -338,6 +320,7 @@ public class PlayerController : MonoBehaviour
 
         isPathSet = false;
         isGlobalDragging = false; 
+        //To do: Добавить сброс поворота как будто бы
         legsLineRenderer.positionCount = 0;
         Debug.Log($"PlayerController: Путь бойца {name} очищен. Удалено {pathPoints.Count} точек.");
         pathPoints.Clear(); 

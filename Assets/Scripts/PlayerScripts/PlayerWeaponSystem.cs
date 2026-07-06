@@ -71,8 +71,7 @@ public class PlayerWeaponSystem : MonoBehaviour
 
     void Update()
     {   
-        //if (playerVisionSystem.nearestTarget != null)
-        if (playerVisionSystem.nearestTarget != null) // Добавить проверку поворота
+        if (playerVisionSystem.nearestTarget != null)
         {   
             weaponDirection = playerVisionSystem.nearestTarget.position - transform.position;
             weaponRaycast = Physics2D.Raycast(shotDir.position, weaponDirection, maxShotDistance, shotLayer); //To do: потом выделение в гизмос сделать стоит
