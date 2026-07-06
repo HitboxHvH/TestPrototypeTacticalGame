@@ -19,7 +19,7 @@ MonoBehaviour:
     width: 1536
     height: 780.8
   m_ShowMode: 4
-  m_Title: Project
+  m_Title: Scene
   m_RootView: {fileID: 2}
   m_MinSize: {x: 875, y: 338}
   m_MaxSize: {x: 10000, y: 10000}
@@ -218,8 +218,8 @@ MonoBehaviour:
     y: 0
     width: 812.80005
     height: 457.6
-  m_MinSize: {x: 202, y: 226}
-  m_MaxSize: {x: 4002, y: 4026}
+  m_MinSize: {x: 200, y: 200}
+  m_MaxSize: {x: 4000, y: 4000}
   m_ActualView: {fileID: 17}
   m_Panes:
   - {fileID: 17}
@@ -277,7 +277,7 @@ MonoBehaviour:
   m_MinSize: {x: 100, y: 112}
   m_MaxSize: {x: 8096, y: 16192}
   vertical: 1
-  controlID: 128
+  controlID: 130
   draggingID: 0
 --- !u!114 &12
 MonoBehaviour:
@@ -329,8 +329,8 @@ MonoBehaviour:
     y: 667.2
     width: 463.19995
     height: 57.599976
-  m_MinSize: {x: 551, y: 226}
-  m_MaxSize: {x: 4001, y: 4026}
+  m_MinSize: {x: 550, y: 200}
+  m_MaxSize: {x: 4000, y: 4000}
   m_ActualView: {fileID: 26}
   m_Panes:
   - {fileID: 26}
@@ -673,7 +673,7 @@ MonoBehaviour:
     m_HSlider: 0
     m_VSlider: 0
     m_IgnoreScrollWheelUntilClicked: 0
-    m_EnableMouseInput: 0
+    m_EnableMouseInput: 1
     m_EnableSliderZoomHorizontal: 0
     m_EnableSliderZoomVertical: 0
     m_UniformScale: 1
@@ -750,7 +750,7 @@ MonoBehaviour:
       m_LastClickedID:
         m_Data: 0
       m_ExpandedIDs:
-      - m_Data: -1360
+      - m_Data: -1368
       m_RenameOverlay:
         m_UserAcceptedRename: 0
         m_Name: 
@@ -1413,9 +1413,9 @@ MonoBehaviour:
   m_AudioPlay: 0
   m_DebugDrawModesUseInteractiveLightBakingData: 0
   m_Position:
-    m_Target: {x: 1.4781245, y: -1.2899251, z: 0.013178954}
+    m_Target: {x: 3.079536, y: 0.4704432, z: -0.0025645215}
     speed: 2
-    m_Value: {x: 1.4781245, y: -1.2899251, z: 0.013178954}
+    m_Value: {x: 3.079536, y: 0.4704432, z: -0.0025645215}
   m_RenderMode: 0
   m_CameraMode:
     drawMode: 0
@@ -1465,9 +1465,9 @@ MonoBehaviour:
     speed: 2
     m_Value: {x: 0, y: 0, z: 0, w: 1}
   m_Size:
-    m_Target: 5.8738785
+    m_Target: 7.44825
     speed: 2
-    m_Value: 5.8738785
+    m_Value: 7.44825
   m_Ortho:
     m_Target: 1
     speed: 2
@@ -1550,7 +1550,7 @@ MonoBehaviour:
     m_SkipHidden: 0
     m_SearchArea: 1
     m_Folders:
-    - Assets/ContextDebugger
+    - Assets
     m_Globs: []
     m_ProductIds: 
     m_AnyWithAssetOrigin: 0
@@ -1560,7 +1560,7 @@ MonoBehaviour:
   m_ViewMode: 1
   m_StartGridSize: 64
   m_LastFolders:
-  - Assets/ContextDebugger
+  - Assets
   m_LastFoldersGridSize: -1
   m_LastProjectPath: C:\Users\ViCTUS\Desktop\LocalSave\TestPrototypeTacticalGame
   m_LockTracker:
@@ -1569,18 +1569,18 @@ MonoBehaviour:
   m_FolderTreeState:
     scrollPos: {x: 0, y: 86}
     m_SelectedIDs:
-    - m_Data: 52640
+    - m_Data: 51798
     m_LastClickedID:
-      m_Data: 52640
+      m_Data: 51798
     m_ExpandedIDs:
     - m_Data: 0
-    - m_Data: 51794
-    - m_Data: 51796
     - m_Data: 51798
     - m_Data: 51800
     - m_Data: 51802
     - m_Data: 51804
     - m_Data: 51806
+    - m_Data: 51808
+    - m_Data: 51810
     - m_Data: 1000000000
     m_RenameOverlay:
       m_UserAcceptedRename: 0
@@ -1614,13 +1614,13 @@ MonoBehaviour:
       m_Data: 0
     m_ExpandedIDs:
     - m_Data: 0
-    - m_Data: 51794
-    - m_Data: 51796
     - m_Data: 51798
     - m_Data: 51800
     - m_Data: 51802
     - m_Data: 51804
     - m_Data: 51806
+    - m_Data: 51808
+    - m_Data: 51810
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -1649,7 +1649,7 @@ MonoBehaviour:
   m_ListAreaState:
     m_SelectedInstanceIDs: []
     m_LastClickedInstanceID: 0
-    m_HadKeyboardFocusLastEvent: 1
+    m_HadKeyboardFocusLastEvent: 0
     m_ExpandedInstanceIDs:
     - m_Data: 54008
     - m_Data: 50412

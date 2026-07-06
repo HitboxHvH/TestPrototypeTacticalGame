@@ -43,7 +43,8 @@ public class UXManager : MonoBehaviour
 
     void Update()
     {
-        if (isUxOpen == false) return;
+        //if (isUxOpen == false) return; //old code
+        if (isUxOpen == false && isStopped == false) return; //Test new code
 
         transform.position = new Vector3(playerTransform.position.x, playerTransform.position.y, transform.position.z);
 
@@ -94,7 +95,7 @@ public class UXManager : MonoBehaviour
             return;
         }
 
-        isStopped = true; 
+        isStopped = true;
         stopIndicator.SetActive(true);
         Debug.Log($"UXManager: StopIndicator бойца {playerTransform.name} активирован.");
     }

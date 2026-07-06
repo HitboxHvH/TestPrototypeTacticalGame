@@ -35,9 +35,10 @@ public class PlayerController : MonoBehaviour
     private float minPointDistance = 0.05f;
     private float minWallDistance = 0.125f;
     private float minDragDistance = 0.1f;
-    private static bool isGlobalDragging = false;
+    private static bool isGlobalDragging = false; 
     private bool isLocalDragging = false;
-    private bool isRotating = false;
+    private static bool isGlobalRotating = false; //Test
+    private bool isLocalRotating = false;//To do: (а также потом понадобится проперти для проверки в оружии)
 
 
     //To do: В теор по идее можно сделать отдельным скриптом это
@@ -67,6 +68,7 @@ public class PlayerController : MonoBehaviour
     {       
         //To do: Потом когда систему гранат вынесу отдельно надо сделать будет изменение пути из любой точки +когда добавляешь гранату на N точке чтобы боец подходя к ней останавливался и кидал гранату а потом как кинул продолжал путь
         if (isGlobalDragging == true) isGlobalDragging = false; //To do: Если потом будет механика спавна бойцов она может поломать логику
+        if (isGlobalRotating == true) isGlobalRotating = false; //To do: Если потом будет механика спавна бойцов она может поломать логику
         rb2D = GetComponent<Rigidbody2D>(); if (rb2D == null) Debug.LogError($"PlayerController: Компонент Rigidbody2D не найден!");
         cam = Camera.main; if (cam == null) Debug.LogError($"PlayerController: Компонент Camera не найден!");
         pathBlockLayer = LayerMask.GetMask("Wall", "Obstacle");
@@ -98,7 +100,8 @@ public class PlayerController : MonoBehaviour
 
     void HandleLeftClick()
     {   
-        if (Mouse.current.leftButton.wasPressedThisFrame && playerHit.collider != null && playerHit.collider.gameObject == gameObject)
+        //if (Mouse.current.leftButton.wasPressedThisFrame && playerHit.collider != null && playerHit.collider.gameObject == gameObject)// old code
+        if (Mouse.current.leftButton.wasPressedThisFrame && isGlobalRotating == false && playerHit.collider != null && playerHit.collider.gameObject == gameObject)
         {   
             leftClickPressPosition = mousePosition;
             isLocalDragging = true;
@@ -153,7 +156,7 @@ public class PlayerController : MonoBehaviour
         if (Mouse.current.leftButton.wasReleasedThisFrame && isLocalDragging == true)
         {   
             isLocalDragging = false;
-
+        
             if (isGlobalDragging == true)
             {
                 isGlobalDragging = false;
@@ -180,43 +183,60 @@ public class PlayerController : MonoBehaviour
     }
 
     void HandleRightClick()
-    {   
-        if (Mouse.current.rightButton.wasPressedThisFrame && playerHit.collider != null && playerHit.collider.gameObject == gameObject && UXManager.uxOpen == false)
+    {       
+        //To do: Зачем проверка ux? она скорее всего не нужна
+        //if (Mouse.current.rightButton.wasPressedThisFrame && playerHit.collider != null && playerHit.collider.gameObject == gameObject && UXManager.uxOpen == false)
+        if (Mouse.current.rightButton.wasPressedThisFrame && isGlobalDragging == false && playerHit.collider != null && playerHit.collider.gameObject == gameObject)
         {
             rightClickPressPosition = mousePosition;
-            isRotating = true;
+            isLocalRotating = true;
         }
- 
-        if (isRotating == true)
+
+        //To do: Боец поворачивается во время паузы хотя не должен
+        //Боец должен моментально поворачиваться + поворот приоритетней чем автонаводка
+        if (isLocalRotating == true)
         {
-            if (isGlobalDragging == false && Vector2.Distance(mousePosition, rightClickPressPosition) > minDragDistance)
+            //if (isGlobalDragging == false && Vector2.Distance(mousePosition, rightClickPressPosition) > minDragDistance) //Старый но рабочий
+            if (isGlobalRotating == false && Vector2.Distance(mousePosition, rightClickPressPosition) > minDragDistance) // Test new code
             {
-                isGlobalDragging = true;
+                //isGlobalDragging = true; //Old code
+                isGlobalRotating = true; // Test new code
                 bodyLineRenderer.positionCount = 2;
                 bodyLineRenderer.SetPosition(0, transform.position);
             }
  
-            if (isGlobalDragging == true)
+            //if (isGlobalDragging == true) //Old code
+            if (isGlobalRotating == true) //Test new code
             {
                 bodyLineRenderer.SetPosition(1, mousePosition);
-            }
-        }
- 
-        if (Mouse.current.rightButton.wasReleasedThisFrame && isRotating == true)
-        {
-            isRotating = false;
- 
-            if (isGlobalDragging == true)
-            {
-                isGlobalDragging = false;
-                bodyLineRenderer.positionCount = 0;
- 
+
+                //Test
                 Vector2 direction = mousePosition - (Vector2)transform.position;
                 if (direction != Vector2.zero)
                 {
                     float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
                     transform.rotation = Quaternion.Euler(0, 0, angle + 90f);
                 }
+            }
+        }
+ 
+        if (Mouse.current.rightButton.wasReleasedThisFrame && isLocalRotating == true)
+        {
+            isLocalRotating = false;
+ 
+            //if (isGlobalDragging == true) //Old code
+            if (isGlobalRotating == true) // Test new code
+            {
+                //isGlobalDragging = false; //Old code
+                isGlobalRotating = false; //Test new code
+                bodyLineRenderer.positionCount = 0;
+ 
+                //Vector2 direction = mousePosition - (Vector2)transform.position;
+                //if (direction != Vector2.zero)
+                //{
+                //    float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+                //    transform.rotation = Quaternion.Euler(0, 0, angle + 90f);
+                //}
             }
             else
             {
@@ -263,7 +283,8 @@ public class PlayerController : MonoBehaviour
 
     void UpdateUXIndicators()
     {   
-        bool isHovered = isGlobalDragging == false && playerHit.collider != null && playerHit.collider.gameObject == gameObject;
+        //bool isHovered = isGlobalDragging == false && playerHit.collider != null && playerHit.collider.gameObject == gameObject;// old code
+        bool isHovered = isGlobalDragging == false && isGlobalRotating == false && playerHit.collider != null && playerHit.collider.gameObject == gameObject;
 
         //To do: Сделать так чтобы индикатор во время поворота на бойце работал а на других бойцах не работал
         if (isHovered == true && indicatorSpriteRenderer.enabled == false)
@@ -309,7 +330,6 @@ public class PlayerController : MonoBehaviour
 
     public void ClearPathPoints()
     {      
-        //To do: Есть предположение о том что при смерти бойца обнулять глобальный драг не стоит так как если игрок будет тянуть бойца произойдет баг
         if (pathPoints.Count == 0 && isPathSet == false)
         {
             Debug.Log($"PlayerController: Путь бойца {name} уже пуст, очистка невозможна.");
@@ -344,10 +364,6 @@ public class PlayerController : MonoBehaviour
                 currentPointIndex++;
                 if (currentPointIndex >= pathPoints.Count)
                 {   
-                    /*To do:
-                    Есть предположение что надо делать глобал драг зависимым от локального пока это не критично 
-                    но в будующем стоит что то с этим сделать
-                    */
                     rb2D.linearVelocity = Vector2.zero; 
                     isPathSet = false;
                     Debug.Log($"PlayerController: Боец {name} дошёл до конца пути. Удалено {pathPoints.Count} точек.");
