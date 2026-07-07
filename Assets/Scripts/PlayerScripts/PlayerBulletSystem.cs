@@ -3,9 +3,9 @@ using UnityEngine;
 public class PlayerBulletSystem : MonoBehaviour
 {       
     /* Hitbox:
-    Система управления поведением пули игрока с физикой перемещения,
-    включает обработку столкновений с обьектами/тайлмапами,
-    автоматическое удаление при столкновении или по истечению времени
+    Система управления пулями противника с физикой перемещения.
+    Включает обработку столкновений с противником и объектами окружения по слоям,
+    автоматическое удаление при столкновении или по истечению времени.
     */
 
     [Header("Настройки пули:")]
@@ -15,12 +15,15 @@ public class PlayerBulletSystem : MonoBehaviour
     public float bulletDamage = 35f;
     [Tooltip("Время жизни пули (в секундах)")]
     public float destroyTime = 2f;
+    private bool isHit = false;
+    private int indexWallLayer;
     private Rigidbody2D rb2D;
     
 
 
-    public void BulletInitialization(Vector2 moveDirection)
-    {
+    public void BulletInitialization(Vector2 moveDirection, string wallLayerName)
+    {   
+        indexWallLayer = LayerMask.NameToLayer(wallLayerName);
         rb2D = GetComponent<Rigidbody2D>();
         rb2D.linearVelocity = moveDirection * bulletSpeed;
         Invoke("DestroyByLifetime", destroyTime);
@@ -41,9 +44,13 @@ public class PlayerBulletSystem : MonoBehaviour
 
 
     void OnTriggerEnter2D(Collider2D other) 
-    {
+    {   
+        if (isHit == true) return;
+
         if (other.CompareTag("Enemy"))
         {   
+            isHit = true;
+
             if (other.TryGetComponent<EnemyHealthSystem>(out var enemyHealthSystem))
             {
                 enemyHealthSystem.DamageUpdate(bulletDamage, transform.position);
@@ -55,7 +62,7 @@ public class PlayerBulletSystem : MonoBehaviour
 
             DestroyBulletByCollision(other);          
         }
-        else if (other.gameObject.layer == LayerMask.NameToLayer("Wall")) //To do: Добавить получение слоя в старте или через метод инициализации
+        else if (other.gameObject.layer == indexWallLayer)
         {
             DestroyBulletByCollision(other);
         }

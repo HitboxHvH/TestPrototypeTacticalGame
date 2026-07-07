@@ -3,9 +3,9 @@ using UnityEngine;
 public class EnemyBulletSystem : MonoBehaviour
 {   
     /* Hitbox:
-    Система управления поведением пули противника с физикой перемещения,
-    включает обработку столкновений с обьектами/тайлмапами,
-    автоматическое удаление при столкновении или по истечению времени
+    Система управления пулями противника с физикой перемещения.
+    Включает обработку столкновений с игроком и объектами окружения по слоям,
+    автоматическое удаление при столкновении или по истечению времени.
     */
 
     [Header("Настройки пули:")]
@@ -15,12 +15,15 @@ public class EnemyBulletSystem : MonoBehaviour
     public float bulletDamage;
     [Tooltip("Время жизни пули (в секундах)")]
     public float destroyTime;
+    private bool isHit = false;
+    private int indexWallLayer;
     private Rigidbody2D rb2D;
 
 
 
-    public void BulletInitialization(Vector2 moveDirection)
-    {    
+    public void BulletInitialization(Vector2 moveDirection, string wallLayerName)
+    {   
+        indexWallLayer = LayerMask.NameToLayer(wallLayerName);
         rb2D = GetComponent<Rigidbody2D>();
         rb2D.linearVelocity = moveDirection * bulletSpeed;
         Invoke("DestroyByLifetime", destroyTime);
@@ -41,12 +44,16 @@ public class EnemyBulletSystem : MonoBehaviour
 
 
     void OnTriggerEnter2D(Collider2D other) 
-    {
+    {   
+        if (isHit == true) return;
+
         if (other.CompareTag("Player"))
         {   
+            isHit = true;
+
             if (other.TryGetComponent<PlayerArmorPlateSystem>(out var playerArmorPlateSystem))
-            {
-                playerArmorPlateSystem.TestMethod(bulletDamage, transform.position);
+            {   
+                playerArmorPlateSystem.ApplyArmorDamage(bulletDamage, transform.position);
             }
             else
             {   
@@ -64,7 +71,7 @@ public class EnemyBulletSystem : MonoBehaviour
         
             DestroyBulletByCollision(other);
         }
-        else if (other.gameObject.layer == LayerMask.NameToLayer("Wall")) //To do: Добавить получение слоя в старте или через метод инициализации
+        else if (other.gameObject.layer == indexWallLayer)
         {
             DestroyBulletByCollision(other);
         }
