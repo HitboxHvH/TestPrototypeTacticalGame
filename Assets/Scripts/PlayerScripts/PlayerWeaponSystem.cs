@@ -110,7 +110,7 @@ public class PlayerWeaponSystem : MonoBehaviour
             float randomSpread = Random.Range(-weaponSpread/2, weaponSpread/2);
             Quaternion bulletRotation = transform.rotation * Quaternion.Euler(0, 0, randomSpread);
             GameObject bullet = Instantiate(bulletPrefab, shotDir.position, bulletRotation);
-            bullet.GetComponent<PlayerBulletSystem>().BulletInitialization(bulletRotation * -Vector2.up);
+            bullet.GetComponent<PlayerBulletSystem>().BulletInitialization(bulletRotation * -Vector2.up, "Wall");
         }
 
         GameObject flashShotObject = Instantiate(flashShotPrefab, shotDir.position, shotDir.rotation);
