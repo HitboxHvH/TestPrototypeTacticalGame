@@ -44,7 +44,9 @@ public class PlayerController : MonoBehaviour
     //To do: В теор по идее можно сделать отдельным скриптом это
     private PlayerGrenadePlanningSystem grenadePlanning;
     private bool grenadeInputReady = false;
-    private bool isGrenadeMode = false; //To do: скорее всего надо сделать локальной в методе
+    //private bool isGrenadeMode = false; //To do: Сделать потом локальный и глобальный(статик) флаги
+    private bool isGrenadeMode = false;
+    private static bool isGlobalGrenadeMode = false; //Test new code
 
 
     [Header("Настройки отображения:")]
@@ -100,7 +102,8 @@ public class PlayerController : MonoBehaviour
 
     void HandleLeftClick()
     {   
-        if (Mouse.current.leftButton.wasPressedThisFrame && isGlobalRotating == false && playerHit.collider != null && playerHit.collider.gameObject == gameObject)
+        //if (Mouse.current.leftButton.wasPressedThisFrame && isGlobalRotating == false && playerHit.collider != null && playerHit.collider.gameObject == gameObject) //Old code
+        if (Mouse.current.leftButton.wasPressedThisFrame && isGlobalRotating == false && isGlobalGrenadeMode == false && playerHit.collider != null && playerHit.collider.gameObject == gameObject)
         {   
             leftClickPressPosition = mousePosition;
             isLocalDragging = true;
@@ -182,7 +185,8 @@ public class PlayerController : MonoBehaviour
 
     void HandleRightClick()
     {
-        if (Mouse.current.rightButton.wasPressedThisFrame && isGlobalDragging == false && playerHit.collider != null && playerHit.collider.gameObject == gameObject)
+        //if (Mouse.current.rightButton.wasPressedThisFrame && isGlobalDragging == false && playerHit.collider != null && playerHit.collider.gameObject == gameObject) //Old code
+        if (Mouse.current.rightButton.wasPressedThisFrame && isGlobalDragging == false && isGlobalGrenadeMode == false && playerHit.collider != null && playerHit.collider.gameObject == gameObject)
         {
             rightClickPressPosition = mousePosition;
             isLocalRotating = true;
@@ -231,6 +235,7 @@ public class PlayerController : MonoBehaviour
     public void HandleGrenadeInput()//To do: Чуть позже допилить
     {   
         isGrenadeMode = true;
+        isGlobalGrenadeMode = true; //Test new code
         grenadeInputReady = false;
         grenadePlanning.StartPlanning(transform.position);
         Debug.Log($"PlayerController: Боец {name} в режиме броска гранаты.");
@@ -251,12 +256,14 @@ public class PlayerController : MonoBehaviour
         if (Mouse.current.leftButton.wasReleasedThisFrame)
         {
             isGrenadeMode = false;
+            isGlobalGrenadeMode = false; //Test new code
             grenadePlanning.ThrowGrenade();
         }
 
         if (Mouse.current.rightButton.wasReleasedThisFrame)
         {
             isGrenadeMode = false;
+            isGlobalGrenadeMode = false; //Test new code
             grenadePlanning.CancelPlanning();
         }
     }
@@ -265,8 +272,8 @@ public class PlayerController : MonoBehaviour
 
     void UpdateUXIndicators()
     {   
-        //bool isHovered = isGlobalDragging == false && playerHit.collider != null && playerHit.collider.gameObject == gameObject;// old code
-        bool isHovered = isGlobalDragging == false && isGlobalRotating == false && playerHit.collider != null && playerHit.collider.gameObject == gameObject;
+        //bool isHovered = isGlobalDragging == false && isGlobalRotating == false && playerHit.collider != null && playerHit.collider.gameObject == gameObject;//Old code
+        bool isHovered = isGlobalDragging == false && isGlobalRotating == false && isGlobalGrenadeMode == false && playerHit.collider != null && playerHit.collider.gameObject == gameObject; //Test new code
 
         //To do: Сделать так чтобы индикатор во время поворота на бойце работал а на других бойцах не работал
         if (isHovered == true && indicatorSpriteRenderer.enabled == false)
