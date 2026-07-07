@@ -57,7 +57,7 @@ public class EnemyHealthSystem : MonoBehaviour
             Debug.Log($"EnemyHealthSystem: Противник {name} развернулся к атакующему бойцу.");
         }
 
-        if (currentHealth > 0 && enterDamage < currentHealth)
+        if (currentHealth > 0 && enterDamage <= currentHealth)
         {
             currentHealth -= enterDamage;
             audioSource.PlayOneShot(damageAudio);

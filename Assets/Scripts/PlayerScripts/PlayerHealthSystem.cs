@@ -15,7 +15,7 @@ public class PlayerHealthSystem : MonoBehaviour
     [Header("Настройки здоровья:")]
     [Tooltip("Текущий уровень здоровья")]
     public float currentHealth = 100f; //To do: в теор можно сделать приватной так как нету смысла вручную выставлять все
-    //private float maxHealth = 100; // To do: Когда добавится метод лечения использовать эту переменную как ограничитель
+    private float maxHealth = 100;
     private bool isDead = false;
     public bool dead => isDead;
 
@@ -63,7 +63,7 @@ public class PlayerHealthSystem : MonoBehaviour
             Debug.Log($"PlayerHealthSystem: Боец {name} развернулся к атакующему противнику.");
         }
 
-        if (currentHealth > 0 && enterDamage < currentHealth)
+        if (currentHealth > 0 && enterDamage <= currentHealth)
         {
             currentHealth -= enterDamage;
             audioSource.PlayOneShot(damageAudio);
