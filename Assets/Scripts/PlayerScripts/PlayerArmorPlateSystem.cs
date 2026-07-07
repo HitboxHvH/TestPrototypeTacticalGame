@@ -13,17 +13,31 @@ public class PlayerArmorPlateSystem : MonoBehaviour
     public float armorBreakChance = 75f;
     [Tooltip("Уровень защиты")]
     public float protectionLevel = 50f;
+    [Tooltip("Максимальная прочность плиты")]
+    public float maxDurability = 100f;
+    
+    private float currentDurability;
     private PlayerHealthSystem playerHealthSystem;
 
 
 
     void Start()
     {   
+        //To do: Переписать все это так как это сделано на скорую руку
         playerHealthSystem = GetComponentInParent<PlayerHealthSystem>();
+        currentDurability = maxDurability;
     }
 
-    public void TestMethod(float enterDamage, Vector2 attackerPosition)
+    public void ApplyArmorDamage(float enterDamage, Vector2 attackerPosition)
     {
+        // Если броня сломана — пропускаем
+        if (currentDurability <= 0)
+        {
+            Debug.Log($"PlayerArmorPlateSystem: Броня разрушена, урон проходит напрямую.");
+            playerHealthSystem.DamageUpdate(enterDamage, attackerPosition);
+            return;
+        }
+
         float roll = Random.Range(0f, 100f);
 
         if (roll < armorBreakChance)
@@ -35,6 +49,16 @@ public class PlayerArmorPlateSystem : MonoBehaviour
         else
         {
             Debug.Log($"PlayerArmorPlateSystem: Бросок {roll:F1} >= {armorBreakChance} — броня выдержала, урон заблокирован.");
+        }
+
+        // Износ брони (уменьшаем прочность)
+        currentDurability -= 1f;
+        Debug.Log($"PlayerArmorPlateSystem: Прочность брони: {currentDurability}/{maxDurability}");
+
+        if (currentDurability <= 0)
+        {
+            Debug.Log($"PlayerArmorPlateSystem: Броня разрушена!");
+            currentDurability = 0;
         }
     }
 }

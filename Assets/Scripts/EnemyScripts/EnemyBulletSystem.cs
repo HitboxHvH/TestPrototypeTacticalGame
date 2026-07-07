@@ -3,10 +3,9 @@ using UnityEngine;
 public class EnemyBulletSystem : MonoBehaviour
 {   
     /* Hitbox:
-    (Переписать комментарий потом)
-    Система управления поведением пули противника с физикой перемещения,
-    включает обработку столкновений с обьектами/тайлмапами,
-    автоматическое удаление при столкновении или по истечению времени
+    Система управления пулями противника с физикой перемещения.
+    Включает обработку столкновений с игроком и объектами окружения по слоям,
+    автоматическое удаление при столкновении или по истечению времени.
     */
 
     [Header("Настройки пули:")]
@@ -54,7 +53,7 @@ public class EnemyBulletSystem : MonoBehaviour
 
             if (other.TryGetComponent<PlayerArmorPlateSystem>(out var playerArmorPlateSystem))
             {   
-                playerArmorPlateSystem.TestMethod(bulletDamage, transform.position);
+                playerArmorPlateSystem.ApplyArmorDamage(bulletDamage, transform.position);
             }
             else
             {   
