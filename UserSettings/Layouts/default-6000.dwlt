@@ -19,7 +19,7 @@ MonoBehaviour:
     width: 1536
     height: 780.8
   m_ShowMode: 4
-  m_Title: Scene
+  m_Title: Project
   m_RootView: {fileID: 2}
   m_MinSize: {x: 875, y: 338}
   m_MaxSize: {x: 10000, y: 10000}
@@ -673,7 +673,7 @@ MonoBehaviour:
     m_HSlider: 0
     m_VSlider: 0
     m_IgnoreScrollWheelUntilClicked: 0
-    m_EnableMouseInput: 0
+    m_EnableMouseInput: 1
     m_EnableSliderZoomHorizontal: 0
     m_EnableSliderZoomVertical: 0
     m_UniformScale: 1
@@ -750,7 +750,7 @@ MonoBehaviour:
       m_LastClickedID:
         m_Data: 0
       m_ExpandedIDs:
-      - m_Data: -1360
+      - m_Data: -1368
       m_RenameOverlay:
         m_UserAcceptedRename: 0
         m_Name: 
@@ -1413,9 +1413,9 @@ MonoBehaviour:
   m_AudioPlay: 0
   m_DebugDrawModesUseInteractiveLightBakingData: 0
   m_Position:
-    m_Target: {x: 2.1881793, y: 0.02978107, z: -0.01009663}
+    m_Target: {x: 1.9772807, y: 1.6717736, z: -0.013769455}
     speed: 2
-    m_Value: {x: 2.1881793, y: 0.02978107, z: -0.01009663}
+    m_Value: {x: 1.9772807, y: 1.6717736, z: -0.013769455}
   m_RenderMode: 0
   m_CameraMode:
     drawMode: 0
@@ -1465,9 +1465,9 @@ MonoBehaviour:
     speed: 2
     m_Value: {x: 0, y: 0, z: 0, w: 1}
   m_Size:
-    m_Target: 8.161995
+    m_Target: 8.5292845
     speed: 2
-    m_Value: 8.161995
+    m_Value: 8.5292845
   m_Ortho:
     m_Target: 1
     speed: 2

@@ -12,35 +12,64 @@ public class EnemyVisionSystem : MonoBehaviour
     [Tooltip("Радиус обнаружения")]
     public float detectionRadius = 10f;
     [Tooltip("Ближайщая цель")]
-    public Transform nearestTarget;
+    public Transform nearestTarget; //To do: Потом просто передавать в скрипт в идеал сделать приватной
     private LayerMask wallLayer;
 
 
+    private Transform currentTarget; //Test new code
+
 
     void Start()
-    {
+    {   
+        //To do: Полностью переписать систему обзора
         wallLayer = LayerMask.GetMask("Wall");
     }
-
+    
 
     void Update()
     {
-        /*To do(не срочно): 
-        На будущее сделать систему обнаружения более честной,
-        допустим спотнул противника и пока ты его не убил на другого не переводишься
-        */
-    
-        //To do: Сделать либо 1 скрипт VisionSystem и прото сделать возможность тег менять
+        if (currentTarget != null && IsTargetValid(currentTarget))
+        {
+            nearestTarget = currentTarget;
+            return;
+        }
 
-        FindNearestTarget();
+        // Ищем новую цель
+        currentTarget = FindNewTarget();
+        nearestTarget = currentTarget;
     }
 
 
-    void FindNearestTarget()
+    bool IsTargetValid(Transform target)
     {
-        nearestTarget = null; 
+        if (target == null) return false;
+
+        // Проверка, жив ли враг
+        PlayerHealthSystem health = target.GetComponent<PlayerHealthSystem>();
+        if (health == null || health.dead) return false;
+
+        Vector2 directionToTarget = (target.position - transform.position).normalized;
+        float distance = Vector2.Distance(transform.position, target.position);
+
+        // Проверка радиуса
+        if (distance > detectionRadius) return false;
+
+        // Проверка FOV
+        float angle = Vector2.Angle(-transform.up, directionToTarget);
+        if (angle > fieldOfView / 2) return false;
+
+        // Проверка стены
+        RaycastHit2D hit = Physics2D.Raycast(transform.position, directionToTarget, distance, wallLayer);
+        if (hit.collider != null) return false;
+
+        return true;
+    }
+
+    Transform FindNewTarget()
+    {
         float nearestDistance = Mathf.Infinity;
-        Collider2D[] allHitColliders = Physics2D.OverlapCircleAll(transform.position, detectionRadius); 
+        Transform newTarget = null;
+        Collider2D[] allHitColliders = Physics2D.OverlapCircleAll(transform.position, detectionRadius);
 
         foreach (Collider2D hitCollider in allHitColliders)
         {
@@ -58,19 +87,18 @@ public class EnemyVisionSystem : MonoBehaviour
                 if (distance < nearestDistance)
                 {
                     nearestDistance = distance;
-                    nearestTarget = hitCollider.transform;
+                    newTarget = hitCollider.transform;
                 }
             }
         }
+        return newTarget;
     }
 
 
     void OnDrawGizmos()
-    {   
-        //To do: настроить гизмоз противника иначе чтобы он отличался
+    {
         Gizmos.color = Color.yellow;
         Gizmos.DrawWireSphere(transform.position, detectionRadius);
-
         Vector3 leftBorder = Quaternion.Euler(0, 0, fieldOfView / 2) * -transform.up * detectionRadius;
         Vector3 rightBorder = Quaternion.Euler(0, 0, -fieldOfView / 2) * -transform.up * detectionRadius;
         Gizmos.DrawLine(transform.position, transform.position + leftBorder);
