@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Collections;
 using UnityEngine;
 
@@ -44,6 +45,7 @@ public class PlayerWeaponSystem : MonoBehaviour
     [Tooltip("Время перезарядки")] //To do: Идея сделать полную и тактическую перезарядку.
     public float reloadTime = 3f;
     private bool isReloading = false;
+    private bool isReloadBuffered = false;//TEst
 
     [Tooltip("Префаб сбрасываемого магазина")]
     public GameObject dropMagazinePrefab; 
@@ -97,6 +99,13 @@ public class PlayerWeaponSystem : MonoBehaviour
                 StartCoroutine(ReloadCoroutine());
             }
         }
+
+
+        if (isReloadBuffered == true && PauseManager.paused == false)
+        {
+            StartCoroutine(ReloadCoroutine());
+            isReloadBuffered = false; //To do: можно снимать флаг прям в корутине чисто теоретически
+        } 
     }
 
 
@@ -126,21 +135,30 @@ public class PlayerWeaponSystem : MonoBehaviour
 
     public void ReloadWeapon() => StartCoroutine(ReloadCoroutine());
     private IEnumerator ReloadCoroutine()
-    {
+    {   
+        //To do: Потом добавить остановку до окончания перезарядки
         if (currentAmmo >= magazineSize || isReloading == true)
         {
             Debug.Log($"PlayerWeaponSystem: Бойцу {name} перезарядка невозможна. Магазин полный или уже идёт перезарядка.");
             yield break;
         }
-        
+
+        if (PauseManager.paused == true)
+        {   
+            isReloadBuffered = true;
+            Debug.Log($"PlayerWeaponSystem: Боец {name} не может перезарядиться в текущий момент, его действие закешировано.");
+            yield break;
+        }
+        else //To do: Сделать 2 вида перезарядки (полная/тактическая)
+        {
         isReloading = true;
         DropMagazine(); 
         audioSource.PlayOneShot(reloadAudio);
-        //yield return new WaitForSeconds(reloadTime); //Старое решение но рабочее но при паузе не работало
-        yield return new WaitForSecondsRealtime(reloadTime); // Работает во время паузы временное решение потом добавить буфер действий
+        yield return new WaitForSeconds(reloadTime);
         currentAmmo = magazineSize;
         isReloading = false;  
         Debug.Log($"PlayerWeaponSystem: Боец {name} заменил магазин на новый. Текущий обьем магазина: {currentAmmo}/{magazineSize}");
+        }
     }
 
 

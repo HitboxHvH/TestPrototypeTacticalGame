@@ -71,8 +71,7 @@ public class UXManager : MonoBehaviour
 
 
     public void ReloadWeapon()
-    {   
-        //To do: Вообще должно вызываться после того как пауза закончится (мб буфер действий поможет?)
+    {
         playerWeaponSystem.ReloadWeapon();
         CloseUX();
     }
