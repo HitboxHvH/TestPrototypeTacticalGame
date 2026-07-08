@@ -2,9 +2,9 @@ using System.Collections.Generic;
 using UnityEngine.InputSystem;
 using UnityEngine;
 
-public class PlayerController : MonoBehaviour
+public class PlayerMovementController : MonoBehaviour
 {
-    /* Hitbox:
+    /* Hitbox (Переписать комментарий):
     Система управления бойцом игроком через приказы.
     Отвечает за:
     - Построение и выполнение пути движения бойца (ЛКМ тяг)
@@ -63,22 +63,22 @@ public class PlayerController : MonoBehaviour
         //To do: Потом когда систему гранат вынесу отдельно надо сделать будет изменение пути из любой точки +когда добавляешь гранату на N точке чтобы боец подходя к ней останавливался и кидал гранату а потом как кинул продолжал путь
         if (isGlobalDragging == true) isGlobalDragging = false; //To do: Если потом будет механика спавна бойцов она может поломать логику
         if (isGlobalRotating == true) isGlobalRotating = false; //To do: Если потом будет механика спавна бойцов она может поломать логику
-        rb2D = GetComponent<Rigidbody2D>(); if (rb2D == null) Debug.LogError($"PlayerController: Компонент Rigidbody2D не найден!");
-        cam = Camera.main; if (cam == null) Debug.LogError($"PlayerController: Компонент Camera не найден!");
+        rb2D = GetComponent<Rigidbody2D>(); if (rb2D == null) Debug.LogError($"PlayerMovementController: Компонент Rigidbody2D не найден!");
+        cam = Camera.main; if (cam == null) Debug.LogError($"PlayerMovementController: Компонент Camera не найден!");
         pathBlockLayer = LayerMask.GetMask("Wall", "Obstacle");
-        uxManager = uxPanel.GetComponent<UXManager>(); if (uxManager == null) Debug.LogError($"PlayerController: Компонент UXManager не найден!");
+        uxManager = uxPanel.GetComponent<UXManager>(); if (uxManager == null) Debug.LogError($"PlayerMovementController: Компонент UXManager не найден!");
         indicatorSpriteRenderer = transform.Find("HoverIndicator").GetComponent<SpriteRenderer>(); if (indicatorSpriteRenderer == null) Debug.LogError($"PlayerController: Компонент SpriteRenderer на обьекте HoverIndicator не найден!");
-        bodyLineRenderer = GetComponent<LineRenderer>(); if (bodyLineRenderer == null) Debug.LogError($"PlayerController: Компонент bodyLineRederer не найден!");
-        legsLineRenderer = transform.Find("Legs").GetComponent<LineRenderer>(); if (legsLineRenderer == null) Debug.LogError($"PlayerController: Компонент legsLineRederer не найден!");
-        legsAnimator = transform.Find("Legs").GetComponent<Animator>(); if (legsAnimator == null) Debug.LogError($"PlayerController: Компонент legsAnimator не найден!");
-        legsAudioSource = transform.Find("Legs").GetComponent<AudioSource>(); if (legsAudioSource == null) Debug.LogError($"PlayerController: Компонент legsAudioSource не найден!");
-        legsAudioSource.clip = walkAudio;
+        bodyLineRenderer = GetComponent<LineRenderer>(); if (bodyLineRenderer == null) Debug.LogError($"PlayerMovementController: Компонент bodyLineRederer не найден!");
+        legsLineRenderer = transform.Find("Legs").GetComponent<LineRenderer>(); if (legsLineRenderer == null) Debug.LogError($"PlayerMovementController: Компонент legsLineRederer не найден!");
+        legsAnimator = transform.Find("Legs").GetComponent<Animator>(); if (legsAnimator == null) Debug.LogError($"PlayerMovementController: Компонент legsAnimator не найден!");
+        legsAudioSource = transform.Find("Legs").GetComponent<AudioSource>(); if (legsAudioSource == null) Debug.LogError($"PlayerMovementController: Компонент legsAudioSource не найден!");
+        legsAudioSource.clip = walkAudio; if (legsAudioSource.clip == null) Debug.Log($"PlayerMovementController: legsAudioSource.clip не назначен!");
     }
 
 
     void Update()
     {
-        mousePosition = cam.ScreenToWorldPoint(Mouse.current.position.ReadValue()); //To do: Сделать так чтобы не обновлялось пока в режиме гранат находится или просто передавать в гранаты этот показатель
+        if (PlayerGrenadePlanning.grenadePlanning == false) mousePosition = cam.ScreenToWorldPoint(Mouse.current.position.ReadValue()); //Test new code
         if (UXManager.uxOpen == false) playerHit = Physics2D.Raycast(mousePosition, Vector2.zero);
         else if (UXManager.uxOpen == true && playerHit != default) playerHit = default;
     
@@ -86,13 +86,13 @@ public class PlayerController : MonoBehaviour
         HandleRightClick();
         UpdateUXIndicators();
         UpdateMovementAudioAndAnimation();
-        UpdateLegsLineRenderer();    
+        UpdateLegsLineRenderer();
     }
 
 
     void HandleLeftClick()
     {   
-        if (Mouse.current.leftButton.wasPressedThisFrame && isGlobalRotating == false && PlayerGrenadePlanningSystem.grenadeMode == false && playerHit.collider != null && playerHit.collider.gameObject == gameObject)
+        if (Mouse.current.leftButton.wasPressedThisFrame && isGlobalRotating == false && PlayerGrenadePlanning.grenadePlanning == false && playerHit.collider != null && playerHit.collider.gameObject == gameObject)
         {   
             leftClickPressPosition = mousePosition;
             isLocalDragging = true;
@@ -108,7 +108,7 @@ public class PlayerController : MonoBehaviour
                 uxManager.CloseStopIndicator();
                 legsLineRenderer.positionCount = 1;
                 legsLineRenderer.SetPosition(0, transform.position);
-                Debug.Log($"PlayerController: Боец {name} начал строить путь.");
+                Debug.Log($"PlayerMovementController: Боец {name} начал строить путь.");
             }
  
             if (isGlobalDragging == true)
@@ -138,7 +138,7 @@ public class PlayerController : MonoBehaviour
                 }
                 else
                 {
-                    Debug.Log("PlayerController: Курсор на стене, точка не добавлена.");
+                    Debug.Log("PlayerMovementController: Курсор на стене, точка не добавлена.");
                 }
             }
         }
@@ -151,7 +151,7 @@ public class PlayerController : MonoBehaviour
             {
                 isGlobalDragging = false;
                 isPathSet = true;
-                Debug.Log($"PlayerController: Боец {name} идёт по пути из {pathPoints.Count} точек.");
+                Debug.Log($"PlayerMovementController: Боец {name} идёт по пути из {pathPoints.Count} точек.");
             }
             else
             {
@@ -160,13 +160,13 @@ public class PlayerController : MonoBehaviour
                     rb2D.linearVelocity = Vector2.zero;
                     isPathSet = false;
                     uxManager.OpenStopIndicator();
-                    Debug.Log($"PlayerController: Боец {name} остановлен isPathSet: {isPathSet}.");
+                    Debug.Log($"PlayerMovementController: Боец {name} остановлен isPathSet: {isPathSet}.");
                 }
                 else
                 {
                     isPathSet = pathPoints.Count > 0;
                     uxManager.CloseStopIndicator();
-                    Debug.Log($"PlayerController: Боец {name} продолжает путь isPathSet: {isPathSet}.");
+                    Debug.Log($"PlayerMovementController: Боец {name} продолжает путь isPathSet: {isPathSet}.");
                 }
             }
         }
@@ -174,7 +174,7 @@ public class PlayerController : MonoBehaviour
 
     void HandleRightClick()
     {
-        if (Mouse.current.rightButton.wasPressedThisFrame && isGlobalDragging == false && PlayerGrenadePlanningSystem.grenadeMode == false && playerHit.collider != null && playerHit.collider.gameObject == gameObject)
+        if (Mouse.current.rightButton.wasPressedThisFrame && isGlobalDragging == false && PlayerGrenadePlanning.grenadePlanning == false && playerHit.collider != null && playerHit.collider.gameObject == gameObject)
         {
             rightClickPressPosition = mousePosition;
             isLocalRotating = true;
@@ -222,7 +222,7 @@ public class PlayerController : MonoBehaviour
 
     void UpdateUXIndicators()
     {   
-        bool isHovered = isGlobalDragging == false && isGlobalRotating == false && PlayerGrenadePlanningSystem.grenadeMode == false && playerHit.collider != null && playerHit.collider.gameObject == gameObject; //Test new code
+        bool isHovered = isGlobalDragging == false && isGlobalRotating == false && PlayerGrenadePlanning.grenadePlanning == false && playerHit.collider != null && playerHit.collider.gameObject == gameObject; //Test new code
 
         //To do: Сделать так чтобы индикатор во время поворота на бойце работал а на других бойцах не работал
         if (isHovered == true && indicatorSpriteRenderer.enabled == false)
@@ -270,7 +270,7 @@ public class PlayerController : MonoBehaviour
     {      
         if (pathPoints.Count == 0 && isPathSet == false)
         {
-            Debug.Log($"PlayerController: Путь бойца {name} уже пуст, очистка невозможна.");
+            Debug.Log($"PlayerMovementController: Путь бойца {name} уже пуст, очистка невозможна.");
             return;
         }
 
@@ -278,7 +278,7 @@ public class PlayerController : MonoBehaviour
         isGlobalDragging = false; 
         //To do: Добавить сброс поворота как будто бы
         legsLineRenderer.positionCount = 0;
-        Debug.Log($"PlayerController: Путь бойца {name} очищен. Удалено {pathPoints.Count} точек.");
+        Debug.Log($"PlayerMovementController: Путь бойца {name} очищен. Удалено {pathPoints.Count} точек.");
         pathPoints.Clear(); 
     }
 
@@ -305,7 +305,7 @@ public class PlayerController : MonoBehaviour
                 {   
                     rb2D.linearVelocity = Vector2.zero; 
                     isPathSet = false;
-                    Debug.Log($"PlayerController: Боец {name} дошёл до конца пути. Удалено {pathPoints.Count} точек.");
+                    Debug.Log($"PlayerMovementController: Боец {name} дошёл до конца пути. Удалено {pathPoints.Count} точек.");
                     pathPoints.Clear();
                     currentPointIndex = 0;
                 }
