@@ -24,7 +24,7 @@ public class PlayerHealthSystem : MonoBehaviour
     private LineRenderer bodyLineRenderer; //To do: пока временно потом не много изменю
     private PlayerWeaponSystem playerWeaponSystem;
     private PlayerVisionSystem playerVisionSystem;
-    private PlayerController playerController;
+    private PlayerMovementController playerMovementController;
 
 
     [Header("Настройки звука:")]
@@ -42,7 +42,7 @@ public class PlayerHealthSystem : MonoBehaviour
         bodyLineRenderer = GetComponent<LineRenderer>(); //Пока временно так потом надо будет очищать
         playerWeaponSystem = GetComponent<PlayerWeaponSystem>();
         playerVisionSystem = GetComponent<PlayerVisionSystem>();
-        playerController = GetComponent<PlayerController>();
+        playerMovementController = GetComponent<PlayerMovementController>();
         audioSource = GetComponent<AudioSource>();
     }
 
@@ -63,7 +63,7 @@ public class PlayerHealthSystem : MonoBehaviour
             Debug.Log($"PlayerHealthSystem: Боец {name} развернулся к атакующему противнику.");
         }
 
-        if (currentHealth > 0 && enterDamage <= currentHealth)
+        if (currentHealth > 0 && enterDamage < currentHealth)
         {
             currentHealth -= enterDamage;
             audioSource.PlayOneShot(damageAudio);
@@ -82,14 +82,14 @@ public class PlayerHealthSystem : MonoBehaviour
         currentHealth = 0;
         GetComponent<Collider2D>().enabled = false;
         GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
-        playerController.ClearPathPoints();
+        playerMovementController.ClearPathPoints();
         bodyLineRenderer.enabled = false; //To do Пока просто компонент отрубаем но в будующем надо будет именно очищать
         playerWeaponSystem.enabled = false;
         playerVisionSystem.enabled = false;
-        playerController.enabled = false;
+        playerMovementController.enabled = false;
         audioSource.PlayOneShot(deathAudio);
         foreach (Transform child in transform) child.gameObject.SetActive(false);
         animator.SetBool("IsDead", true);
-        Debug.Log($"PlayerHealthSystem: Боец {name} погиб. Скрипты {playerWeaponSystem},{playerVisionSystem},{playerController} отключены.");
+        Debug.Log($"PlayerHealthSystem: Боец {name} погиб. Скрипты {playerWeaponSystem},{playerVisionSystem},{playerMovementController} отключены.");
     }
 }

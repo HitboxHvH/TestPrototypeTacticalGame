@@ -16,7 +16,8 @@ public class UXManager : MonoBehaviour
     [Header("Настройки:")]
     [Tooltip("Трансформ игрока")]
     public Transform playerTransform;
-    private PlayerController playerController;
+    private PlayerMovementController playerMovementController;
+    private PlayerGrenadePlanning playerGrenadePlanning;
     private PlayerWeaponSystem playerWeaponSystem;
     private PauseManager pauseManager;
     private GameObject stopIndicator;
@@ -32,7 +33,8 @@ public class UXManager : MonoBehaviour
     void Start()
     {       
         if (isUxOpen == true) isUxOpen = false;
-        playerController = playerTransform.GetComponent<PlayerController>();
+        playerMovementController = playerTransform.GetComponent<PlayerMovementController>();
+        playerGrenadePlanning = playerTransform.GetComponent<PlayerGrenadePlanning>();
         playerWeaponSystem = playerTransform.GetComponent<PlayerWeaponSystem>();
         pauseManager = FindFirstObjectByType<PauseManager>();
         stopIndicator = transform.Find("StopIndicator").gameObject;
@@ -76,13 +78,13 @@ public class UXManager : MonoBehaviour
     }
     public void ClearPathPoints()
     {   
-        playerController.ClearPathPoints();
+        playerMovementController.ClearPathPoints();
         CloseUX();
     }
 
-    public void UseGrenade() // Test
+    public void UseGrenade() //Rename
     {   
-        playerController.HandleGrenadeInput();
+        playerGrenadePlanning.HandleGrenadeInput();
         CloseUX();
     }
 

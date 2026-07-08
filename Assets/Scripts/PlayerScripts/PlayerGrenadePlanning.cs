@@ -1,0 +1,132 @@
+using UnityEngine.InputSystem;
+using UnityEngine;
+
+public class PlayerGrenadePlanning : MonoBehaviour
+{
+    /* Hitbox:
+    Система планирования броска гранаты игрока.
+    Отвечает за:
+    - Визуализацию траектории броска через LineRenderer
+    - Ограничение дальности броска до maxThrowDistance
+    - Спавн префаба гранаты в точке броска
+    Планируется: передача цели и скорости в скрипт гранаты,
+    логика полёта и физики гранаты
+    */
+
+    [Header("Настройки планирования:")]
+    [Tooltip("Максимальная дистанция броска")]
+    public float maxThrowDistance = 10f;
+    private Vector2 throwTarget;
+    private Camera cam;
+    private Vector2 mousePosition;
+    private bool grenadeInputReady = false; //To do: это был костыль для защиты от бага (если убрать этот флаг то граната будет моментально кидаться)
+    private static bool isGlobalGrenadePlanning = false;
+    private bool isLocalGrenagePlanning = false; 
+    public static bool grenadePlanning => isGlobalGrenadePlanning;
+
+    /*To do (предложение от нейронки) (также если эта теория верна то можно будет не использовать глобальные/локальные вариации флагов):
+    Заменить isLocalGrenadePlanning и isGlobalGrenadePlanning на private static PlayerGrenadePlanning activePlanner
+    Свойство isPlanning => activePlanner == this. Убирает баг с одновременным планированием у нескольких бойцов
+    */
+
+
+    [Header("Визуальное отображение:")]
+    [Tooltip("Префаб гранаты")]
+    public GameObject grenadePrefab;
+    private LineRenderer armorLineRenderer;
+
+
+    [Header("Настройки звука:")]
+    [Tooltip("Звук выдергивания чеки")] //To do: Потом в дальнейшем сделать возможность чеку обратно вставить
+    public AudioClip pinPullAudio;
+    private AudioSource audioSource;
+    
+
+
+    void Start() //To do: Потом переписать скрипт
+    {   
+        if (isGlobalGrenadePlanning == true) isGlobalGrenadePlanning = false;
+        cam = Camera.main;
+        armorLineRenderer = transform.Find("Armor").GetComponent<LineRenderer>();
+        audioSource = GetComponent<AudioSource>();
+    }
+
+    void Update()
+    {   
+        if (isLocalGrenagePlanning == true)
+        {   
+            //To do: есть визуальный баг когда во время входа в режим планирования лайн рендер на 0 кординаты x,y ставит на 1 секунду
+            mousePosition = cam.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+
+            if (grenadeInputReady == false) //To do: Потом будет убираться так как это костыль
+            {
+                grenadeInputReady = true;
+                return;
+            }
+
+            if (isGlobalGrenadePlanning == false)
+            {
+                isGlobalGrenadePlanning = true;
+                armorLineRenderer.positionCount = 2;
+                armorLineRenderer.SetPosition(0, transform.position);
+            }
+
+            if (isGlobalGrenadePlanning == true)
+            {
+                Vector2 direction = mousePosition - (Vector2)transform.position;
+                if (direction.magnitude > maxThrowDistance) mousePosition = (Vector2)transform.position + direction.normalized * maxThrowDistance;
+                throwTarget = mousePosition;
+                armorLineRenderer.SetPosition(1, mousePosition);
+            }
+
+            if (Mouse.current.leftButton.wasReleasedThisFrame)
+            {
+                ThrowGrenade();
+            }
+            else if (Mouse.current.rightButton.wasReleasedThisFrame)
+            {
+                CancelPlanning();
+            }   
+        }
+    }
+
+    public void HandleGrenadeInput() //Rename (точка входа ее трогать не надо)
+    {
+        isLocalGrenagePlanning = true;
+        grenadeInputReady = false;
+        StartPlanning(transform.position);
+        Debug.Log($"PlayerGrenadePlanning: Боец {name} в режиме броска гранаты.");//To do: Доработать лог
+    }
+
+
+    void StartPlanning(Vector2 startPosition)
+    {   
+        //To do: Это можно потом будет в апдейт перенести
+        armorLineRenderer.positionCount = 2;
+        armorLineRenderer.SetPosition(0, startPosition);
+    }
+
+    public void ThrowGrenade()
+    {
+        isLocalGrenagePlanning = false;
+        isGlobalGrenadePlanning = false;
+        armorLineRenderer.positionCount = 0;
+
+        if (grenadePrefab != null)
+        {
+            Vector2 spawnPos = (Vector2)transform.position + ((throwTarget - (Vector2)transform.position).normalized * 0.1f);
+            GameObject grenade = Instantiate(grenadePrefab, spawnPos, Quaternion.identity);    
+            audioSource.PlayOneShot(pinPullAudio); //To do: Надо сделать спавн гранаты позже звука + звук играет во время паузы
+            grenade.GetComponent<PlayerGrenadeSystem>().GrenadeInitialization(throwTarget, GetComponent<Collider2D>());
+            Debug.Log($"PlayerGrenadePlanning: Боец {name} бросил гранату в {throwTarget}.");
+        }
+    }
+
+    public void CancelPlanning()
+    {   
+        isLocalGrenagePlanning = false;
+        isGlobalGrenadePlanning = false;
+        armorLineRenderer.positionCount = 0;
+        Debug.Log($"PlayerGrenadePlanningSystem: Бросок гранаты отменён.");
+    }
+}
