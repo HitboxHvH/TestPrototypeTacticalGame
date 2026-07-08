@@ -81,7 +81,7 @@ public class UXManager : MonoBehaviour
         CloseUX();
     }
 
-    public void UseGrenade() //Rename
+    public void UseGrenade()
     {   
         playerGrenadePlanning.HandleGrenadeInput();
         CloseUX();

@@ -83,10 +83,11 @@ public class PlayerHealthSystem : MonoBehaviour
         GetComponent<Collider2D>().enabled = false;
         GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
         playerMovementController.ClearPathPoints();
-        bodyLineRenderer.enabled = false; //To do Пока просто компонент отрубаем но в будующем надо будет именно очищать
+        playerWeaponSystem.StopAllCoroutines();
         playerWeaponSystem.enabled = false;
         playerVisionSystem.enabled = false;
         playerMovementController.enabled = false;
+        bodyLineRenderer.enabled = false; //To do Пока просто компонент отрубаем но в будующем надо будет именно очищать
         audioSource.PlayOneShot(deathAudio);
         foreach (Transform child in transform) child.gameObject.SetActive(false);
         animator.SetBool("IsDead", true);

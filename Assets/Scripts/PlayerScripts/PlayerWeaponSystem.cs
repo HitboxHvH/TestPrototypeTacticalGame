@@ -73,16 +73,15 @@ public class PlayerWeaponSystem : MonoBehaviour
 
     void Update()
     {   
+        if (PauseManager.paused == true) return;
+
         if (playerVisionSystem.nearestTarget != null)
         {   
             weaponDirection = playerVisionSystem.nearestTarget.position - transform.position;
             weaponRaycast = Physics2D.Raycast(shotDir.position, weaponDirection, maxShotDistance, shotLayer); //To do: потом выделение в гизмос сделать стоит
             transform.up = -weaponDirection;
         }
-        else
-        {   
-            weaponRaycast = default;
-        }
+        else weaponRaycast = default;
         
         
         if (currentAmmo > 0)
@@ -101,7 +100,7 @@ public class PlayerWeaponSystem : MonoBehaviour
         }
 
 
-        if (isReloadBuffered == true && PauseManager.paused == false)
+        if (isReloadBuffered == true)
         {
             StartCoroutine(ReloadCoroutine());
             isReloadBuffered = false; //To do: можно снимать флаг прям в корутине чисто теоретически
