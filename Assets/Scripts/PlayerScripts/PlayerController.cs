@@ -41,14 +41,6 @@ public class PlayerController : MonoBehaviour
     private bool isLocalRotating = false;
 
 
-    //To do: В теор по идее можно сделать отдельным скриптом это
-    private PlayerGrenadePlanningSystem grenadePlanning;
-    private bool grenadeInputReady = false;
-    //private bool isGrenadeMode = false; //To do: Сделать потом локальный и глобальный(статик) флаги
-    private bool isGrenadeMode = false;
-    private static bool isGlobalGrenadeMode = false; //Test new code
-
-
     [Header("Настройки отображения:")]
     [Tooltip("UX панель")]
     public GameObject uxPanel;
@@ -74,7 +66,6 @@ public class PlayerController : MonoBehaviour
         rb2D = GetComponent<Rigidbody2D>(); if (rb2D == null) Debug.LogError($"PlayerController: Компонент Rigidbody2D не найден!");
         cam = Camera.main; if (cam == null) Debug.LogError($"PlayerController: Компонент Camera не найден!");
         pathBlockLayer = LayerMask.GetMask("Wall", "Obstacle");
-        grenadePlanning = GetComponent<PlayerGrenadePlanningSystem>(); if (grenadePlanning == null) Debug.LogError($"PlayerController: Компонент PlayerGrenadePlanningSystem не найден!");  //To do: пока временно потом будет менять либо убираться либо выпиливаться
         uxManager = uxPanel.GetComponent<UXManager>(); if (uxManager == null) Debug.LogError($"PlayerController: Компонент UXManager не найден!");
         indicatorSpriteRenderer = transform.Find("HoverIndicator").GetComponent<SpriteRenderer>(); if (indicatorSpriteRenderer == null) Debug.LogError($"PlayerController: Компонент SpriteRenderer на обьекте HoverIndicator не найден!");
         bodyLineRenderer = GetComponent<LineRenderer>(); if (bodyLineRenderer == null) Debug.LogError($"PlayerController: Компонент bodyLineRederer не найден!");
@@ -87,13 +78,12 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
-        mousePosition = cam.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+        mousePosition = cam.ScreenToWorldPoint(Mouse.current.position.ReadValue()); //To do: Сделать так чтобы не обновлялось пока в режиме гранат находится или просто передавать в гранаты этот показатель
         if (UXManager.uxOpen == false) playerHit = Physics2D.Raycast(mousePosition, Vector2.zero);
         else if (UXManager.uxOpen == true && playerHit != default) playerHit = default;
     
         HandleLeftClick();
         HandleRightClick();
-        UpdateGrenadeInput(); //To do: Потом интегрировать в UX менеджер (переделать в общем)
         UpdateUXIndicators();
         UpdateMovementAudioAndAnimation();
         UpdateLegsLineRenderer();    
@@ -102,8 +92,7 @@ public class PlayerController : MonoBehaviour
 
     void HandleLeftClick()
     {   
-        //if (Mouse.current.leftButton.wasPressedThisFrame && isGlobalRotating == false && playerHit.collider != null && playerHit.collider.gameObject == gameObject) //Old code
-        if (Mouse.current.leftButton.wasPressedThisFrame && isGlobalRotating == false && isGlobalGrenadeMode == false && playerHit.collider != null && playerHit.collider.gameObject == gameObject)
+        if (Mouse.current.leftButton.wasPressedThisFrame && isGlobalRotating == false && PlayerGrenadePlanningSystem.grenadeMode == false && playerHit.collider != null && playerHit.collider.gameObject == gameObject)
         {   
             leftClickPressPosition = mousePosition;
             isLocalDragging = true;
@@ -185,8 +174,7 @@ public class PlayerController : MonoBehaviour
 
     void HandleRightClick()
     {
-        //if (Mouse.current.rightButton.wasPressedThisFrame && isGlobalDragging == false && playerHit.collider != null && playerHit.collider.gameObject == gameObject) //Old code
-        if (Mouse.current.rightButton.wasPressedThisFrame && isGlobalDragging == false && isGlobalGrenadeMode == false && playerHit.collider != null && playerHit.collider.gameObject == gameObject)
+        if (Mouse.current.rightButton.wasPressedThisFrame && isGlobalDragging == false && PlayerGrenadePlanningSystem.grenadeMode == false && playerHit.collider != null && playerHit.collider.gameObject == gameObject)
         {
             rightClickPressPosition = mousePosition;
             isLocalRotating = true;
@@ -231,49 +219,10 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    // ########################################
-    public void HandleGrenadeInput()//To do: Чуть позже допилить
-    {   
-        isGrenadeMode = true;
-        isGlobalGrenadeMode = true; //Test new code
-        grenadeInputReady = false;
-        grenadePlanning.StartPlanning(transform.position);
-        Debug.Log($"PlayerController: Боец {name} в режиме броска гранаты.");
-    }
-
-    void UpdateGrenadeInput()
-    {   
-        if (isGrenadeMode == false) return;
-
-        if (grenadeInputReady == false)
-        {
-            grenadeInputReady = true;
-            return;
-        }
-
-        grenadePlanning.UpdatePlanning(mousePosition);
-
-        if (Mouse.current.leftButton.wasReleasedThisFrame)
-        {
-            isGrenadeMode = false;
-            isGlobalGrenadeMode = false; //Test new code
-            grenadePlanning.ThrowGrenade();
-        }
-
-        if (Mouse.current.rightButton.wasReleasedThisFrame)
-        {
-            isGrenadeMode = false;
-            isGlobalGrenadeMode = false; //Test new code
-            grenadePlanning.CancelPlanning();
-        }
-    }
-    // ##########################################
-
 
     void UpdateUXIndicators()
     {   
-        //bool isHovered = isGlobalDragging == false && isGlobalRotating == false && playerHit.collider != null && playerHit.collider.gameObject == gameObject;//Old code
-        bool isHovered = isGlobalDragging == false && isGlobalRotating == false && isGlobalGrenadeMode == false && playerHit.collider != null && playerHit.collider.gameObject == gameObject; //Test new code
+        bool isHovered = isGlobalDragging == false && isGlobalRotating == false && PlayerGrenadePlanningSystem.grenadeMode == false && playerHit.collider != null && playerHit.collider.gameObject == gameObject; //Test new code
 
         //To do: Сделать так чтобы индикатор во время поворота на бойце работал а на других бойцах не работал
         if (isHovered == true && indicatorSpriteRenderer.enabled == false)

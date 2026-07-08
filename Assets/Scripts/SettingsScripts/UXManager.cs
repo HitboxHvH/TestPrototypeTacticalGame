@@ -17,6 +17,7 @@ public class UXManager : MonoBehaviour
     [Tooltip("Трансформ игрока")]
     public Transform playerTransform;
     private PlayerController playerController;
+    private PlayerGrenadePlanningSystem playerGrenadePlanningSystem;
     private PlayerWeaponSystem playerWeaponSystem;
     private PauseManager pauseManager;
     private GameObject stopIndicator;
@@ -33,6 +34,7 @@ public class UXManager : MonoBehaviour
     {       
         if (isUxOpen == true) isUxOpen = false;
         playerController = playerTransform.GetComponent<PlayerController>();
+        playerGrenadePlanningSystem = playerTransform.GetComponent<PlayerGrenadePlanningSystem>();
         playerWeaponSystem = playerTransform.GetComponent<PlayerWeaponSystem>();
         pauseManager = FindFirstObjectByType<PauseManager>();
         stopIndicator = transform.Find("StopIndicator").gameObject;
@@ -82,7 +84,8 @@ public class UXManager : MonoBehaviour
 
     public void UseGrenade() // Test
     {   
-        playerController.HandleGrenadeInput();
+        playerGrenadePlanningSystem.HandleGrenadeInput();
+        //playerController.HandleGrenadeInput();
         CloseUX();
     }
 

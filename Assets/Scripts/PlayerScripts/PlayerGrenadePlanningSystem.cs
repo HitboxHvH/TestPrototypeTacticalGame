@@ -1,3 +1,4 @@
+using UnityEngine.InputSystem;
 using UnityEngine;
 
 public class PlayerGrenadePlanningSystem : MonoBehaviour
@@ -22,11 +23,63 @@ public class PlayerGrenadePlanningSystem : MonoBehaviour
     private Vector2 throwTarget;
 
 
+    // ################################################
+
+    private Camera cam;
+    private Vector2 mousePosition;
+
+    private bool grenadeInputReady = false; //To do: это был костыль для защиты от бага (если убрать этот флаг то граната будет моментально кидаться)
+    private bool isLocalGrenadeMode = false; //Test new code
+    private static bool isGlobalGrenadeMode = false; //Test new code Потом ренеймнуть и сделать что то по типу isLocal/Global Grenade Draging/Planing
+    public static bool grenadeMode => isGlobalGrenadeMode;//Test
+
+    // ################################################
+
+
 
     void Start()
     {   
         //To do: Потом переписать скрипт
         lineRenderer = transform.Find("Armor").GetComponent<LineRenderer>();
+        cam = Camera.main;
+    }
+
+    void Update() //Rename to UpdateGrenadeInput
+    {   
+        mousePosition = cam.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+
+        if (isLocalGrenadeMode == false) return;
+
+        if (grenadeInputReady == false)
+        {
+            grenadeInputReady = true;
+            return;
+        }
+
+        UpdatePlanning(mousePosition);
+
+        if (Mouse.current.leftButton.wasReleasedThisFrame)
+        {
+            isLocalGrenadeMode = false;
+            isGlobalGrenadeMode = false; //Test new code
+            ThrowGrenade();
+        }
+
+        if (Mouse.current.rightButton.wasReleasedThisFrame)
+        {
+            isLocalGrenadeMode = false;
+            isGlobalGrenadeMode = false; //Test new code
+            CancelPlanning();
+        }
+    }
+
+    public void HandleGrenadeInput() //Rename
+    {
+        isLocalGrenadeMode = true;
+        isGlobalGrenadeMode = true; //Test new code
+        grenadeInputReady = false;
+        StartPlanning(transform.position);
+        Debug.Log($"PlayerGrenadePlanningSystem: Боец {name} в режиме броска гранаты.");//To do: Доработать лог
     }
 
 
@@ -58,16 +111,11 @@ public class PlayerGrenadePlanningSystem : MonoBehaviour
         isPlanning = false;
 
         if (grenadePrefab != null)
-        {      
-            // Test
-            //Vector2 spawnPos = lineRenderer.positionCount > 1 ? (Vector2)lineRenderer.GetPosition(1) : (Vector2)transform.position;
+        {
             Vector2 spawnPos = (Vector2)transform.position + ((throwTarget - (Vector2)transform.position).normalized * 0.1f);
             GameObject grenade = Instantiate(grenadePrefab, spawnPos, Quaternion.identity);     
-
-            //GameObject grenade = Instantiate(grenadePrefab, transform.position, Quaternion.identity); // рабочий вариант
             grenade.GetComponent<PlayerGrenadeSystem>().GrenadeInitialization(throwTarget, GetComponent<Collider2D>());
             Debug.Log($"PlayerGrenadePlanningSystem: Боец {name} бросил гранату в {throwTarget}.");
-            //To do: Добавить сюда очистку пути
         }
 
         lineRenderer.positionCount = 0;
