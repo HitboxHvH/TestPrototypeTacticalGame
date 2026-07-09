@@ -76,6 +76,7 @@ public class EnemyHealthSystem : MonoBehaviour
         currentHealth = 0;
         GetComponent<Collider2D>().enabled = false;
         GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
+        enemyWeaponSystem.StopAllCoroutines();
         enemyWeaponSystem.enabled = false;
         enemyVisionSystem.enabled = false;
         enemyController.enabled = false;

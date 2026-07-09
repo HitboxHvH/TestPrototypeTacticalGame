@@ -21,12 +21,15 @@ public class UXManager : MonoBehaviour
     private PlayerWeaponSystem playerWeaponSystem;
     private PauseManager pauseManager;
     private GameObject stopIndicator;
+    private GameObject statsIndicator;//Test new code
     private EventSystem eventSystem;
     private Camera cam;
     private bool isStopped = false;
     public bool stopped => isStopped;
-    private static bool isUxOpen = false; //To do: Потом на будующее можно будет сделать по аналогии с глобальной и локальной переменной как isdragging(global/local)
+    private static bool isUxOpen = false;
     public static bool uxOpen => isUxOpen;
+
+    private bool wasPausedBeforeOpen = false; //Test new code (потом можно будет попробовать перенести ее в PauseManager)
 
 
 
@@ -38,6 +41,7 @@ public class UXManager : MonoBehaviour
         playerWeaponSystem = playerTransform.GetComponent<PlayerWeaponSystem>();
         pauseManager = FindFirstObjectByType<PauseManager>();
         stopIndicator = transform.Find("StopIndicator").gameObject;
+        statsIndicator = transform.Find("StatsIndicator").gameObject;//Test new code
         eventSystem = EventSystem.current;
         cam = Camera.main;
     }
@@ -45,8 +49,7 @@ public class UXManager : MonoBehaviour
 
     void Update()
     {
-        //if (isUxOpen == false) return; //old code
-        if (isUxOpen == false && isStopped == false) return; //Test new code
+        //if (isUxOpen == false && isStopped == false) return; //To do: Потом доп проверку добавить на статс индикатор
 
         transform.position = new Vector3(playerTransform.position.x, playerTransform.position.y, transform.position.z);
 
@@ -71,8 +74,7 @@ public class UXManager : MonoBehaviour
 
 
     public void ReloadWeapon()
-    {   
-        //To do: Вообще должно вызываться после того как пауза закончится (мб буфер действий поможет?)
+    {
         playerWeaponSystem.ReloadWeapon();
         CloseUX();
     }
@@ -82,10 +84,21 @@ public class UXManager : MonoBehaviour
         CloseUX();
     }
 
-    public void UseGrenade() //Rename
+    public void UseGrenade()
     {   
         playerGrenadePlanning.HandleGrenadeInput();
-        CloseUX();
+        CloseUX(); //To do: Если не ошибаюсь то гранаты не должны закрывать UX(Чуть позже свериться с референсом)
+    }
+
+
+    public void OpenStatsIndicator()//Доработать потом
+    {
+        statsIndicator.SetActive(true);
+    }
+
+    public void CloseStatsIndicator()//Доработать потом
+    {
+        statsIndicator.SetActive(false);
     }
 
     
@@ -116,17 +129,19 @@ public class UXManager : MonoBehaviour
     }
 
 
-
     public void OpenUX()
     {
+        wasPausedBeforeOpen = PauseManager.paused;
+        if (wasPausedBeforeOpen == false) pauseManager.PauseOn();
         isUxOpen = true;
-        foreach (Transform child in transform) if (child.gameObject != stopIndicator) child.gameObject.SetActive(true);
-        pauseManager.PauseOn();
+        //foreach (Transform child in transform) if (child.gameObject != stopIndicator) child.gameObject.SetActive(true);//Old code
+        foreach (Transform child in transform) if (child.gameObject != stopIndicator && child.gameObject != statsIndicator) child.gameObject.SetActive(true);//Test new code
         Debug.Log($"UXManager: UX панель бойца {playerTransform.name} активирована.");
     }
 
     public void CloseUX()
-    {   
+    {
+        if (wasPausedBeforeOpen == false) pauseManager.PauseOff();
         isUxOpen = false;
         foreach (Transform child in transform) child.gameObject.SetActive(false);
         Debug.Log($"UXManager: UX панель бойца {playerTransform.name} деактивирована.");

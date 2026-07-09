@@ -27,7 +27,9 @@ public class EnemyVisionSystem : MonoBehaviour
     
 
     void Update()
-    {
+    {       
+        if (PauseManager.paused == true) return;
+
         if (currentTarget != null && IsTargetValid(currentTarget))
         {
             nearestTarget = currentTarget;

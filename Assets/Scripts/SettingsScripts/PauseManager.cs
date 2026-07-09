@@ -25,8 +25,8 @@ public class PauseManager : MonoBehaviour
 
     void Start()
     {   
+        if (isPaused == true) isPaused = false;
         image = GetComponent<Image>();
-        isPaused = false;
         PauseOn();
     }
 

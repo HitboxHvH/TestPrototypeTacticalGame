@@ -70,18 +70,17 @@ public class EnemyWeaponSystem : MonoBehaviour
 
 
     void Update()
-    {
+    {   
+        if (PauseManager.paused == true) return;
+
         if (enemyVisionSystem.nearestTarget != null)
         {
             weaponDirection = enemyVisionSystem.nearestTarget.position - transform.position;
             weaponRaycast = Physics2D.Raycast(shotDir.position, weaponDirection, maxShotDistance, shotLayer);  //To do: потом выделение в гизмос сделать стоит
             transform.up = -weaponDirection;
         }
-        else
-        {   
-            weaponRaycast = default;
-        }
-
+        else weaponRaycast = default;
+        
 
         if (currentAmmo > 0)
         {   

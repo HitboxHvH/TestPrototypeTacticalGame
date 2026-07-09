@@ -15,6 +15,8 @@ public class PlayerMovementController : MonoBehaviour
     - Анимацию и звук ходьбы в зависимости от состояния движения
     Планируется: продление пути из любой точки,
     - Сделать механику построения пути через объект, который идет за мышью во время планирования (так можно будет избежать баг с некорректным исчезновением пути)
+    To do: Потом сделать так чтобы во время движению по пути он останавливался и перезаряжался. Но если он будет в режиме перебежки он будет делать это на ходу.
+    To do: Сделать комбинацию клавиш для перебежки shift + drag(пути) по аналогии с ctrl + drag(поворота) из дор кикерса. Комбинация очень удачная должна быть удобной
     */
 
     [Header("Настройки передвижения:")]
@@ -227,10 +229,12 @@ public class PlayerMovementController : MonoBehaviour
         //To do: Сделать так чтобы индикатор во время поворота на бойце работал а на других бойцах не работал
         if (isHovered == true && indicatorSpriteRenderer.enabled == false)
         {   
+            uxManager.OpenStatsIndicator();//Test new code
             indicatorSpriteRenderer.enabled = true;
         }
         else if (isHovered == false && indicatorSpriteRenderer.enabled == true)
         {
+            uxManager.CloseStatsIndicator();//Test new code
             indicatorSpriteRenderer.enabled = false;
         }
     }
@@ -275,8 +279,7 @@ public class PlayerMovementController : MonoBehaviour
         }
 
         isPathSet = false;
-        isGlobalDragging = false; 
-        //To do: Добавить сброс поворота как будто бы
+        isGlobalDragging = false;
         legsLineRenderer.positionCount = 0;
         Debug.Log($"PlayerMovementController: Путь бойца {name} очищен. Удалено {pathPoints.Count} точек.");
         pathPoints.Clear(); 

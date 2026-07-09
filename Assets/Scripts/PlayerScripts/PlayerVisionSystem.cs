@@ -34,7 +34,9 @@ public class PlayerVisionSystem : MonoBehaviour
     
 
     void Update()
-    {
+    {   
+        if (PauseManager.paused == true) return;
+
         if (currentTarget != null && IsTargetValid(currentTarget))
         {
             nearestTarget = currentTarget;
