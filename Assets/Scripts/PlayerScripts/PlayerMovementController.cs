@@ -229,10 +229,12 @@ public class PlayerMovementController : MonoBehaviour
         //To do: Сделать так чтобы индикатор во время поворота на бойце работал а на других бойцах не работал
         if (isHovered == true && indicatorSpriteRenderer.enabled == false)
         {   
+            uxManager.OpenStatsIndicator();//Test new code
             indicatorSpriteRenderer.enabled = true;
         }
         else if (isHovered == false && indicatorSpriteRenderer.enabled == true)
         {
+            uxManager.CloseStatsIndicator();//Test new code
             indicatorSpriteRenderer.enabled = false;
         }
     }

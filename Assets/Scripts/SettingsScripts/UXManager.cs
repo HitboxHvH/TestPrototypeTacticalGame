@@ -21,6 +21,7 @@ public class UXManager : MonoBehaviour
     private PlayerWeaponSystem playerWeaponSystem;
     private PauseManager pauseManager;
     private GameObject stopIndicator;
+    private GameObject statsIndicator;//Test new code
     private EventSystem eventSystem;
     private Camera cam;
     private bool isStopped = false;
@@ -40,6 +41,7 @@ public class UXManager : MonoBehaviour
         playerWeaponSystem = playerTransform.GetComponent<PlayerWeaponSystem>();
         pauseManager = FindFirstObjectByType<PauseManager>();
         stopIndicator = transform.Find("StopIndicator").gameObject;
+        statsIndicator = transform.Find("StatsIndicator").gameObject;//Test new code
         eventSystem = EventSystem.current;
         cam = Camera.main;
     }
@@ -47,7 +49,7 @@ public class UXManager : MonoBehaviour
 
     void Update()
     {
-        if (isUxOpen == false && isStopped == false) return;
+        //if (isUxOpen == false && isStopped == false) return; //To do: Потом доп проверку добавить на статс индикатор
 
         transform.position = new Vector3(playerTransform.position.x, playerTransform.position.y, transform.position.z);
 
@@ -88,6 +90,17 @@ public class UXManager : MonoBehaviour
         CloseUX(); //To do: Если не ошибаюсь то гранаты не должны закрывать UX(Чуть позже свериться с референсом)
     }
 
+
+    public void OpenStatsIndicator()//Доработать потом
+    {
+        statsIndicator.SetActive(true);
+    }
+
+    public void CloseStatsIndicator()//Доработать потом
+    {
+        statsIndicator.SetActive(false);
+    }
+
     
     public void OpenStopIndicator()
     {   
@@ -121,7 +134,8 @@ public class UXManager : MonoBehaviour
         wasPausedBeforeOpen = PauseManager.paused;
         if (wasPausedBeforeOpen == false) pauseManager.PauseOn();
         isUxOpen = true;
-        foreach (Transform child in transform) if (child.gameObject != stopIndicator) child.gameObject.SetActive(true);
+        //foreach (Transform child in transform) if (child.gameObject != stopIndicator) child.gameObject.SetActive(true);//Old code
+        foreach (Transform child in transform) if (child.gameObject != stopIndicator && child.gameObject != statsIndicator) child.gameObject.SetActive(true);//Test new code
         Debug.Log($"UXManager: UX панель бойца {playerTransform.name} активирована.");
     }
 
