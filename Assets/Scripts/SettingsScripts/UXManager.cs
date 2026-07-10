@@ -50,10 +50,9 @@ public class UXManager : MonoBehaviour
     void Update()
     {   
         if (isUxOpen == false && isStopped == false && isHovered == false) return;
-
         transform.position = new Vector3(playerTransform.position.x, playerTransform.position.y, transform.position.z);
 
-        if (Mouse.current.leftButton.wasPressedThisFrame && (IsPointerOverUI() == false || IsPointerOverWorldObject() == true))
+        if (Mouse.current.leftButton.wasPressedThisFrame && isUxOpen == true && (IsPointerOverUI() == false || IsPointerOverWorldObject() == true))
         {
             CloseAllUX();
         }
@@ -136,7 +135,6 @@ public class UXManager : MonoBehaviour
         wasPausedBeforeOpen = PauseManager.paused;
         if (wasPausedBeforeOpen == false) pauseManager.PauseOn();
         isUxOpen = true;
-        //foreach (Transform child in transform) if (child.gameObject != stopIndicator) child.gameObject.SetActive(true);//Old code
         foreach (Transform child in transform) if (child.gameObject != stopIndicator && child.gameObject != statsIndicator) child.gameObject.SetActive(true);//Test new code
         Debug.Log($"UXManager: UX панель бойца {playerTransform.name} активирована.");
     }
