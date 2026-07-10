@@ -8,10 +8,9 @@ public class EnemyHealthSystem : MonoBehaviour
     (пока предположительно механика бинтов обезбола и прочих)
     */    
 
-    [Header("Настройки здоровья:")]
-    [Tooltip("Текущий уровень здоровья")]
-    public float currentHealth = 100f; //To do: в теор можно сделать приватной так как нету смысла вручную выставлять все
-    //private float maxHealth = 100f; // To do: Когда добавится метод лечения использовать эту переменную как ограничитель
+    private float maxHealth = 100f;
+    private float currentHealth;
+    public float health => currentHealth;
     private bool isDead = false;
     public bool dead => isDead;
 
@@ -33,6 +32,7 @@ public class EnemyHealthSystem : MonoBehaviour
 
     void Start()
     {   
+        currentHealth = maxHealth;
         animator = GetComponent<Animator>();
         enemyWeaponSystem = GetComponent<EnemyWeaponSystem>();
         enemyVisionSystem = GetComponent<EnemyVisionSystem>();
@@ -80,6 +80,7 @@ public class EnemyHealthSystem : MonoBehaviour
         enemyWeaponSystem.enabled = false;
         enemyVisionSystem.enabled = false;
         enemyController.enabled = false;
+        GetComponent<SpriteRenderer>().sortingOrder = 1;
         audioSource.PlayOneShot(deathAudio);
         foreach (Transform child in transform) child.gameObject.SetActive(false);
         animator.SetBool("IsDead", true);

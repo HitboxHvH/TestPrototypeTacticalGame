@@ -12,10 +12,9 @@ public class PlayerHealthSystem : MonoBehaviour
     (планируется механика кровотечений и использования бинтов)
     */
 
-    [Header("Настройки здоровья:")]
-    [Tooltip("Текущий уровень здоровья")]
-    public float currentHealth = 100f; //To do: в теор можно сделать приватной так как нету смысла вручную выставлять все
-    private float maxHealth = 100;
+    private float maxHealth = 100f;
+    private float currentHealth;
+    public float health => currentHealth;
     private bool isDead = false;
     public bool dead => isDead;
 
@@ -38,6 +37,7 @@ public class PlayerHealthSystem : MonoBehaviour
 
     void Start()
     {   
+        currentHealth = maxHealth;
         animator = GetComponent<Animator>();
         bodyLineRenderer = GetComponent<LineRenderer>(); //Пока временно так потом надо будет очищать
         playerWeaponSystem = GetComponent<PlayerWeaponSystem>();
@@ -87,6 +87,7 @@ public class PlayerHealthSystem : MonoBehaviour
         playerWeaponSystem.enabled = false;
         playerVisionSystem.enabled = false;
         playerMovementController.enabled = false;
+        GetComponent<SpriteRenderer>().sortingOrder = 1;
         bodyLineRenderer.enabled = false; //To do Пока просто компонент отрубаем но в будующем надо будет именно очищать
         audioSource.PlayOneShot(deathAudio);
         foreach (Transform child in transform) child.gameObject.SetActive(false);

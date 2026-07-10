@@ -47,7 +47,7 @@ public class PlayerMovementController : MonoBehaviour
     [Tooltip("UX панель")]
     public GameObject uxPanel;
     private UXManager uxManager;
-    private SpriteRenderer indicatorSpriteRenderer;
+    private SpriteRenderer indicatorSpriteRenderer;//To do: Можно добавить потом приписку Hover
     private LineRenderer bodyLineRenderer;
     private LineRenderer legsLineRenderer;
     private Animator legsAnimator;
@@ -224,9 +224,9 @@ public class PlayerMovementController : MonoBehaviour
 
     void UpdateUXIndicators()
     {   
-        bool isHovered = isGlobalDragging == false && isGlobalRotating == false && PlayerGrenadePlanning.grenadePlanning == false && playerHit.collider != null && playerHit.collider.gameObject == gameObject; //Test new code
+        bool isHovered = isGlobalDragging == false && isGlobalRotating == false && PlayerGrenadePlanning.grenadePlanning == false && playerHit.collider != null && playerHit.collider.gameObject == gameObject;
 
-        //To do: Сделать так чтобы индикатор во время поворота на бойце работал а на других бойцах не работал
+        //To do: Сделать так чтобы индикатор во время поворота на бойце работал а на других бойцах не работал (решение может быть в локальном и глобальном булевых переменных)
         if (isHovered == true && indicatorSpriteRenderer.enabled == false)
         {   
             uxManager.OpenStatsIndicator();//Test new code
