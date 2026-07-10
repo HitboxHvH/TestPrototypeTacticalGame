@@ -21,14 +21,14 @@ public class UXManager : MonoBehaviour
     private PlayerWeaponSystem playerWeaponSystem;
     private PauseManager pauseManager;
     private GameObject stopIndicator;
-    private GameObject statsIndicator;//Test new code
+    private GameObject statsIndicator;//Test new code To do: Потом ренеймнуть на StatsPanel (Можно будет потом вызывать прям здесь в UX менеджере а не в скрипте игрока)
     private EventSystem eventSystem;
     private Camera cam;
     private bool isStopped = false;
     public bool stopped => isStopped;
     private static bool isUxOpen = false;
     public static bool uxOpen => isUxOpen;
-
+    private bool isHovered = false;//To do: хз можно будет потом просто ссылаться на булевую переменную из PlayerMovementController
     private bool wasPausedBeforeOpen = false; //Test new code (потом можно будет попробовать перенести ее в PauseManager)
 
 
@@ -48,8 +48,8 @@ public class UXManager : MonoBehaviour
 
 
     void Update()
-    {
-        //if (isUxOpen == false && isStopped == false) return; //To do: Потом доп проверку добавить на статс индикатор
+    {   
+        if (isUxOpen == false && isStopped == false && isHovered == false) return;
 
         transform.position = new Vector3(playerTransform.position.x, playerTransform.position.y, transform.position.z);
 
@@ -93,11 +93,13 @@ public class UXManager : MonoBehaviour
 
     public void OpenStatsIndicator()//Доработать потом
     {
+        isHovered = true;
         statsIndicator.SetActive(true);
     }
 
     public void CloseStatsIndicator()//Доработать потом
-    {
+    {   
+        isHovered = false;
         statsIndicator.SetActive(false);
     }
 
