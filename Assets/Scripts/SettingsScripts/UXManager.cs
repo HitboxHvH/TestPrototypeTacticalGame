@@ -1,6 +1,8 @@
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 using UnityEngine;
+using TMPro;
 
 public class UXManager : MonoBehaviour
 {       
@@ -16,12 +18,15 @@ public class UXManager : MonoBehaviour
     [Header("Настройки:")]
     [Tooltip("Трансформ игрока")]
     public Transform playerTransform;
+    private PlayerHealthSystem playerHealthSystem;//Test new code
     private PlayerMovementController playerMovementController;
     private PlayerGrenadePlanning playerGrenadePlanning;
     private PlayerWeaponSystem playerWeaponSystem;
     private PauseManager pauseManager;
     private GameObject stopIndicator;
-    private GameObject statsIndicator;//Test new code To do: Потом ренеймнуть на StatsPanel (Можно будет потом вызывать прям здесь в UX менеджере а не в скрипте игрока)
+    private GameObject statsIndicator;//To do: Потом ренеймнуть на StatsPanel (Можно будет потом вызывать прям здесь в UX менеджере а не в скрипте игрока)
+    private GameObject healthInfo;//Test new code
+    private TextMeshProUGUI ammoText;//Test new code
     private EventSystem eventSystem;
     private Camera cam;
     private bool isStopped = false;
@@ -36,12 +41,15 @@ public class UXManager : MonoBehaviour
     void Start()
     {       
         if (isUxOpen == true) isUxOpen = false;
+        playerHealthSystem = playerTransform.GetComponent<PlayerHealthSystem>();//Test new code
         playerMovementController = playerTransform.GetComponent<PlayerMovementController>();
         playerGrenadePlanning = playerTransform.GetComponent<PlayerGrenadePlanning>();
         playerWeaponSystem = playerTransform.GetComponent<PlayerWeaponSystem>();
         pauseManager = FindFirstObjectByType<PauseManager>();
         stopIndicator = transform.Find("StopIndicator").gameObject;
         statsIndicator = transform.Find("StatsIndicator").gameObject;//Test new code
+        healthInfo = statsIndicator.transform.Find("HealthInfo").gameObject;//Test new code///
+        ammoText = statsIndicator.transform.Find("AmmoText").GetComponent<TextMeshProUGUI>();//Test new code
         eventSystem = EventSystem.current;
         cam = Camera.main;
     }
@@ -91,9 +99,29 @@ public class UXManager : MonoBehaviour
 
 
     public void OpenStatsIndicator()//Доработать потом
-    {
+    {   
         isHovered = true;
         statsIndicator.SetActive(true);
+        ammoText.text = $"{playerWeaponSystem.ammo}/{playerWeaponSystem.magazineSize} Ammo";//Test new code
+
+        //To do: Потом оптимизировать
+        if (playerHealthSystem.health >= 85f)
+        {
+            healthInfo.SetActive(false);
+        }
+        else if (playerHealthSystem.health >= 60f && playerHealthSystem.health < 85f)
+        {
+            healthInfo.SetActive(true);
+            healthInfo.GetComponent<Image>().color = new Color(1f, 0.5f, 0f);
+            healthInfo.GetComponentInChildren<TextMeshProUGUI>().color = new Color(0.5f, 0.2f, 0f);
+        }
+        else
+        {
+            healthInfo.SetActive(true);
+            healthInfo.GetComponent<Image>().color = Color.red;
+            healthInfo.GetComponentInChildren<TextMeshProUGUI>().color = new Color(0.4f, 0f, 0f);
+            //Здесь уже красный должен быть
+        }
     }
 
     public void CloseStatsIndicator()//Доработать потом

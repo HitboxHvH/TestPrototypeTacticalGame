@@ -12,7 +12,7 @@ public class PlayerHealthSystem : MonoBehaviour
     (планируется механика кровотечений и использования бинтов)
     */
 
-    private float maxHealth = 100;
+    private float maxHealth = 100f;
     private float currentHealth;
     public float health => currentHealth;
     private bool isDead = false;

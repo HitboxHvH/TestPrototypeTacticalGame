@@ -40,7 +40,8 @@ public class PlayerWeaponSystem : MonoBehaviour
     [Header("Настройки перезарядки:")]
     [Tooltip("Размер магазина")]
     public int magazineSize = 12;
-    private int currentAmmo; 
+    private int currentAmmo;
+    public int ammo => currentAmmo;//Test new code
 
     [Tooltip("Время перезарядки")] //To do: Идея сделать полную и тактическую перезарядку.
     public float reloadTime = 3f;
