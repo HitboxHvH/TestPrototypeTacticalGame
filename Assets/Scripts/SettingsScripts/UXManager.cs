@@ -47,8 +47,8 @@ public class UXManager : MonoBehaviour
         playerWeaponSystem = playerTransform.GetComponent<PlayerWeaponSystem>();
         pauseManager = FindFirstObjectByType<PauseManager>();
         stopIndicator = transform.Find("StopIndicator").gameObject;
-        statsIndicator = transform.Find("StatsIndicator").gameObject;//Test new code
-        healthInfo = statsIndicator.transform.Find("HealthInfo").gameObject;//Test new code///
+        statsIndicator = transform.Find("StatsIndicator").gameObject; //Test new code
+        healthInfo = statsIndicator.transform.Find("HealthInfo").gameObject; //Test new code///
         ammoText = statsIndicator.transform.Find("AmmoText").GetComponent<TextMeshProUGUI>();//Test new code
         eventSystem = EventSystem.current;
         cam = Camera.main;
@@ -100,6 +100,7 @@ public class UXManager : MonoBehaviour
 
     public void OpenStatsIndicator()//Доработать потом
     {   
+        //To do: При открытии панели она резко скачет до  нужного места что делает не много не приятно
         isHovered = true;
         statsIndicator.SetActive(true);
         ammoText.text = $"{playerWeaponSystem.ammo}/{playerWeaponSystem.magazineSize} Ammo";//Test new code

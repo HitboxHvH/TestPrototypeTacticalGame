@@ -11560,6 +11560,14 @@ PrefabInstance:
       propertyPath: m_PlayOnAwake
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1336297773218847944, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
+      propertyPath: fullReloadAudio
+      value: 
+      objectReference: {fileID: 8300000, guid: 1084b65f1862b0f44a8cbdb2b6c007fd, type: 3}
+    - target: {fileID: 1336297773218847944, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
+      propertyPath: tacticalReloadAudio
+      value: 
+      objectReference: {fileID: 8300000, guid: 56db1c940ec1a574b9f2d8058e005aa5, type: 3}
     - target: {fileID: 3034788345095428302, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
       propertyPath: uxPanel
       value: 
@@ -21527,6 +21535,14 @@ PrefabInstance:
       propertyPath: m_PlayOnAwake
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1336297773218847944, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
+      propertyPath: fullReloadAudio
+      value: 
+      objectReference: {fileID: 8300000, guid: 1084b65f1862b0f44a8cbdb2b6c007fd, type: 3}
+    - target: {fileID: 1336297773218847944, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
+      propertyPath: tacticalReloadAudio
+      value: 
+      objectReference: {fileID: 8300000, guid: 56db1c940ec1a574b9f2d8058e005aa5, type: 3}
     - target: {fileID: 3034788345095428302, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
       propertyPath: uxPanel
       value: 
@@ -23179,6 +23195,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1740893296905005934, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
+      propertyPath: fullReloadAudio
+      value: 
+      objectReference: {fileID: 8300000, guid: 1084b65f1862b0f44a8cbdb2b6c007fd, type: 3}
+    - target: {fileID: 1740893296905005934, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
+      propertyPath: tacticalReloadAudio
+      value: 
+      objectReference: {fileID: 8300000, guid: 56db1c940ec1a574b9f2d8058e005aa5, type: 3}
     - target: {fileID: 4459480909196423263, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
       propertyPath: m_Name
       value: EnemyPistol (4)
@@ -23236,6 +23260,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1740893296905005934, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
+      propertyPath: fullReloadAudio
+      value: 
+      objectReference: {fileID: 8300000, guid: 1084b65f1862b0f44a8cbdb2b6c007fd, type: 3}
+    - target: {fileID: 1740893296905005934, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
+      propertyPath: tacticalReloadAudio
+      value: 
+      objectReference: {fileID: 8300000, guid: 56db1c940ec1a574b9f2d8058e005aa5, type: 3}
     - target: {fileID: 4459480909196423263, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
       propertyPath: m_Name
       value: EnemyPistol (11)
@@ -23293,6 +23325,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1740893296905005934, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
+      propertyPath: fullReloadAudio
+      value: 
+      objectReference: {fileID: 8300000, guid: 1084b65f1862b0f44a8cbdb2b6c007fd, type: 3}
+    - target: {fileID: 1740893296905005934, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
+      propertyPath: tacticalReloadAudio
+      value: 
+      objectReference: {fileID: 8300000, guid: 56db1c940ec1a574b9f2d8058e005aa5, type: 3}
     - target: {fileID: 4459480909196423263, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
       propertyPath: m_Name
       value: EnemyPistol (10)
@@ -23350,6 +23390,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1740893296905005934, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
+      propertyPath: fullReloadAudio
+      value: 
+      objectReference: {fileID: 8300000, guid: 1084b65f1862b0f44a8cbdb2b6c007fd, type: 3}
+    - target: {fileID: 1740893296905005934, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
+      propertyPath: tacticalReloadAudio
+      value: 
+      objectReference: {fileID: 8300000, guid: 56db1c940ec1a574b9f2d8058e005aa5, type: 3}
     - target: {fileID: 4459480909196423263, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
       propertyPath: m_Name
       value: EnemyPistol (1)
@@ -23407,6 +23455,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1740893296905005934, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
+      propertyPath: fullReloadAudio
+      value: 
+      objectReference: {fileID: 8300000, guid: 1084b65f1862b0f44a8cbdb2b6c007fd, type: 3}
+    - target: {fileID: 1740893296905005934, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
+      propertyPath: tacticalReloadAudio
+      value: 
+      objectReference: {fileID: 8300000, guid: 56db1c940ec1a574b9f2d8058e005aa5, type: 3}
     - target: {fileID: 4459480909196423263, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
       propertyPath: m_Name
       value: EnemyPistol (5)
@@ -23464,6 +23520,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1740893296905005934, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
+      propertyPath: fullReloadAudio
+      value: 
+      objectReference: {fileID: 8300000, guid: 1084b65f1862b0f44a8cbdb2b6c007fd, type: 3}
+    - target: {fileID: 1740893296905005934, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
+      propertyPath: tacticalReloadAudio
+      value: 
+      objectReference: {fileID: 8300000, guid: 56db1c940ec1a574b9f2d8058e005aa5, type: 3}
     - target: {fileID: 4459480909196423263, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
       propertyPath: m_Name
       value: EnemyPistol
@@ -23529,6 +23593,14 @@ PrefabInstance:
       propertyPath: m_PlayOnAwake
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1336297773218847944, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
+      propertyPath: fullReloadAudio
+      value: 
+      objectReference: {fileID: 8300000, guid: 1084b65f1862b0f44a8cbdb2b6c007fd, type: 3}
+    - target: {fileID: 1336297773218847944, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
+      propertyPath: tacticalReloadAudio
+      value: 
+      objectReference: {fileID: 8300000, guid: 56db1c940ec1a574b9f2d8058e005aa5, type: 3}
     - target: {fileID: 3034788345095428302, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
       propertyPath: uxPanel
       value: 
@@ -23630,6 +23702,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1740893296905005934, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
+      propertyPath: fullReloadAudio
+      value: 
+      objectReference: {fileID: 8300000, guid: 1084b65f1862b0f44a8cbdb2b6c007fd, type: 3}
+    - target: {fileID: 1740893296905005934, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
+      propertyPath: tacticalReloadAudio
+      value: 
+      objectReference: {fileID: 8300000, guid: 56db1c940ec1a574b9f2d8058e005aa5, type: 3}
     - target: {fileID: 4459480909196423263, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
       propertyPath: m_Name
       value: EnemyPistol (3)
@@ -23687,6 +23767,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1740893296905005934, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
+      propertyPath: fullReloadAudio
+      value: 
+      objectReference: {fileID: 8300000, guid: 1084b65f1862b0f44a8cbdb2b6c007fd, type: 3}
+    - target: {fileID: 1740893296905005934, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
+      propertyPath: tacticalReloadAudio
+      value: 
+      objectReference: {fileID: 8300000, guid: 56db1c940ec1a574b9f2d8058e005aa5, type: 3}
     - target: {fileID: 4459480909196423263, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
       propertyPath: m_Name
       value: EnemyPistol (2)

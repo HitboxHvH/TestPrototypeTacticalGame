@@ -39,14 +39,16 @@ public class PlayerWeaponSystem : MonoBehaviour
 
     [Header("Настройки перезарядки:")]
     [Tooltip("Размер магазина")]
-    public int magazineSize = 12;
+    public int magazineSize = 12; //To do: сделать приватным но добавить property для ссылки (также нейминг не особо)
     private int currentAmmo;
     public int ammo => currentAmmo;//Test new code
 
-    [Tooltip("Время перезарядки")] //To do: Идея сделать полную и тактическую перезарядку.
-    public float reloadTime = 3f;
+    [Tooltip("Время полной перезарядки")] //To do: Есть идея сделать механику пули в патроннике типо магазин условно 30 +1 пуля в патроннике
+    public float fullReloadTime = 3f;
+    [Tooltip("Время тактической перезарядки")]
+    public float tacticalReloadTime = 2.2f;//To do: потом более точный тайминг подобрать
     private bool isReloading = false;
-    private bool isReloadBuffered = false;//TEst
+    private bool isReloadBuffered = false;
 
     [Tooltip("Префаб сбрасываемого магазина")]
     public GameObject dropMagazinePrefab; 
@@ -55,8 +57,10 @@ public class PlayerWeaponSystem : MonoBehaviour
     [Header("Настройки звука:")]
     [Tooltip("Звук выстрела")]
     public AudioClip shotAudio; 
-    [Tooltip("Звук перезарядки")]
-    public AudioClip reloadAudio; 
+    [Tooltip("Звук полной перезарядки")]
+    public AudioClip fullReloadAudio;
+    [Tooltip("Звук тактической перезарядки")]
+    public AudioClip tacticalReloadAudio;
     private AudioSource audioSource;
 
 
@@ -104,7 +108,6 @@ public class PlayerWeaponSystem : MonoBehaviour
         if (isReloadBuffered == true)
         {
             StartCoroutine(ReloadCoroutine());
-            isReloadBuffered = false; //To do: можно снимать флаг прям в корутине чисто теоретически
         } 
     }
 
@@ -135,29 +138,47 @@ public class PlayerWeaponSystem : MonoBehaviour
 
     public void ReloadWeapon() => StartCoroutine(ReloadCoroutine());
     private IEnumerator ReloadCoroutine()
-    {   
-        //To do: Потом добавить остановку до окончания перезарядки
+    {
         if (currentAmmo >= magazineSize || isReloading == true)
         {
-            Debug.Log($"PlayerWeaponSystem: Бойцу {name} перезарядка невозможна. Магазин полный или уже идёт перезарядка.");
+            Debug.Log($"PlayerWeaponSystem: Боец {name} не может перезарядиться. Магазин полный или уже идет перезарядка.");
             yield break;
         }
 
         if (PauseManager.paused == true)
         {   
             isReloadBuffered = true;
-            Debug.Log($"PlayerWeaponSystem: Боец {name} не может перезарядиться в текущий момент, его действие закешировано.");
+            Debug.Log($"PlayerWeaponSystem: Боец {name} не может перезарядиться во время паузы, его действие закешировано.");
             yield break;
         }
-        else //To do: Сделать 2 вида перезарядки (полная/тактическая)
-        {
-        isReloading = true;
-        DropMagazine(); 
-        audioSource.PlayOneShot(reloadAudio);
-        yield return new WaitForSeconds(reloadTime);
-        currentAmmo = magazineSize;
-        isReloading = false;  
-        Debug.Log($"PlayerWeaponSystem: Боец {name} заменил магазин на новый. Текущий обьем магазина: {currentAmmo}/{magazineSize}");
+        else
+        {   
+            //To do: есть баг когда начинаешь перезарядку останавливаешь а звук не остонавливается что создает не большой звуковой баг
+            isReloadBuffered = false;
+            isReloading = true;
+            DropMagazine(); 
+            string reloadType = "";
+
+            if (currentAmmo > 0)
+            {
+                reloadType = "тактическую";
+                Debug.Log($"PlayerWeaponSystem: Боец {name} начал {reloadType} перезарядку. Текущий обьем магазина: {currentAmmo}/{magazineSize}");
+                //To do: Добавить анимацию тактической перезарядки (на персе + ux анимацию круговую)
+                audioSource.PlayOneShot(tacticalReloadAudio);
+                yield return new WaitForSeconds(tacticalReloadTime);
+            }
+            else
+            {
+                reloadType = "полную";
+                Debug.Log($"PlayerWeaponSystem: Боец {name} начал {reloadType} перезарядку. Текущий обьем магазина: {currentAmmo}/{magazineSize}");
+                //To do: Добавить анимацию полной перезарядки (на персе + ux анимацию круговую)
+                audioSource.PlayOneShot(fullReloadAudio);
+                yield return new WaitForSeconds(fullReloadTime);
+            }
+            
+            currentAmmo = magazineSize;
+            isReloading = false;
+            Debug.Log($"PlayerWeaponSystem: Боец {name} закончил {reloadType} перезарядку. Текущий обьем магазина: {currentAmmo}/{magazineSize}");
         }
     }
 
