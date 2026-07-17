@@ -11,64 +11,68 @@ public class EnemyWeaponSystem : MonoBehaviour
     */
 
     [Header("Настройки стрельбы:")]
-    [Tooltip("Кол-во выпускаемых пуль")]
-    public int bulletCount = 1; 
-    [Tooltip("Разброс пули (в градусах)")]
-    public float weaponSpread = 5f;
-
+    [Tooltip("Точка выстрела")]
+    [SerializeField] private Transform shotOrigin;
     [Tooltip("Максимальная дистанция выстрела")]
-    public float maxShotDistance = 10f;
+    [SerializeField] private float maxShotDistance = 10f;
+    [Tooltip("Разброс оружия")]
+    [SerializeField] private float weaponSpread = 5f;
+    [Tooltip("Кол-во выпускаемых пуль")]
+    [SerializeField] private int bulletCount = 1; 
+    [Tooltip("Задержка между выстрелами")]
+    [SerializeField] private float shotTime = 1.5f; 
     private EnemyVisionSystem enemyVisionSystem; // To do: Потом можно будет сделать просто 1 скрипт VisionSystem
-    private Vector2 weaponDirection;
+    private Vector2 directionToTarget;
     private LayerMask shotLayer;
     private RaycastHit2D weaponRaycast;
- 
-    [Tooltip("Задержка между выстрелами")]
-    public float shotTime = 1.5f; 
     private bool isShooting = false;
-    private Transform shotDir;
-
-    [Tooltip("Префаб вспышки от выстрела")]
-    public GameObject flashShotPrefab;
-    [Tooltip("Префаб выпускаемой пули")]
-    public GameObject bulletPrefab; 
-    [Tooltip("Префаб сбрасываемного боеприпаса")]
-    public GameObject dropAmmoPrefab;
-
+    
 
     [Header("Настройки перезарядки:")]
     [Tooltip("Размер магазина")]
-    public int magazineSize = 10;//To do: сделать приватным но добавить property для ссылки (также нейминг не особо)
-    private int currentAmmo; //To do: добавить публичный проперти для ссылки
- 
-    [Tooltip("Время полной перезарядки")] //To do: Есть идея сделать механику пули в патроннике типо магазин условно 30 +1 пуля в патроннике
-    public float fullReloadTime = 3f;
+    [SerializeField] private int magazineSize = 10;
+    private int ammoInMagazine;
+    [Tooltip("Время полной перезарядки")]
+    [SerializeField] private float fullReloadTime = 3f;
     [Tooltip("Время тактической перезарядки")]
-    public float tacticalReloadTime = 2.2f;//To do: потом более точный тайминг подобрать
+    [SerializeField] private float tacticalReloadTime = 2.2f;
     private bool isReloading = false;
+    public int maxAmmo => magazineSize;
+    public int currentAmmo => ammoInMagazine;
 
+
+    [Header("Настройки префабов:")]
+    [Tooltip("Префаб выпускаемой пули")]
+    [SerializeField] private GameObject bulletPrefab;
+    [Tooltip("Префаб вспышки от выстрела")]
+    [SerializeField] private GameObject flashShotPrefab;
+    [Tooltip("Префаб сбрасываемой гильзы")]
+    [SerializeField] private GameObject dropSpentCasingPrefab;
     [Tooltip("Префаб сбрасываемого магазина")]
-    public GameObject dropMagazinePrefab;
+    [SerializeField] private GameObject dropMagazinePrefab;
 
 
     [Header("Настройки звука:")]
     [Tooltip("Звук выстрела")]
-    public AudioClip shotAudio; 
+    [SerializeField] private AudioClip shotAudio;
     [Tooltip("Звук полной перезарядки")]
-    public AudioClip fullReloadAudio;
+    [SerializeField] private AudioClip fullReloadAudio;
     [Tooltip("Звук тактической перезарядки")]
-    public AudioClip tacticalReloadAudio;
+    [SerializeField] private AudioClip tacticalReloadAudio;
     private AudioSource audioSource;
 
 
 
     void Start()
     {   
+        if (shotOrigin == null)
+        {
+            shotOrigin = transform.Find("ShotOrigin");
+            if (shotOrigin == null) Debug.LogError($"PlayerWeaponSystem: {name}: объект 'ShotOrigin' не найден!");
+        }
         enemyVisionSystem = GetComponent<EnemyVisionSystem>();
         shotLayer = LayerMask.GetMask("Entity", "Wall");
-        shotDir = transform.Find("ShotDir");
-        if (shotDir == null) Debug.LogError($"EnemyWeaponSystem: {name}: объект 'ShotDir' не найден!");
-        currentAmmo = magazineSize;
+        ammoInMagazine = magazineSize + 1;
         audioSource = GetComponent<AudioSource>();
     }
 
@@ -77,23 +81,23 @@ public class EnemyWeaponSystem : MonoBehaviour
     {   
         if (PauseManager.paused == true) return;
 
-        if (enemyVisionSystem.nearestTarget != null)
+        if (enemyVisionSystem.target != null)
         {
-            weaponDirection = enemyVisionSystem.nearestTarget.position - transform.position;
-            weaponRaycast = Physics2D.Raycast(shotDir.position, weaponDirection, maxShotDistance, shotLayer);  //To do: потом выделение в гизмос сделать стоит
-            transform.up = -weaponDirection;
+            directionToTarget = enemyVisionSystem.target.position - transform.position;
+            weaponRaycast = Physics2D.Raycast(shotOrigin.position, directionToTarget, maxShotDistance, shotLayer);  //To do: потом выделение в гизмос сделать стоит
+            transform.up = -directionToTarget;
         }
         else weaponRaycast = default;
         
 
-        if (currentAmmo > 0)
+        if (ammoInMagazine > 0)
         {   
             if (isShooting == false && isReloading == false && weaponRaycast.collider != null && weaponRaycast.collider.CompareTag("Player"))
             {
                 StartCoroutine(ShotCoroutine());
             }
         }
-        else if (currentAmmo <= 0)
+        else if (ammoInMagazine <= 0)
         {
             if (isShooting == false && isReloading == false)
             {
@@ -106,71 +110,71 @@ public class EnemyWeaponSystem : MonoBehaviour
     private IEnumerator ShotCoroutine()
     {   
         isShooting = true;
-        currentAmmo--;
+        ammoInMagazine--;
 
         for (int i = 0; i < bulletCount; i++)
         {    
             float randomSpread = Random.Range(-weaponSpread/2, weaponSpread/2);
             Quaternion bulletRotation = transform.rotation * Quaternion.Euler(0, 0, randomSpread);
-            GameObject bullet = Instantiate(bulletPrefab, shotDir.position, bulletRotation);
+            GameObject bullet = Instantiate(bulletPrefab, shotOrigin.position, bulletRotation);
             bullet.GetComponent<EnemyBulletSystem>().BulletInitialization(bulletRotation * -Vector2.up, "Wall");
         }
 
-        GameObject flashShotObject = Instantiate(flashShotPrefab, shotDir.position, shotDir.rotation);
-        flashShotObject.transform.SetParent(shotDir);
+        GameObject flashShotObject = Instantiate(flashShotPrefab, shotOrigin.position, shotOrigin.rotation);
+        flashShotObject.transform.SetParent(shotOrigin);
         Destroy(flashShotObject, 0.1f);
 
         DropBullet();
         audioSource.PlayOneShot(shotAudio);
-        Debug.Log($"EnemyWeaponSystem: Противник {name} выстрелил {bulletCount} пуль. Текущий обьем магазина: {currentAmmo}/{magazineSize}.");
+        Debug.Log($"EnemyWeaponSystem: Противник {name} выстрелил {bulletCount} пуль. Текущий обьем магазина: {ammoInMagazine}/{magazineSize}.");
         yield return new WaitForSeconds(shotTime);
         isShooting = false;
     }
 
     private IEnumerator ReloadCoroutine()
     {   
-        if (currentAmmo >= magazineSize || isReloading == true)
+        if (ammoInMagazine >= magazineSize || isReloading == true)
         {
             Debug.Log($"EnemyWeaponSystem: Противнику {name} перезарядка невозможна. Магазин полный или уже идёт перезарядка.");
             yield break;
         }
 
-        //To do: Пока что сценарий тактической перезарядки не используется но в дальнейшем при добавлении State Machine будет использоваться
-        //To do: есть баг когда начинаешь перезарядку останавливаешь а звук не остонавливается что создает не большой звуковой баг
+        //To do: Чуть позже пофиксить баг с воспроизведением звука перезарядки во время паузы. Возможно Pause() + UnPause() могут помочь
         isReloading = true;
         DropMagazine();
         string reloadType = "";
 
-        if (currentAmmo > 0)
+        if (ammoInMagazine > 0)
         {
             reloadType = "тактическую";
-            Debug.Log($"EnemyWeaponSystem: Боец {name} начал {reloadType} перезарядку. Текущий обьем магазина: {currentAmmo}/{magazineSize}");
+            Debug.Log($"EnemyWeaponSystem: Боец {name} начал {reloadType} перезарядку. Текущий обьем магазина: {ammoInMagazine}/{magazineSize}");
             //To do: Добавить анимацию тактической перезарядки (на персе + ux анимацию круговую)
             audioSource.PlayOneShot(tacticalReloadAudio);
             yield return new WaitForSeconds(tacticalReloadTime);
+            ammoInMagazine = magazineSize + 1;
         }
         else
         {
             reloadType = "полную";
-            Debug.Log($"EnemyWeaponSystem: Боец {name} начал {reloadType} перезарядку. Текущий обьем магазина: {currentAmmo}/{magazineSize}");
+            Debug.Log($"EnemyWeaponSystem: Боец {name} начал {reloadType} перезарядку. Текущий обьем магазина: {ammoInMagazine}/{magazineSize}");
             //To do: Добавить анимацию полной перезарядки (на персе + ux анимацию круговую)
             audioSource.PlayOneShot(fullReloadAudio);
             yield return new WaitForSeconds(fullReloadTime);
+            ammoInMagazine = magazineSize;
         }
 
-        currentAmmo = magazineSize;
         isReloading = false;
-        Debug.Log($"EnemyWeaponSystem: Боец {name} закончил {reloadType} перезарядку. Текущий обьем магазина: {currentAmmo}/{magazineSize}");
+        Debug.Log($"EnemyWeaponSystem: Боец {name} закончил {reloadType} перезарядку. Текущий обьем магазина: {ammoInMagazine}/{magazineSize}");
     }
 
 
     private void DropBullet() 
     {
-        if (dropAmmoPrefab != null)
+        if (dropSpentCasingPrefab != null)
         {   
             Vector3 position = transform.position + Vector3.down * 1f;
             Quaternion randomRotation = Quaternion.Euler(0f, 0f, Random.Range(0f, 360f));
-            Instantiate(dropAmmoPrefab, position, randomRotation);
+            Instantiate(dropSpentCasingPrefab, position, randomRotation);
         }
     }
 

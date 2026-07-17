@@ -13,6 +13,7 @@ public class UXManager : MonoBehaviour
     - Глобальный флаг uxOpen блокирующий действия всех бойцов пока панель открыта
     - Проксирование команд игрока к системам бойца (перезарядка, очистка пути)
     - Позиционирование панели относительно бойца в реальном времени
+    To do: Сделать тотальный рефакторинг кода
     */
 
     [Header("Настройки:")]
@@ -60,6 +61,7 @@ public class UXManager : MonoBehaviour
         if (isUxOpen == false && isStopped == false && isHovered == false) return;
         transform.position = new Vector3(playerTransform.position.x, playerTransform.position.y, transform.position.z);
 
+        //To do: опять проблема UX закрывается и паузу убирает (похоже надо приходить к локальному и глобальному флагу isUxOpen)
         if (Mouse.current.leftButton.wasPressedThisFrame && isUxOpen == true && (IsPointerOverUI() == false || IsPointerOverWorldObject() == true))
         {
             CloseAllUX();
@@ -103,7 +105,7 @@ public class UXManager : MonoBehaviour
         //To do: При открытии панели она резко скачет до  нужного места что делает не много не приятно
         isHovered = true;
         statsIndicator.SetActive(true);
-        ammoText.text = $"{playerWeaponSystem.ammo}/{playerWeaponSystem.magazineSize} Ammo";//Test new code
+        ammoText.text = $"{playerWeaponSystem.currentAmmo}/{playerWeaponSystem.maxAmmo} Ammo";//Test new code
 
         //To do: Потом оптимизировать
         if (playerHealthSystem.health >= 85f)

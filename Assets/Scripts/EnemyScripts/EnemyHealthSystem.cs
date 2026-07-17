@@ -50,7 +50,7 @@ public class EnemyHealthSystem : MonoBehaviour
     {
         if (isDead == true) return;
 
-        if (enemyVisionSystem.nearestTarget == null)
+        if (enemyVisionSystem.target == null)
         {
             Vector2 directionToAttacker = attackerPosition - (Vector2)transform.position;
             transform.up = -directionToAttacker;

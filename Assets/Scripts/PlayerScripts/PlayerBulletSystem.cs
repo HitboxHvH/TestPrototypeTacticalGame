@@ -10,11 +10,11 @@ public class PlayerBulletSystem : MonoBehaviour
 
     [Header("Настройки пули:")]
     [Tooltip("Скорость пули")]
-    public float bulletSpeed = 5f; 
+    [SerializeField] private float bulletSpeed = 5f; 
     [Tooltip("Урон пули")]
-    public float bulletDamage = 35f;
-    [Tooltip("Время жизни пули (в секундах)")]
-    public float destroyTime = 2f;
+    [SerializeField] private float bulletDamage = 35f;
+    [Tooltip("Время жизни пули")]
+    [SerializeField] private float destroyTime = 2f;
     private bool isHit = false;
     private int indexWallLayer;
     private Rigidbody2D rb2D;

@@ -14,9 +14,9 @@ public class PlayerHealthSystem : MonoBehaviour
 
     private float maxHealth = 100f;
     private float currentHealth;
-    public float health => currentHealth;
+    public float health => currentHealth; //Rename +ставить проперти в конце блока
     private bool isDead = false;
-    public bool dead => isDead;
+    public bool dead => isDead; //To do: Есть предположение что не нужен проперти для флага isDead
 
 
     private Animator animator;
@@ -27,10 +27,10 @@ public class PlayerHealthSystem : MonoBehaviour
 
 
     [Header("Настройки звука:")]
-    [Tooltip("Звук потери HP")]
-    public AudioClip damageAudio; 
+    [Tooltip("Звук получения урона")]
+    [SerializeField] private AudioClip damageAudio; 
     [Tooltip("Звук смерти")]
-    public AudioClip deathAudio; 
+    [SerializeField] private AudioClip deathAudio; 
     private AudioSource audioSource;
 
 
@@ -56,7 +56,7 @@ public class PlayerHealthSystem : MonoBehaviour
     {
         if (isDead == true) return;
 
-        if (playerVisionSystem.nearestTarget == null)
+        if (playerVisionSystem.target == null)
         {
             Vector2 directionToAttacker = attackerPosition - (Vector2)transform.position;
             transform.up = -directionToAttacker;

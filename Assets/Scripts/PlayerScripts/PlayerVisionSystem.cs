@@ -15,17 +15,17 @@ public class PlayerVisionSystem : MonoBehaviour
 
     [Header("Настройки поля зрения:")]
     [Tooltip("Угол поля зрения (FOV)")]
-    public float fieldOfView = 90f;
+    [SerializeField] private float fieldOfView = 90f;
     [Tooltip("Радиус обнаружения")]
-    public float detectionRadius = 10f;
+    [SerializeField] private float detectionRadius = 10f;
     [Tooltip("Ближайщая цель")]
-    public Transform nearestTarget; //To do: Потом просто передавать в скрипт в идеал сделать приватной
+    [SerializeField] private Transform nearestTarget;
+    private Transform currentTarget;
     private LayerMask wallLayer;
+    public Transform target => nearestTarget;
 
 
-    private Transform currentTarget; //Test new code
-
-
+    
     void Start()
     {   
         //To do: Полностью переписать систему обзора
