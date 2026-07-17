@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using System.Collections;
 using UnityEngine;
 
@@ -9,13 +8,17 @@ public class PlayerWeaponSystem : MonoBehaviour
     Возможность настраивать разброс оружия, кол-во выпускаемых пуль
     выпуск использованных пуль и магазинов на пол 
     время перезарядки, задержки между выстрелами а также время реакции игрока на противника
+
+    To do:
+    Сделать потом максимальную дистанцию выстрела под каждый вид оружия, +сделать окно для того чтобы боец упел заметить цель а потом только выстрелить
+    (Позже на будующее) Сделать один класс оружия а после его наследовать и добавлять необходимый функционал
     */
 
     [Header("Настройки стрельбы:")]
     [Tooltip("Точка выстрела")]
-    [SerializeField] private Transform shotOrigin; //ShotOrigin не влияет на направление полета пули, но при этом shotDir как такогового не существует
+    [SerializeField] private Transform shotOrigin;
     [Tooltip("Максимальная дистанция выстрела")]
-    [SerializeField] private float maxShotDistance = 10f; //To do: Сделать потом окно чтобы боец мог заметить цель раньше а потом когда подошел на более подходящую дистанцию начал стрелять
+    [SerializeField] private float maxShotDistance = 8f; 
     [Tooltip("Разброс оружия")]
     [SerializeField] private float weaponSpread = 5f;
     [Tooltip("Кол-во выпускаемых пуль")]
