@@ -20,7 +20,7 @@ public class EnemyWeaponSystem : MonoBehaviour
     [Tooltip("Кол-во выпускаемых пуль")]
     [SerializeField] private int bulletCount = 1; 
     [Tooltip("Задержка между выстрелами")]
-    [SerializeField] private float shotTime = 1.5f; 
+    [SerializeField] private float shotTime = 0.8f; 
     private EnemyVisionSystem enemyVisionSystem; // To do: Потом можно будет сделать просто 1 скрипт VisionSystem
     private Vector2 directionToTarget;
     private LayerMask shotLayer;
