@@ -56,18 +56,19 @@ public class EnemyHealthSystem : MonoBehaviour
             transform.up = -directionToAttacker;
             Debug.Log($"EnemyHealthSystem: Противник {name} развернулся к атакующему бойцу.");
         }
+        
+        //To do: Пока временное решение проблемы BAL5 (#41)
+        currentHealth -= enterDamage;
+        audioSource.PlayOneShot(damageAudio);
+        //To do: Позже добавить эффект крови при попадании
 
-        if (currentHealth > 0 && enterDamage < currentHealth)
-        {
-            currentHealth -= enterDamage;
-            audioSource.PlayOneShot(damageAudio);
-            //To do: Позже добавить эффект крови при попадании
-            Debug.Log($"EnemyHealthSystem: Противнику: {name} нанесен: -{enterDamage}% здоровья. Текущий уровень здоровья: {currentHealth}%.");
-        }
-        else 
+        if (currentHealth <= 0)
         {
             DeathUpdate();
+            return;
         }
+
+        Debug.Log($"EnemyHealthSystem: Противнику: {name} нанесен: -{enterDamage}% здоровья. Текущий уровень здоровья: {currentHealth}%.");
     }
 
     void DeathUpdate() // Потом можно будет добавить метод нокдауна типо не умер но и не живой // To do: Потом обьеденить 2 аниматора в 1 для более понятного управления анимациями
