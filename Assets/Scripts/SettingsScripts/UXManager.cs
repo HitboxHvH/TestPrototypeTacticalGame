@@ -42,7 +42,8 @@ public class UXManager : MonoBehaviour
 
 
     void Start()
-    {       
+    {
+        //To do: Сделать так чтобы нельзя было нажимать на кнопки где уже нет возможности воспользоваться их функционалом
         if (isUxOpen == true) isUxOpen = false;
         playerHealthSystem = playerTransform.GetComponent<PlayerHealthSystem>();
         playerMovementController = playerTransform.GetComponent<PlayerMovementController>();
@@ -52,8 +53,8 @@ public class UXManager : MonoBehaviour
         stopIndicator = transform.Find("StopIndicator").gameObject;
         statsIndicator = transform.Find("StatsIndicator").gameObject;
         healthInfo = statsIndicator.transform.Find("HealthInfo").gameObject;
-        healtInfoImage = healthInfo.GetComponent<Image>(); //Test new code
-        healthInfoText = healthInfo.GetComponentInChildren<TextMeshProUGUI>();//Test
+        healtInfoImage = healthInfo.GetComponent<Image>();
+        healthInfoText = healthInfo.GetComponentInChildren<TextMeshProUGUI>();
         ammoText = statsIndicator.transform.Find("AmmoText").GetComponent<TextMeshProUGUI>();
         eventSystem = EventSystem.current;
         cam = Camera.main;

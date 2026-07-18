@@ -19,6 +19,12 @@ public class PlayerMovementController : MonoBehaviour
     To do: Сделать комбинацию клавиш для перебежки shift + drag(пути) по аналогии с ctrl + drag(поворота) из дор кикерса. Комбинация очень удачная должна быть удобной
     */
 
+    [Header("Настройки передвижения:")]
+    [Tooltip("Скорость передвижения")]
+    [SerializeField] private float moveSpeed = 1f; //Сделать 2 скорости 1 скорость ходьбы и скорость бега
+    private Rigidbody2D rb2D;
+
+
     [Header("Настройки планирования пути:")]
     [Tooltip("Минимальная дистанция для драга")]
     [SerializeField] private float minDragDistance = 0.1f;  
@@ -39,12 +45,6 @@ public class PlayerMovementController : MonoBehaviour
     private int currentPointIndex = 0;
     private LayerMask pathBlockLayer;
     private bool isPathSet = false;
-
-
-    [Header("Настройки передвижения:")]
-    [Tooltip("Скорость передвижения")]
-    [SerializeField] private float moveSpeed = 1f;
-    private Rigidbody2D rb2D;
 
 
     [Header("Настройки отображения:")]

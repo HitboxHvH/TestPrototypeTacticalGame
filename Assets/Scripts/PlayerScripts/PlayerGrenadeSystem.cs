@@ -15,9 +15,9 @@ public class PlayerGrenadeSystem : MonoBehaviour
 
     [Header("Настройки гранаты:")]
     [Tooltip("Скорость полета гранаты")]
-    public float flyingSpeed = 5f;
+    [SerializeField] private float flyingSpeed = 5f;
     [Tooltip("Задержка до взрыва")]
-    public float explosionDelay = 3f;
+    [SerializeField] private float explosionDelay = 3f;
     private float smallExplosionRadius = 1.5f;
     private float largeExplosionDamage = 100f;
     private float mediumExplosionRadius = 0f; //Test Потом значения подобрать (А также можно будет ренейм сделать в упор на опасность зоны чтобы не путать)
@@ -32,13 +32,13 @@ public class PlayerGrenadeSystem : MonoBehaviour
 
     [Header("Настройки отображения")]
     [Tooltip("Префаб эффекта взрыва")]
-    public GameObject explosionEffectPrefab;
+    [SerializeField] private GameObject explosionEffectPrefab;
     private SpriteRenderer spriteRenderer; //Test
 
 
     [Header("Настройки звука:")]
     [Tooltip("Звук взрыва")]
-    public AudioClip explosionAudio;
+    [SerializeField] private AudioClip explosionAudio;
     private AudioSource audioSource;
 
 
