@@ -30,6 +30,12 @@ public class PlayerGrenadeSystem : MonoBehaviour
     private Rigidbody2D rb2D;
 
 
+    //To do: Потом убрать временные переменные которые решают баг
+    private float startTime;        // когда создали гранату
+    private float hideDelay = 0.2f; // сколько скрывать
+    private bool hasStarted = false;// создана ли граната
+
+
     [Header("Настройки отображения")]
     [Tooltip("Префаб эффекта взрыва")]
     [SerializeField] private GameObject explosionEffectPrefab;
@@ -47,6 +53,8 @@ public class PlayerGrenadeSystem : MonoBehaviour
     {   
         //To do: Есть баг когда граната летит и нажимаем паузу она становится невидимой
         //To do: null гарды потом добавить
+        hasStarted = true;//Test code (Потом убрать как будет пофикшен баг)
+        startTime = Time.time;//Test code (Потом убрать как будет пофикшен баг)
         wallMask = LayerMask.GetMask("Wall");
         rb2D = GetComponent<Rigidbody2D>();
         spriteRenderer = GetComponent<SpriteRenderer>();//Test
@@ -72,11 +80,14 @@ public class PlayerGrenadeSystem : MonoBehaviour
 
     void Update()
     {   
-        //Test (плохой вариант но что есть)
-        //if (spriteRenderer != null)
-        if (spriteRenderer != null && isFlying == true)
+        // Если пауза и прошло меньше 0.2 секунды — скрываем (потом убрать как будет рефактор)
+        if (PauseManager.paused && hasStarted && Time.time - startTime < hideDelay)
         {
-            spriteRenderer.enabled = !PauseManager.paused;
+            spriteRenderer.enabled = false;
+        }
+        else
+        {
+            spriteRenderer.enabled = true; // иначе — показываем
         }
 
 
