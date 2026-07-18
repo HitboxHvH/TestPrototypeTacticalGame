@@ -25,9 +25,9 @@ public class UXManager : MonoBehaviour
     private PlayerWeaponSystem playerWeaponSystem;
     private PauseManager pauseManager;
     private GameObject stopIndicator;
-    private GameObject statsIndicator;//To do: Потом ренеймнуть на StatsPanel (Можно будет потом вызывать прям здесь в UX менеджере а не в скрипте игрока)
-    private GameObject healthInfo;//Test new code
-    private TextMeshProUGUI ammoText;//Test new code
+    private GameObject statsIndicator; //To do: Потом ренеймнуть на StatsPanel (Можно будет потом вызывать прям здесь в UX менеджере а не в скрипте игрока)
+    private GameObject healthInfo; //Test new code
+    private TextMeshProUGUI ammoText; //Test new code
     private EventSystem eventSystem;
     private Camera cam;
     private bool isStopped = false;

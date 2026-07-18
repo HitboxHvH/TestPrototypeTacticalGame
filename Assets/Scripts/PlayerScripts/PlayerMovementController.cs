@@ -107,7 +107,7 @@ public class PlayerMovementController : MonoBehaviour
         if (isLocalDragging == true)
         {
             if (isGlobalDragging == false && Vector2.Distance(mousePosition, leftClickPressPosition) > minDragDistance)
-            {   
+            {
                 isGlobalDragging = true;
                 pathPoints.Clear();
                 currentPointIndex = 0;
@@ -245,7 +245,6 @@ public class PlayerMovementController : MonoBehaviour
 
     void UpdateMovementAudioAndAnimation()
     {   
-        //To do: Сейчас при остановки анимации или звука и продолжении оно не продолжается с того места где было а запускает заново. А надо продолжать с того же места
         bool isMoving = isPathSet == true && rb2D.linearVelocity.magnitude > 0.1f && PauseManager.paused == false;
         legsAnimator.SetBool("IsWalking", isMoving);
 
