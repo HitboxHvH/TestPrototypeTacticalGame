@@ -19535,6 +19535,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PlayerGunner (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 5544819621241829263, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6382132604192041791, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
       propertyPath: m_Positions.Array.size
       value: 0
@@ -22962,6 +22966,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PlayerGunner (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 5544819621241829263, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6382132604192041791, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
       propertyPath: m_Positions.Array.size
       value: 0
@@ -23715,6 +23723,10 @@ PrefabInstance:
       propertyPath: tacticalReloadAudio
       value: 
       objectReference: {fileID: 8300000, guid: 56db1c940ec1a574b9f2d8058e005aa5, type: 3}
+    - target: {fileID: 2892558222905367344, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
+      propertyPath: m_Interpolate
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3034788345095428302, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
       propertyPath: uxPanel
       value: 
