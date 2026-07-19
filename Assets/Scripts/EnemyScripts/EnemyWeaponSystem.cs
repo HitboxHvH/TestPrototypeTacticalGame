@@ -65,15 +65,16 @@ public class EnemyWeaponSystem : MonoBehaviour
 
     void Start()
     {   
-        if (shotOrigin == null)
-        {
-            shotOrigin = transform.Find("ShotOrigin");
-            if (shotOrigin == null) Debug.LogError($"PlayerWeaponSystem: {name}: объект 'ShotOrigin' не найден!");
-        }
-        enemyVisionSystem = GetComponent<EnemyVisionSystem>();
+        if (shotOrigin == null) shotOrigin = transform.Find("ShotOrigin"); if (shotOrigin == null) Debug.LogError($"PlayerWeaponSystem: обьект {name} компонент 'ShotOrigin' не найден!");
+        enemyVisionSystem = GetComponent<EnemyVisionSystem>(); if (enemyVisionSystem == null) Debug.LogError($"EnemyWeaponSystem: обьект {name} компонент 'EnemyVisionSystem' не найден!");
         shotLayer = LayerMask.GetMask("Player", "Enemy", "Wall");
         ammoInMagazine = magazineSize + 1;
-        audioSource = GetComponent<AudioSource>();
+        //To do: Пока префабов сброшенных магазинов и пуль нету чуть позже добавлю
+        if (bulletPrefab == null) Debug.LogError($"PlayerWeaponSystem: обьект {name} префаб bulletPrefab не найден!");
+        if (flashShotPrefab == null) Debug.LogError($"PlayerWeaponSystem: обьект {name} префаб flashShotPrefab не найден!");
+        if (dropSpentCasingPrefab == null) Debug.LogError($"PlayerWeaponSystem: обьект {name} префаб dropSpentCasingPrefab не найден!");
+        if (dropMagazinePrefab == null) Debug.LogError($"PlayerWeaponSystem: обьект {name} префаб dropMagazinePrefab не найден!");
+        audioSource = GetComponent<AudioSource>(); if (audioSource == null) Debug.LogError($"EnemyWeaponSystem: обьект {name} компонент 'AudioSource' не найден!");
     }
 
 
@@ -110,25 +111,43 @@ public class EnemyWeaponSystem : MonoBehaviour
     private IEnumerator ShotCoroutine()
     {   
         isShooting = true;
-        ammoInMagazine--;
+        try
+        {
+            ammoInMagazine--;
+            for (int i = 0; i < bulletCount; i++)
+            {
+                /*To do: можно будет потом добавить расчет с учетом shotDir
+                (Сейчас просто оружие поворачивается на противника а потом стреляет это работае но это не мног не правильно)
+                */
+                float randomSpread = Random.Range(-weaponSpread/2, weaponSpread/2);
+                Quaternion bulletRotation = transform.rotation * Quaternion.Euler(0, 0, randomSpread);
+                
+                if (bulletPrefab != null)
+                {
+                    GameObject bullet = Instantiate(bulletPrefab, shotOrigin.position, bulletRotation);
+                    if (bullet.TryGetComponent<PlayerBulletSystem>(out var bulletSystem))
+                    {
+                        bulletSystem.BulletInitialization(bulletRotation * -Vector2.up, "Wall");
+                    }
+                }
+            }
 
-        for (int i = 0; i < bulletCount; i++)
-        {    
-            float randomSpread = Random.Range(-weaponSpread/2, weaponSpread/2);
-            Quaternion bulletRotation = transform.rotation * Quaternion.Euler(0, 0, randomSpread);
-            GameObject bullet = Instantiate(bulletPrefab, shotOrigin.position, bulletRotation);
-            bullet.GetComponent<EnemyBulletSystem>().BulletInitialization(bulletRotation * -Vector2.up, "Wall");
+            if (flashShotPrefab != null)
+            {
+                GameObject flashShotObject = Instantiate(flashShotPrefab, shotOrigin.position, shotOrigin.rotation);
+                flashShotObject.transform.SetParent(shotOrigin);
+                Destroy(flashShotObject, 0.1f);
+            }
+
+            DropBullet();
+            audioSource.PlayOneShot(shotAudio);
+            Debug.Log($"EnemyWeaponSystem: Противник {name} выстрелил {bulletCount} пуль. Текущий обьем магазина: {ammoInMagazine}/{magazineSize}.");
+            yield return new WaitForSeconds(shotTime);
         }
-
-        GameObject flashShotObject = Instantiate(flashShotPrefab, shotOrigin.position, shotOrigin.rotation);
-        flashShotObject.transform.SetParent(shotOrigin);
-        Destroy(flashShotObject, 0.1f);
-
-        DropBullet();
-        audioSource.PlayOneShot(shotAudio);
-        Debug.Log($"EnemyWeaponSystem: Противник {name} выстрелил {bulletCount} пуль. Текущий обьем магазина: {ammoInMagazine}/{magazineSize}.");
-        yield return new WaitForSeconds(shotTime);
-        isShooting = false;
+        finally
+        {
+            isShooting = false;
+        }
     }
 
     private IEnumerator ReloadCoroutine()
