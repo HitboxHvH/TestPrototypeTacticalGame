@@ -11,10 +11,11 @@ public class EnemyVisionSystem : MonoBehaviour
     [SerializeField] private float fieldOfView = 90f;
     [Tooltip("Радиус обнаружения")]
     [SerializeField] private float detectionRadius = 10f;
+    [Tooltip("Слой стены")]
+    [SerializeField] private LayerMask wallLayer;
     [Tooltip("Ближайщая цель")]
     [SerializeField] private Transform nearestTarget;
     private Transform currentTarget;
-    private LayerMask wallLayer;
     public Transform target => nearestTarget;
 
 
@@ -22,7 +23,9 @@ public class EnemyVisionSystem : MonoBehaviour
     void Start()
     {
         //To do: Полностью переписать систему обзора
-        wallLayer = LayerMask.GetMask("Wall");
+        //To do: Можно константу использовать для слоя (например, private const string WALL_LAYER_NAME = "Wall")
+        if (wallLayer == 0) wallLayer = LayerMask.GetMask("Wall");
+        if (wallLayer == 0) Debug.LogError($"EnemyVisionSystem: {name} обьект слой Wall не был найден.");
     }
     
 

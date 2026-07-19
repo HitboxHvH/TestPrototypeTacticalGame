@@ -24,7 +24,7 @@ public class TimerManager : MonoBehaviour
         if (timerText == null)
         {
             timerText = GetComponent<TextMeshProUGUI>();
-            if (timerText == null) Debug.Log($"TimerManager: компонент TextMeshProUGUI не найден!");
+            if (timerText == null) Debug.LogError($"TimerManager: компонент TextMeshProUGUI не найден!");
         }
     }
 
