@@ -70,13 +70,14 @@ public class PlayerWeaponSystem : MonoBehaviour
 
     void Start()
     {   
+        //To do: Потом добавить красный рейкаст который будет показывать что стрельба не возможна(сделать позже на 3 этапе пока не критично)
         if (shotOrigin == null)
         {
             shotOrigin = transform.Find("ShotOrigin");
             if (shotOrigin == null) Debug.LogError($"PlayerWeaponSystem: {name}: объект 'ShotOrigin' не найден!");
         }
         playerVisionSystem = GetComponent<PlayerVisionSystem>(); if (playerVisionSystem == null) Debug.LogError($"PlayerWeaponSystem: {name}: компонент 'PlayerVisionSystem' не найден!");
-        shotLayer = LayerMask.GetMask("Entity", "Wall");
+        shotLayer = LayerMask.GetMask("Player", "Enemy", "Wall");
         ammoInMagazine = magazineSize + 1;
         audioSource = GetComponent<AudioSource>(); if (audioSource == null) Debug.LogError($"PlayerWeaponSystem: {name}: компонент 'AudioSource' не найден!");
     }

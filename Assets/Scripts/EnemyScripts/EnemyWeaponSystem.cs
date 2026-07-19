@@ -71,7 +71,7 @@ public class EnemyWeaponSystem : MonoBehaviour
             if (shotOrigin == null) Debug.LogError($"PlayerWeaponSystem: {name}: объект 'ShotOrigin' не найден!");
         }
         enemyVisionSystem = GetComponent<EnemyVisionSystem>();
-        shotLayer = LayerMask.GetMask("Entity", "Wall");
+        shotLayer = LayerMask.GetMask("Player", "Enemy", "Wall");
         ammoInMagazine = magazineSize + 1;
         audioSource = GetComponent<AudioSource>();
     }

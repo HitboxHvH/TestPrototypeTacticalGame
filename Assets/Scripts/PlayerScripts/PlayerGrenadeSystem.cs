@@ -50,7 +50,8 @@ public class PlayerGrenadeSystem : MonoBehaviour
 
 
     public void GrenadeInitialization(Vector2 target, Collider2D ownerCollider)
-    {   
+    {      
+        //To do: Сделать нормальную физику гранат при столкновении
         //To do: Есть баг когда граната летит и нажимаем паузу она становится невидимой
         //To do: null гарды потом добавить
         hasStarted = true;//Test code (Потом убрать как будет пофикшен баг)

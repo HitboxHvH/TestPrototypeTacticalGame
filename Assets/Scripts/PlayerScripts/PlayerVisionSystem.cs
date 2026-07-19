@@ -19,7 +19,7 @@ public class PlayerVisionSystem : MonoBehaviour
     [Tooltip("Радиус обнаружения")]
     [SerializeField] private float detectionRadius = 10f;
     [Tooltip("Ближайщая цель")]
-    [SerializeField] private Transform nearestTarget;
+    [SerializeField] private Transform nearestTarget;//To do: Пока в инспекторе удобно смотреть но позже стоит сделать Private или же логами компенсировать недостающую инфу
     private Transform currentTarget;
     private LayerMask wallLayer;
     public Transform target => nearestTarget;
