@@ -143,8 +143,8 @@ public class PlayerMovementController : MonoBehaviour
                     }
                 }
                 else
-                {
-                    Debug.Log("PlayerMovementController: Курсор на стене, точка не добавлена.");
+                { 
+                    Debug.Log("PlayerMovementController: Курсор на стене, точка не добавлена."); 
                 }
             }
         }

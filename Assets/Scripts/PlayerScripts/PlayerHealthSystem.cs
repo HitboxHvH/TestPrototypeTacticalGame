@@ -56,7 +56,7 @@ public class PlayerHealthSystem : MonoBehaviour
     {
         if (isDead == true) return;
 
-        if (playerVisionSystem.target == null)
+        if (playerVisionSystem != null && playerVisionSystem.target == null)
         {
             Vector2 directionToAttacker = attackerPosition - (Vector2)transform.position;
             transform.up = -directionToAttacker;
