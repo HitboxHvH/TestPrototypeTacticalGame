@@ -14,9 +14,9 @@ public class PlayerHealthSystem : MonoBehaviour
 
     private float maxHealth = 100f;
     private float currentHealth;
-    public float health => currentHealth;
+    public float health => currentHealth; //Rename +ставить проперти в конце блока
     private bool isDead = false;
-    public bool dead => isDead;
+    public bool dead => isDead; //To do: Есть предположение что не нужен проперти для флага isDead
 
 
     private Animator animator;
@@ -27,10 +27,10 @@ public class PlayerHealthSystem : MonoBehaviour
 
 
     [Header("Настройки звука:")]
-    [Tooltip("Звук потери HP")]
-    public AudioClip damageAudio; 
+    [Tooltip("Звук получения урона")]
+    [SerializeField] private AudioClip damageAudio; 
     [Tooltip("Звук смерти")]
-    public AudioClip deathAudio; 
+    [SerializeField] private AudioClip deathAudio; 
     private AudioSource audioSource;
 
 
@@ -56,24 +56,25 @@ public class PlayerHealthSystem : MonoBehaviour
     {
         if (isDead == true) return;
 
-        if (playerVisionSystem.nearestTarget == null)
+        if (playerVisionSystem != null && playerVisionSystem.target == null)
         {
             Vector2 directionToAttacker = attackerPosition - (Vector2)transform.position;
             transform.up = -directionToAttacker;
             Debug.Log($"PlayerHealthSystem: Боец {name} развернулся к атакующему противнику.");
         }
 
-        if (currentHealth > 0 && enterDamage < currentHealth)
-        {
-            currentHealth -= enterDamage;
-            audioSource.PlayOneShot(damageAudio);
-            //To do: Позже добавить эффект крови при попадании
-            Debug.Log($"PlayerHealthSystem: Боец {name} нанесен: -{enterDamage}% здоровья. Текущий уровень здоровья: {currentHealth}%.");
-        }
-        else 
+        //To do: Пока временное решение проблемы BAL5 (#41)
+        currentHealth -= enterDamage;
+        audioSource.PlayOneShot(damageAudio);
+        //To do: Позже добавить эффект крови при попадании
+
+        if (currentHealth <= 0)
         {
             DeathUpdate();
+            return;
         }
+        
+        Debug.Log($"PlayerHealthSystem: Боец {name} нанесен: -{enterDamage}% здоровья. Текущий уровень здоровья: {currentHealth}%.");
     }
 
     void DeathUpdate() // Потом можно будет добавить метод нокдауна типо не умер но и не живой // To do: Потом обьеденить 2 аниматора в 1 для более понятного управления анимациями
@@ -92,6 +93,6 @@ public class PlayerHealthSystem : MonoBehaviour
         audioSource.PlayOneShot(deathAudio);
         foreach (Transform child in transform) child.gameObject.SetActive(false);
         animator.SetBool("IsDead", true);
-        Debug.Log($"PlayerHealthSystem: Боец {name} погиб. Скрипты {playerWeaponSystem},{playerVisionSystem},{playerMovementController} отключены.");
+        Debug.Log($"PlayerHealthSystem: Боец {name} погиб. Текущий уровень здоровья: {currentHealth}%. Скрипты {playerWeaponSystem},{playerVisionSystem},{playerMovementController} отключены.");
     }
 }

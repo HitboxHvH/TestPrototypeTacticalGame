@@ -15,9 +15,9 @@ public class PlayerGrenadeSystem : MonoBehaviour
 
     [Header("Настройки гранаты:")]
     [Tooltip("Скорость полета гранаты")]
-    public float flyingSpeed = 5f;
+    [SerializeField] private float flyingSpeed = 5f;
     [Tooltip("Задержка до взрыва")]
-    public float explosionDelay = 3f;
+    [SerializeField] private float explosionDelay = 3f;
     private float smallExplosionRadius = 1.5f;
     private float largeExplosionDamage = 100f;
     private float mediumExplosionRadius = 0f; //Test Потом значения подобрать (А также можно будет ренейм сделать в упор на опасность зоны чтобы не путать)
@@ -30,23 +30,32 @@ public class PlayerGrenadeSystem : MonoBehaviour
     private Rigidbody2D rb2D;
 
 
+    //To do: Потом убрать временные переменные которые решают баг
+    private float startTime;        // когда создали гранату
+    private float hideDelay = 0.2f; // сколько скрывать
+    private bool hasStarted = false;// создана ли граната
+
+
     [Header("Настройки отображения")]
     [Tooltip("Префаб эффекта взрыва")]
-    public GameObject explosionEffectPrefab;
+    [SerializeField] private GameObject explosionEffectPrefab;
     private SpriteRenderer spriteRenderer; //Test
 
 
     [Header("Настройки звука:")]
     [Tooltip("Звук взрыва")]
-    public AudioClip explosionAudio;
+    [SerializeField] private AudioClip explosionAudio;
     private AudioSource audioSource;
 
 
 
     public void GrenadeInitialization(Vector2 target, Collider2D ownerCollider)
-    {   
+    {      
+        //To do: Сделать нормальную физику гранат при столкновении
         //To do: Есть баг когда граната летит и нажимаем паузу она становится невидимой
         //To do: null гарды потом добавить
+        hasStarted = true;//Test code (Потом убрать как будет пофикшен баг)
+        startTime = Time.time;//Test code (Потом убрать как будет пофикшен баг)
         wallMask = LayerMask.GetMask("Wall");
         rb2D = GetComponent<Rigidbody2D>();
         spriteRenderer = GetComponent<SpriteRenderer>();//Test
@@ -72,11 +81,14 @@ public class PlayerGrenadeSystem : MonoBehaviour
 
     void Update()
     {   
-        //Test (плохой вариант но что есть)
-        //if (spriteRenderer != null)
-        if (spriteRenderer != null && isFlying == true)
+        // Если пауза и прошло меньше 0.2 секунды — скрываем (потом убрать как будет рефактор)
+        if (PauseManager.paused && hasStarted && Time.time - startTime < hideDelay)
         {
-            spriteRenderer.enabled = !PauseManager.paused;
+            spriteRenderer.enabled = false;
+        }
+        else
+        {
+            spriteRenderer.enabled = true; // иначе — показываем
         }
 
 

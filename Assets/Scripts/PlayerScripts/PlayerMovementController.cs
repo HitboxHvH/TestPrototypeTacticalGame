@@ -14,38 +14,42 @@ public class PlayerMovementController : MonoBehaviour
     - Визуальную обратную связь при наведении курсора
     - Анимацию и звук ходьбы в зависимости от состояния движения
     Планируется: продление пути из любой точки,
-    - Сделать механику построения пути через объект, который идет за мышью во время планирования (так можно будет избежать баг с некорректным исчезновением пути)
+    To do: Сделать механику построения пути через объект, который идет за мышью во время планирования (так можно будет избежать баг с некорректным исчезновением пути)
     To do: Потом сделать так чтобы во время движению по пути он останавливался и перезаряжался. Но если он будет в режиме перебежки он будет делать это на ходу.
     To do: Сделать комбинацию клавиш для перебежки shift + drag(пути) по аналогии с ctrl + drag(поворота) из дор кикерса. Комбинация очень удачная должна быть удобной
     */
 
     [Header("Настройки передвижения:")]
     [Tooltip("Скорость передвижения")]
-    public float moveSpeed = 1f;
+    [SerializeField] private float moveSpeed = 1f; //Сделать 2 скорости 1 скорость ходьбы и скорость бега
     private Rigidbody2D rb2D;
-    private List<Vector2> pathPoints = new List<Vector2>();
-    private int currentPointIndex = 0;
-    private bool isPathSet = false;
 
 
+    [Header("Настройки планирования пути:")]
+    [Tooltip("Минимальная дистанция для драга")]
+    [SerializeField] private float minDragDistance = 0.1f;  
+    [Tooltip("Минимальная дистанция от стены")]
+    [SerializeField] private float minWallDistance = 0.125f;
+    [Tooltip("Минимальная дистанция между точками")]
+    [SerializeField] private float minPointDistance = 0.05f;
     private Camera cam;
     private Vector2 mousePosition;
     private RaycastHit2D playerHit;
-    private LayerMask pathBlockLayer;
     private Vector2 leftClickPressPosition;
     private Vector2 rightClickPressPosition;
-    private float minPointDistance = 0.05f;
-    private float minWallDistance = 0.125f;
-    private float minDragDistance = 0.1f;
-    private static bool isGlobalDragging = false; 
     private bool isLocalDragging = false;
-    private static bool isGlobalRotating = false;
+    private static bool isGlobalDragging = false;
     private bool isLocalRotating = false;
+    private static bool isGlobalRotating = false;
+    private List<Vector2> pathPoints = new List<Vector2>();
+    private int currentPointIndex = 0;
+    private LayerMask pathBlockLayer;
+    private bool isPathSet = false;
 
 
     [Header("Настройки отображения:")]
     [Tooltip("UX панель")]
-    public GameObject uxPanel;
+    [SerializeField] private GameObject uxPanel;
     private UXManager uxManager;
     private SpriteRenderer indicatorSpriteRenderer;//To do: Можно добавить потом приписку Hover
     private LineRenderer bodyLineRenderer;
@@ -55,12 +59,12 @@ public class PlayerMovementController : MonoBehaviour
 
     [Header("Настройки звука:")]
     [Tooltip("Звук ходьбы")]
-    public AudioClip walkAudio;
+    [SerializeField] private AudioClip walkAudio;
     private AudioSource legsAudioSource;
 
 
 
-    void Start()
+    void Start() //To do: нулл гарды логи не много переписать
     {       
         //To do: Потом когда систему гранат вынесу отдельно надо сделать будет изменение пути из любой точки +когда добавляешь гранату на N точке чтобы боец подходя к ней останавливался и кидал гранату а потом как кинул продолжал путь
         if (isGlobalDragging == true) isGlobalDragging = false; //To do: Если потом будет механика спавна бойцов она может поломать логику
@@ -103,7 +107,7 @@ public class PlayerMovementController : MonoBehaviour
         if (isLocalDragging == true)
         {
             if (isGlobalDragging == false && Vector2.Distance(mousePosition, leftClickPressPosition) > minDragDistance)
-            {   
+            {
                 isGlobalDragging = true;
                 pathPoints.Clear();
                 currentPointIndex = 0;
@@ -139,8 +143,8 @@ public class PlayerMovementController : MonoBehaviour
                     }
                 }
                 else
-                {
-                    Debug.Log("PlayerMovementController: Курсор на стене, точка не добавлена.");
+                { 
+                    Debug.Log("PlayerMovementController: Курсор на стене, точка не добавлена."); 
                 }
             }
         }
@@ -240,7 +244,7 @@ public class PlayerMovementController : MonoBehaviour
     }
 
     void UpdateMovementAudioAndAnimation()
-    {
+    {   
         bool isMoving = isPathSet == true && rb2D.linearVelocity.magnitude > 0.1f && PauseManager.paused == false;
         legsAnimator.SetBool("IsWalking", isMoving);
 

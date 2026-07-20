@@ -1,5 +1,6 @@
 using UnityEngine.InputSystem;
 using UnityEngine;
+using UnityEditor.EditorTools;
 
 public class PlayerGrenadePlanning : MonoBehaviour
 {
@@ -12,10 +13,17 @@ public class PlayerGrenadePlanning : MonoBehaviour
     Планируется: передача цели и скорости в скрипт гранаты,
     логика полёта и физики гранаты
     */
+    
+    [Header("Настройки гранат:")]
+    [Tooltip("Максимальное кол-во гранат")]
+    [SerializeField] private int maxGrenades = 2;
+    private int currentGrenades;
+    public int grenades => currentGrenades;
+
 
     [Header("Настройки планирования:")]
     [Tooltip("Максимальная дистанция броска")]
-    public float maxThrowDistance = 10f;
+    [SerializeField] private float maxThrowDistance = 10f;
     private Vector2 throwTarget;
     private Camera cam;
     private Vector2 mousePosition;
@@ -32,13 +40,13 @@ public class PlayerGrenadePlanning : MonoBehaviour
 
     [Header("Визуальное отображение:")]
     [Tooltip("Префаб гранаты")]
-    public GameObject grenadePrefab;
+    [SerializeField] private GameObject grenadePrefab;
     private LineRenderer armorLineRenderer;
 
 
     [Header("Настройки звука:")]
     [Tooltip("Звук выдергивания чеки")] //To do: Потом в дальнейшем сделать возможность чеку обратно вставить
-    public AudioClip pinPullAudio;
+    [SerializeField] private AudioClip pinPullAudio;
     private AudioSource audioSource;
     
 
@@ -46,6 +54,7 @@ public class PlayerGrenadePlanning : MonoBehaviour
     void Start() //To do: Потом переписать скрипт
     {   
         if (isGlobalGrenadePlanning == true) isGlobalGrenadePlanning = false;
+        currentGrenades = maxGrenades;//Test new code
         cam = Camera.main;
         armorLineRenderer = transform.Find("Armor").GetComponent<LineRenderer>();
         audioSource = GetComponent<AudioSource>();
@@ -91,7 +100,13 @@ public class PlayerGrenadePlanning : MonoBehaviour
     }
 
     public void HandleGrenadeInput() //Rename (точка входа ее трогать не надо)
-    {
+    {   
+        if (currentGrenades <= 0)
+        {
+            Debug.Log("PlayerGrenadePlanning: Нет гранат!");
+            return;
+        }
+
         isLocalGrenagePlanning = true;
         grenadeInputReady = false;
         StartPlanning(transform.position);
@@ -108,6 +123,7 @@ public class PlayerGrenadePlanning : MonoBehaviour
 
     public void ThrowGrenade()
     {
+        currentGrenades --;//Test new code (Позже в логах кол-во гранат писать)
         isLocalGrenagePlanning = false;
         isGlobalGrenadePlanning = false;
         armorLineRenderer.positionCount = 0;
@@ -118,7 +134,7 @@ public class PlayerGrenadePlanning : MonoBehaviour
             GameObject grenade = Instantiate(grenadePrefab, spawnPos, Quaternion.identity);    
             audioSource.PlayOneShot(pinPullAudio); //To do: Надо сделать спавн гранаты позже звука + звук играет во время паузы
             grenade.GetComponent<PlayerGrenadeSystem>().GrenadeInitialization(throwTarget, GetComponent<Collider2D>());
-            Debug.Log($"PlayerGrenadePlanning: Боец {name} бросил гранату в {throwTarget}.");
+            Debug.Log($"PlayerGrenadePlanning: Боец {name} бросил гранату в {throwTarget}. Текущее кол-во гранат {currentGrenades}/{maxGrenades}.");
         }
     }
 

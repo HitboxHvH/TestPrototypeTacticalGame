@@ -15,21 +15,24 @@ public class PlayerVisionSystem : MonoBehaviour
 
     [Header("Настройки поля зрения:")]
     [Tooltip("Угол поля зрения (FOV)")]
-    public float fieldOfView = 90f;
+    [SerializeField] private float fieldOfView = 90f;
     [Tooltip("Радиус обнаружения")]
-    public float detectionRadius = 10f;
+    [SerializeField] private float detectionRadius = 10f;
+    [Tooltip("Слой стены")]
+    [SerializeField] private LayerMask wallLayer;
     [Tooltip("Ближайщая цель")]
-    public Transform nearestTarget; //To do: Потом просто передавать в скрипт в идеал сделать приватной
-    private LayerMask wallLayer;
+    [SerializeField] private Transform nearestTarget;//To do: Пока в инспекторе удобно смотреть но позже стоит сделать Private или же логами компенсировать недостающую инфу
+    private Transform currentTarget;
+    public Transform target => nearestTarget;
 
 
-    private Transform currentTarget; //Test new code
-
-
+    
     void Start()
     {   
         //To do: Полностью переписать систему обзора
-        wallLayer = LayerMask.GetMask("Wall");
+        //To do: Можно константу использовать для слоя (например, private const string WALL_LAYER_NAME = "Wall")
+        if (wallLayer == 0) wallLayer = LayerMask.GetMask("Wall");
+        if (wallLayer == 0) Debug.LogError($"PlayerVisionSystem: {name} обьект слой Wall не был найден.");
     }
     
 

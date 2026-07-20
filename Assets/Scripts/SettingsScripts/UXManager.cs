@@ -13,43 +13,49 @@ public class UXManager : MonoBehaviour
     - Глобальный флаг uxOpen блокирующий действия всех бойцов пока панель открыта
     - Проксирование команд игрока к системам бойца (перезарядка, очистка пути)
     - Позиционирование панели относительно бойца в реальном времени
+    To do: Сделать тотальный рефакторинг кода
     */
 
     [Header("Настройки:")]
     [Tooltip("Трансформ игрока")]
-    public Transform playerTransform;
-    private PlayerHealthSystem playerHealthSystem;//Test new code
+    [SerializeField] private Transform playerTransform;
+    private PlayerHealthSystem playerHealthSystem;
     private PlayerMovementController playerMovementController;
-    private PlayerGrenadePlanning playerGrenadePlanning;
     private PlayerWeaponSystem playerWeaponSystem;
+    private PlayerGrenadePlanning playerGrenadePlanning;
     private PauseManager pauseManager;
     private GameObject stopIndicator;
-    private GameObject statsIndicator;//To do: Потом ренеймнуть на StatsPanel (Можно будет потом вызывать прям здесь в UX менеджере а не в скрипте игрока)
-    private GameObject healthInfo;//Test new code
-    private TextMeshProUGUI ammoText;//Test new code
+    private GameObject statsIndicator;
+    private GameObject healthInfo;
+    private Image healtInfoImage;//test
+    private TextMeshProUGUI healthInfoText;//Test
+    private TextMeshProUGUI ammoText;
     private EventSystem eventSystem;
     private Camera cam;
     private bool isStopped = false;
-    public bool stopped => isStopped;
     private static bool isUxOpen = false;
-    public static bool uxOpen => isUxOpen;
     private bool isHovered = false;//To do: хз можно будет потом просто ссылаться на булевую переменную из PlayerMovementController
-    private bool wasPausedBeforeOpen = false; //Test new code (потом можно будет попробовать перенести ее в PauseManager)
+    private bool wasPausedBeforeOpen = false;
+    public bool stopped => isStopped;
+    public static bool uxOpen => isUxOpen;
 
 
 
     void Start()
-    {       
+    {
+        //To do: Сделать так чтобы нельзя было нажимать на кнопки где уже нет возможности воспользоваться их функционалом
         if (isUxOpen == true) isUxOpen = false;
-        playerHealthSystem = playerTransform.GetComponent<PlayerHealthSystem>();//Test new code
+        playerHealthSystem = playerTransform.GetComponent<PlayerHealthSystem>();
         playerMovementController = playerTransform.GetComponent<PlayerMovementController>();
-        playerGrenadePlanning = playerTransform.GetComponent<PlayerGrenadePlanning>();
         playerWeaponSystem = playerTransform.GetComponent<PlayerWeaponSystem>();
+        playerGrenadePlanning = playerTransform.GetComponent<PlayerGrenadePlanning>();
         pauseManager = FindFirstObjectByType<PauseManager>();
         stopIndicator = transform.Find("StopIndicator").gameObject;
-        statsIndicator = transform.Find("StatsIndicator").gameObject;//Test new code
-        healthInfo = statsIndicator.transform.Find("HealthInfo").gameObject;//Test new code///
-        ammoText = statsIndicator.transform.Find("AmmoText").GetComponent<TextMeshProUGUI>();//Test new code
+        statsIndicator = transform.Find("StatsIndicator").gameObject;
+        healthInfo = statsIndicator.transform.Find("HealthInfo").gameObject;
+        healtInfoImage = healthInfo.GetComponent<Image>();
+        healthInfoText = healthInfo.GetComponentInChildren<TextMeshProUGUI>();
+        ammoText = statsIndicator.transform.Find("AmmoText").GetComponent<TextMeshProUGUI>();
         eventSystem = EventSystem.current;
         cam = Camera.main;
     }
@@ -60,6 +66,7 @@ public class UXManager : MonoBehaviour
         if (isUxOpen == false && isStopped == false && isHovered == false) return;
         transform.position = new Vector3(playerTransform.position.x, playerTransform.position.y, transform.position.z);
 
+        //To do: опять проблема UX закрывается и паузу убирает (похоже надо приходить к локальному и глобальному флагу isUxOpen)
         if (Mouse.current.leftButton.wasPressedThisFrame && isUxOpen == true && (IsPointerOverUI() == false || IsPointerOverWorldObject() == true))
         {
             CloseAllUX();
@@ -100,9 +107,10 @@ public class UXManager : MonoBehaviour
 
     public void OpenStatsIndicator()//Доработать потом
     {   
+        //To do: При открытии панели она резко скачет до  нужного места что делает не много не приятно
         isHovered = true;
         statsIndicator.SetActive(true);
-        ammoText.text = $"{playerWeaponSystem.ammo}/{playerWeaponSystem.magazineSize} Ammo";//Test new code
+        ammoText.text = $"{playerWeaponSystem.currentAmmo}/{playerWeaponSystem.maxAmmo} Ammo";//Test new code
 
         //To do: Потом оптимизировать
         if (playerHealthSystem.health >= 85f)
@@ -112,14 +120,14 @@ public class UXManager : MonoBehaviour
         else if (playerHealthSystem.health >= 60f && playerHealthSystem.health < 85f)
         {
             healthInfo.SetActive(true);
-            healthInfo.GetComponent<Image>().color = new Color(1f, 0.5f, 0f);
-            healthInfo.GetComponentInChildren<TextMeshProUGUI>().color = new Color(0.5f, 0.2f, 0f);
+            healtInfoImage.color = new Color(1f, 0.5f, 0f);
+            healthInfoText.color = new Color(0.5f, 0.2f, 0f);
         }
         else
         {
             healthInfo.SetActive(true);
-            healthInfo.GetComponent<Image>().color = Color.red;
-            healthInfo.GetComponentInChildren<TextMeshProUGUI>().color = new Color(0.4f, 0f, 0f);
+            healtInfoImage.color = Color.red;
+            healthInfoText.color = new Color(0.4f, 0f, 0f);
             //Здесь уже красный должен быть
         }
     }

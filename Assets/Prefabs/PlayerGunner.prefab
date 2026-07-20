@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3563996303881783117}
   m_Layer: 6
-  m_Name: ShotDir
+  m_Name: ShotOrigin
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -24,8 +24,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7058521723330942}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.0075, y: -0.27, z: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.045, y: -0.23, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -174,12 +174,10 @@ LineRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Positions:
-  - {x: 0, y: 0, z: 0}
-  - {x: 0, y: 0, z: 1}
+  m_Positions: []
   m_Parameters:
     serializedVersion: 3
-    widthMultiplier: 1
+    widthMultiplier: 0.05
     widthCurve:
       serializedVersion: 2
       m_Curve:
@@ -197,8 +195,8 @@ LineRenderer:
       m_RotationOrder: 4
     colorGradient:
       serializedVersion: 2
-      key0: {r: 1, g: 1, b: 1, a: 1}
-      key1: {r: 1, g: 1, b: 1, a: 1}
+      key0: {r: 1, g: 0, b: 0, a: 1}
+      key1: {r: 1, g: 0, b: 0, a: 1}
       key2: {r: 0, g: 0, b: 0, a: 0}
       key3: {r: 0, g: 0, b: 0, a: 0}
       key4: {r: 0, g: 0, b: 0, a: 0}
@@ -222,7 +220,7 @@ LineRenderer:
       atime6: 0
       atime7: 0
       m_Mode: 0
-      m_ColorSpace: -1
+      m_ColorSpace: 0
       m_NumColorKeys: 2
       m_NumAlphaKeys: 2
     numCornerVertices: 0
@@ -506,6 +504,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 427f5fab46d75134dac53ba334b30561, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TestPlayerController
+  minDragDistance: 0.1
+  minWallDistance: 0.125
+  minPointDistance: 0.05
   moveSpeed: 1
   uxPanel: {fileID: 0}
   walkAudio: {fileID: 8300000, guid: 0739351ae01f2fb4a8a24341475a111a, type: 3}
@@ -536,7 +537,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 60fb7c70510e7c544818019386e96615, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealthSystem
-  currentHealth: 100
   damageAudio: {fileID: 8300000, guid: 7d0e8c8adc8d26c469a9b26b4e61e6ae, type: 3}
   deathAudio: {fileID: 8300000, guid: acdcc43739fd04a4e821aabb188213f9, type: 3}
 --- !u!114 &1336297773218847944
@@ -551,18 +551,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3940e1f0c452a914f998b0b239235b8a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerWeaponSystemTest
-  bulletCount: 1
-  weaponSpread: 7
+  shotOrigin: {fileID: 3563996303881783117}
   maxShotDistance: 10
+  weaponSpread: 7
+  bulletCount: 1
   shotTime: 0.5
-  flashShotPrefab: {fileID: 6153963953017786377, guid: 3513f3eac377f2847880c3ad0aaa214c, type: 3}
-  bulletPrefab: {fileID: 5368483843708479877, guid: e1ee15246cbd0b6429889b161511836d, type: 3}
-  dropAmmoPrefab: {fileID: 0}
   magazineSize: 12
-  reloadTime: 3
+  fullReloadTime: 3
+  tacticalReloadTime: 2.2
+  bulletPrefab: {fileID: 5368483843708479877, guid: e1ee15246cbd0b6429889b161511836d, type: 3}
+  flashShotPrefab: {fileID: 6153963953017786377, guid: 3513f3eac377f2847880c3ad0aaa214c, type: 3}
+  dropSpentCasingPrefab: {fileID: 0}
   dropMagazinePrefab: {fileID: 0}
   shotAudio: {fileID: 8300000, guid: bac9243fbe5f5bc4a8a895dcd3d80182, type: 3}
-  reloadAudio: {fileID: 8300000, guid: 1084b65f1862b0f44a8cbdb2b6c007fd, type: 3}
+  fullReloadAudio: {fileID: 8300000, guid: 1084b65f1862b0f44a8cbdb2b6c007fd, type: 3}
+  tacticalReloadAudio: {fileID: 8300000, guid: 56db1c940ec1a574b9f2d8058e005aa5, type: 3}
 --- !u!114 &9002614883442470770
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -660,7 +663,7 @@ AudioSource:
   m_GameObject: {fileID: 5544819621241829263}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: -8247326510287934348, guid: 02a5a4c49110e22489d79cc776f5e73d, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
@@ -1249,13 +1252,13 @@ AudioSource:
   m_GameObject: {fileID: 9122049865612650992}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: -8247326510287934348, guid: 02a5a4c49110e22489d79cc776f5e73d, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
-  Loop: 0
+  Loop: 1
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0

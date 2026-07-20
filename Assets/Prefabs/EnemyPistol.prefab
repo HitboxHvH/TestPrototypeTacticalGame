@@ -102,7 +102,7 @@ AudioSource:
   m_GameObject: {fileID: 2640900804480341592}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: -8247326510287934348, guid: 02a5a4c49110e22489d79cc776f5e73d, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
@@ -222,7 +222,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2985875989655973502}
   m_Layer: 6
-  m_Name: ShotDir
+  m_Name: ShotOrigin
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -276,7 +276,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4459480909196423263}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0.62523097, w: 0.7804398}
+  m_LocalRotation: {x: 0, y: 0, z: -0.625229, w: 0.7804414}
   m_LocalPosition: {x: 6.64, y: 1.3, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -383,7 +383,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c8be298c25f5502488e340643fcd3437, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealthSystem
-  currentHealth: 100
   damageAudio: {fileID: 8300000, guid: 7d0e8c8adc8d26c469a9b26b4e61e6ae, type: 3}
   deathAudio: {fileID: 8300000, guid: acdcc43739fd04a4e821aabb188213f9, type: 3}
 --- !u!114 &1740893296905005934
@@ -398,18 +397,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da736ba5836f1db45b77bca318819544, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyWeaponSystem
-  bulletCount: 1
-  weaponSpread: 7
+  shotOrigin: {fileID: 0}
   maxShotDistance: 10
+  weaponSpread: 7
+  bulletCount: 1
   shotTime: 1.5
-  flashShotPrefab: {fileID: 6153963953017786377, guid: 3513f3eac377f2847880c3ad0aaa214c, type: 3}
-  bulletPrefab: {fileID: 5368483843708479877, guid: 48e3fd8937d36b74d9c23efe8198e6d7, type: 3}
-  dropAmmoPrefab: {fileID: 0}
   magazineSize: 10
-  reloadTime: 3
+  fullReloadTime: 3
+  tacticalReloadTime: 2.2
+  bulletPrefab: {fileID: 5368483843708479877, guid: 48e3fd8937d36b74d9c23efe8198e6d7, type: 3}
+  flashShotPrefab: {fileID: 6153963953017786377, guid: 3513f3eac377f2847880c3ad0aaa214c, type: 3}
+  dropSpentCasingPrefab: {fileID: 0}
   dropMagazinePrefab: {fileID: 0}
   shotAudio: {fileID: 8300000, guid: bac9243fbe5f5bc4a8a895dcd3d80182, type: 3}
-  reloadAudio: {fileID: 8300000, guid: 1084b65f1862b0f44a8cbdb2b6c007fd, type: 3}
+  fullReloadAudio: {fileID: 8300000, guid: 1084b65f1862b0f44a8cbdb2b6c007fd, type: 3}
+  tacticalReloadAudio: {fileID: 8300000, guid: 56db1c940ec1a574b9f2d8058e005aa5, type: 3}
 --- !u!58 &6506721456215623369
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -482,7 +484,7 @@ AudioSource:
   m_GameObject: {fileID: 4459480909196423263}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: -8247326510287934348, guid: 02a5a4c49110e22489d79cc776f5e73d, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 1

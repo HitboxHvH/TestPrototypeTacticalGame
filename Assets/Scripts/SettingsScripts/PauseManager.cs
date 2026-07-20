@@ -14,9 +14,9 @@ public class PauseManager : MonoBehaviour
 
     [Header("Настройки визуала:")]
     [Tooltip("Спрайт без паузы")]
-    public Sprite unpausedSprite;
+    [SerializeField] private Sprite unPausedSprite;
     [Tooltip("Спрайт при паузе")]
-    public Sprite pausedSprite;
+    [SerializeField] private Sprite pausedSprite;
     private Image image;
     private static bool isPaused = false;
     public static bool paused => isPaused;
@@ -78,7 +78,7 @@ public class PauseManager : MonoBehaviour
             isPaused = false;
             Time.timeScale = 1f;
             if (UXManager.uxOpen == true) UXManager.CloseAllUX();
-            image.sprite = unpausedSprite;
+            image.sprite = unPausedSprite;
             Debug.Log($"PauseManager: Игра продолжается. TimeScale: {Time.timeScale}. Image Sprite: {image.sprite}.");
         }
         else

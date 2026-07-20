@@ -25,11 +25,14 @@ public class PlayerArmorPlateSystem : MonoBehaviour
     void Start()
     {   
         playerHealthSystem = GetComponentInParent<PlayerHealthSystem>();
+        if (playerHealthSystem == null) Debug.LogError($"PlayerArmorPlateSystem: {name} — компонент PlayerHealthSystem не найден на родителе!");
         currentDurability = maxDurability;
     }
 
     public void ApplyArmorDamage(float enterDamage, Vector2 attackerPosition)
-    {
+    {   
+        if (playerHealthSystem == null) return;
+
         // Если броня сломана — пропускаем
         if (currentDurability <= 0)
         {
