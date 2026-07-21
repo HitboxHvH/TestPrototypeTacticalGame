@@ -18,6 +18,8 @@ public class PlayerVisionSystem : MonoBehaviour
     [SerializeField] private float fieldOfView = 90f;
     [Tooltip("Радиус обнаружения")]
     [SerializeField] private float detectionRadius = 10f;
+    [Tooltip("Дистанция для перевода огня")] //Test new code (временное тестовое решение потом переработать)
+    [SerializeField] private float distanceRotateFire = 1f; //Test new code
     [Tooltip("Слой стены")]
     [SerializeField] private LayerMask wallLayer;
     [Tooltip("Ближайщая цель")]
@@ -36,18 +38,58 @@ public class PlayerVisionSystem : MonoBehaviour
     }
     
 
-    void Update()
+    //void Update() //Old Update
+    //{   
+    //    if (PauseManager.paused == true) return;
+    //
+    //    if (currentTarget != null && IsTargetValid(currentTarget))
+    //    {
+    //        nearestTarget = currentTarget;
+    //        return;
+    //    }
+    //
+    //    // Ищем новую цель
+    //    currentTarget = FindNewTarget();
+    //    nearestTarget = currentTarget;
+    //}
+
+    void Update() //Test new code (new Update)
     {   
         if (PauseManager.paused == true) return;
 
-        if (currentTarget != null && IsTargetValid(currentTarget))
+        // Находим ближайшую цель в поле зрения
+        Transform bestTarget = FindNewTarget();
+
+        // Если есть ближайшая цель
+        if (bestTarget != null)
         {
-            nearestTarget = currentTarget;
-            return;
+            float distanceToBest = Vector2.Distance(transform.position, bestTarget.position);
+
+            // Если дистанция до ближайшей цели МЕНЬШЕ или РАВНА distanceRotateFire
+            // ИЛИ если текущей цели нет
+            // ИЛИ текущая цель невалидна
+            if (distanceToBest <= distanceRotateFire || currentTarget == null || !IsTargetValid(currentTarget))
+            {
+                currentTarget = bestTarget;
+            }
+            // Если текущая цель есть и она валидна
+            else
+            {
+                float distanceToCurrent = Vector2.Distance(transform.position, currentTarget.position);
+
+                // Если ближайшая цель БЛИЖЕ текущей - переключаемся
+                if (distanceToBest < distanceToCurrent)
+                {
+                    currentTarget = bestTarget;
+                }
+            }
+        }
+        // Если целей в поле зрения нет
+        else if (currentTarget != null && !IsTargetValid(currentTarget))
+        {
+            currentTarget = null;
         }
 
-        // Ищем новую цель
-        currentTarget = FindNewTarget();
         nearestTarget = currentTarget;
     }
 
