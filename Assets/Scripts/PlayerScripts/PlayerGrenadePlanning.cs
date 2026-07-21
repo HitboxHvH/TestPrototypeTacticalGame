@@ -17,13 +17,15 @@ public class PlayerGrenadePlanning : MonoBehaviour
     [Tooltip("Максимальное кол-во гранат")]
     [SerializeField] private int maxGrenades = 2;
     private int currentGrenades;
-    public int grenades => currentGrenades;
+    public int grenades => currentGrenades; //To do: потом ренеймнуть переменные
+    public int grenadesMax => maxGrenades; //Test new code (Потом ренеймнуть)
 
 
     [Header("Настройки планирования:")]
     [Tooltip("Максимальная дистанция броска")]
     [SerializeField] private float maxThrowDistance = 10f;
     private Vector2 throwTarget;
+    //To do: Если будет 1 рейкаст скрипт то тогда не придется высчитывать все эти лишние вычисления
     private Camera cam;
     private Vector2 mousePosition;
     private bool grenadeInputReady = false; //To do: это был костыль для защиты от бага (если убрать этот флаг то граната будет моментально кидаться)
