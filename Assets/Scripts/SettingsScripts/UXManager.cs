@@ -116,8 +116,8 @@ public class UXManager : MonoBehaviour
         //To do: При открытии панели она резко скачет до  нужного места что делает не много не приятно
         isHovered = true;
         statsIndicator.SetActive(true);
-        ammoText.text = $"{playerWeaponSystem.currentAmmo}/{playerWeaponSystem.maxAmmo} Ammo";//Test new code
-        grenadeText.text = $"{playerGrenadePlanning.grenades}/{playerGrenadePlanning.grenadesMax} Grenade"; //Test new code
+        ammoText.text = $"{playerWeaponSystem.currentAmmo}/{playerWeaponSystem.maxAmmo}";//Test new code
+        grenadeText.text = $"{playerGrenadePlanning.grenades}"; //Test new code
         nameText.text = $"{playerTransform.name}";
 
         //To do: Потом оптимизировать
