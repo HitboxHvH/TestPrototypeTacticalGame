@@ -63,6 +63,7 @@ public class PlayerGrenadePlanning : MonoBehaviour
     {   
         if (isLocalGrenagePlanning == true)
         {   
+            //To do: Есть баг когда трассер не успевает за бойцом это решится только после тотальной переработки системы гранат сейчас можно временный баг фикс сделать
             //To do: есть визуальный баг когда во время входа в режим планирования лайн рендер на 0 кординаты x,y ставит на 1 секунду
             mousePosition = cam.ScreenToWorldPoint(Mouse.current.position.ReadValue());
 

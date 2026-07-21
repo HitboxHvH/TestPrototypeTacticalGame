@@ -34,6 +34,7 @@ public class PlayerMovementController : MonoBehaviour
     [SerializeField] private float minPointDistance = 0.05f;
     private Camera cam;
     private Vector2 mousePosition;
+    //Add layer mask
     private RaycastHit2D playerHit;
     private Vector2 leftClickPressPosition;
     private Vector2 rightClickPressPosition;
@@ -85,7 +86,7 @@ public class PlayerMovementController : MonoBehaviour
     void Update()
     {
         if (PlayerGrenadePlanning.grenadePlanning == false) mousePosition = cam.ScreenToWorldPoint(Mouse.current.position.ReadValue()); //Test new code
-        if (UXManager.uxOpen == false) playerHit = Physics2D.Raycast(mousePosition, Vector2.zero);
+        if (UXManager.uxOpen == false) playerHit = Physics2D.Raycast(mousePosition, Vector2.zero); //To do: добавить маску Player для фикса C13 (#24)
         else if (UXManager.uxOpen == true && playerHit != default) playerHit = default;
     
         HandleLeftClick();

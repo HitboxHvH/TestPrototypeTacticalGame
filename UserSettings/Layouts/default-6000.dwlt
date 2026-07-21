@@ -19,7 +19,7 @@ MonoBehaviour:
     width: 1536
     height: 780.8
   m_ShowMode: 4
-  m_Title: Scene
+  m_Title: Project
   m_RootView: {fileID: 2}
   m_MinSize: {x: 875, y: 338}
   m_MaxSize: {x: 10000, y: 10000}
@@ -751,7 +751,7 @@ MonoBehaviour:
       m_LastClickedID:
         m_Data: 0
       m_ExpandedIDs:
-      - m_Data: -1368
+      - m_Data: -1360
       m_RenameOverlay:
         m_UserAcceptedRename: 0
         m_Name: 
@@ -1414,9 +1414,9 @@ MonoBehaviour:
   m_AudioPlay: 0
   m_DebugDrawModesUseInteractiveLightBakingData: 0
   m_Position:
-    m_Target: {x: -1.809349, y: 0.019357199, z: -0.015876407}
+    m_Target: {x: -0.17295265, y: -0.23724332, z: -0.027446197}
     speed: 2
-    m_Value: {x: -1.809349, y: 0.019357199, z: -0.015876407}
+    m_Value: {x: -0.17295265, y: -0.23724332, z: -0.027446197}
   m_RenderMode: 0
   m_CameraMode:
     drawMode: 0
@@ -1466,9 +1466,9 @@ MonoBehaviour:
     speed: 2
     m_Value: {x: 0, y: 0, z: 0, w: 1}
   m_Size:
-    m_Target: 3.8277795
+    m_Target: 4.9847646
     speed: 2
-    m_Value: 3.8277795
+    m_Value: 4.9847646
   m_Ortho:
     m_Target: 1
     speed: 2
@@ -2430,8 +2430,8 @@ MonoBehaviour:
     m_DynamicPanelBehavior: 0
   m_ShowAlpha: 0
   m_MipLevel: 0
-  m_Zoom: 1
+  m_Zoom: -0.06749999
   m_ScrollPosition: {x: -2.1600037, y: 0}
   m_SelectedObject: {fileID: 0}
-  m_SelectedSpriteRectGUID: 00000000000000000000000000000000
+  m_SelectedSpriteRectGUID: 5e97eb03825dee720800000000000000
   m_LastUsedModuleTypeName: UnityEditor.U2D.Sprites.SpriteFrameModule

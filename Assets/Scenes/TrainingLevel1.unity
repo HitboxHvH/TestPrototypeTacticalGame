@@ -9313,6 +9313,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1336297773218847944, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
+      propertyPath: maxShotDistance
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 3034788345095428302, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
       propertyPath: uxPanel
       value: 
@@ -10233,11 +10237,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 275623595}
   m_CullTransparentMesh: 1
---- !u!4 &287050102 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 2985875989655973502, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
-  m_PrefabInstance: {fileID: 2119246969749674846}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &312628000
 GameObject:
   m_ObjectHideFlags: 0
@@ -11054,11 +11053,6 @@ Transform:
   - {fileID: 959437909}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!4 &410461952 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 2985875989655973502, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
-  m_PrefabInstance: {fileID: 2348604507549961342}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &412872753
 GameObject:
   m_ObjectHideFlags: 0
@@ -12573,6 +12567,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1336297773218847944, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
+      propertyPath: maxShotDistance
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 3034788345095428302, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
       propertyPath: uxPanel
       value: 
@@ -20191,11 +20189,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1473742914}
   m_CullTransparentMesh: 1
---- !u!4 &1480242086 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 2985875989655973502, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
-  m_PrefabInstance: {fileID: 5123832242203858567}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1522498451
 GameObject:
   m_ObjectHideFlags: 0
@@ -22382,11 +22375,6 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
---- !u!4 &1883838085 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 2985875989655973502, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
-  m_PrefabInstance: {fileID: 5743736918863786632}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1888965230
 GameObject:
   m_ObjectHideFlags: 0
@@ -23339,25 +23327,9 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 2640900804480341592, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
-      propertyPath: m_Layer
-      value: 9
-      objectReference: {fileID: 0}
-    - target: {fileID: 3122962421797414164, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
-      propertyPath: wallLayer.m_Bits
-      value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 4366934831972849276, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
-      propertyPath: m_Layer
-      value: 9
-      objectReference: {fileID: 0}
     - target: {fileID: 4459480909196423263, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
       propertyPath: m_Name
       value: EnemyPistol (4)
-      objectReference: {fileID: 0}
-    - target: {fileID: 4459480909196423263, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
-      propertyPath: m_Layer
-      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 6407867842017934101, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -23412,25 +23384,9 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 2640900804480341592, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
-      propertyPath: m_Layer
-      value: 9
-      objectReference: {fileID: 0}
-    - target: {fileID: 3122962421797414164, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
-      propertyPath: wallLayer.m_Bits
-      value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 4366934831972849276, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
-      propertyPath: m_Layer
-      value: 9
-      objectReference: {fileID: 0}
     - target: {fileID: 4459480909196423263, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
       propertyPath: m_Name
       value: EnemyPistol (11)
-      objectReference: {fileID: 0}
-    - target: {fileID: 4459480909196423263, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
-      propertyPath: m_Layer
-      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 6407867842017934101, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -23485,29 +23441,9 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1740893296905005934, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
-      propertyPath: shotOrigin
-      value: 
-      objectReference: {fileID: 287050102}
-    - target: {fileID: 2640900804480341592, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
-      propertyPath: m_Layer
-      value: 9
-      objectReference: {fileID: 0}
-    - target: {fileID: 3122962421797414164, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
-      propertyPath: wallLayer.m_Bits
-      value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 4366934831972849276, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
-      propertyPath: m_Layer
-      value: 9
-      objectReference: {fileID: 0}
     - target: {fileID: 4459480909196423263, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
       propertyPath: m_Name
       value: EnemyPistol (10)
-      objectReference: {fileID: 0}
-    - target: {fileID: 4459480909196423263, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
-      propertyPath: m_Layer
-      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 6407867842017934101, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -23562,29 +23498,9 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1740893296905005934, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
-      propertyPath: shotOrigin
-      value: 
-      objectReference: {fileID: 410461952}
-    - target: {fileID: 2640900804480341592, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
-      propertyPath: m_Layer
-      value: 9
-      objectReference: {fileID: 0}
-    - target: {fileID: 3122962421797414164, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
-      propertyPath: wallLayer.m_Bits
-      value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 4366934831972849276, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
-      propertyPath: m_Layer
-      value: 9
-      objectReference: {fileID: 0}
     - target: {fileID: 4459480909196423263, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
       propertyPath: m_Name
       value: EnemyPistol (1)
-      objectReference: {fileID: 0}
-    - target: {fileID: 4459480909196423263, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
-      propertyPath: m_Layer
-      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 6407867842017934101, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -23639,25 +23555,9 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 2640900804480341592, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
-      propertyPath: m_Layer
-      value: 9
-      objectReference: {fileID: 0}
-    - target: {fileID: 3122962421797414164, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
-      propertyPath: wallLayer.m_Bits
-      value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 4366934831972849276, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
-      propertyPath: m_Layer
-      value: 9
-      objectReference: {fileID: 0}
     - target: {fileID: 4459480909196423263, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
       propertyPath: m_Name
       value: EnemyPistol (5)
-      objectReference: {fileID: 0}
-    - target: {fileID: 4459480909196423263, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
-      propertyPath: m_Layer
-      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 6407867842017934101, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -23712,25 +23612,9 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 2640900804480341592, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
-      propertyPath: m_Layer
-      value: 9
-      objectReference: {fileID: 0}
-    - target: {fileID: 3122962421797414164, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
-      propertyPath: wallLayer.m_Bits
-      value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 4366934831972849276, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
-      propertyPath: m_Layer
-      value: 9
-      objectReference: {fileID: 0}
     - target: {fileID: 4459480909196423263, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
       propertyPath: m_Name
       value: EnemyPistol
-      objectReference: {fileID: 0}
-    - target: {fileID: 4459480909196423263, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
-      propertyPath: m_Layer
-      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 6407867842017934101, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -23793,10 +23677,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: PlayerGunner
       objectReference: {fileID: 0}
-    - target: {fileID: 5741120951910037607, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
-      propertyPath: wallLayer.m_Bits
-      value: 8
-      objectReference: {fileID: 0}
     - target: {fileID: 7004333636978463216, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
       propertyPath: m_LocalPosition.x
       value: -3.1
@@ -23850,29 +23730,9 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1740893296905005934, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
-      propertyPath: shotOrigin
-      value: 
-      objectReference: {fileID: 1480242086}
-    - target: {fileID: 2640900804480341592, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
-      propertyPath: m_Layer
-      value: 9
-      objectReference: {fileID: 0}
-    - target: {fileID: 3122962421797414164, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
-      propertyPath: wallLayer.m_Bits
-      value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 4366934831972849276, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
-      propertyPath: m_Layer
-      value: 9
-      objectReference: {fileID: 0}
     - target: {fileID: 4459480909196423263, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
       propertyPath: m_Name
       value: EnemyPistol (3)
-      objectReference: {fileID: 0}
-    - target: {fileID: 4459480909196423263, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
-      propertyPath: m_Layer
-      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 6407867842017934101, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -23927,33 +23787,9 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1740893296905005934, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
-      propertyPath: shotOrigin
-      value: 
-      objectReference: {fileID: 1883838085}
-    - target: {fileID: 1740893296905005934, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
-      propertyPath: bulletPrefab
-      value: 
-      objectReference: {fileID: 5368483843708479877, guid: 48e3fd8937d36b74d9c23efe8198e6d7, type: 3}
-    - target: {fileID: 2640900804480341592, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
-      propertyPath: m_Layer
-      value: 9
-      objectReference: {fileID: 0}
-    - target: {fileID: 3122962421797414164, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
-      propertyPath: wallLayer.m_Bits
-      value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 4366934831972849276, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
-      propertyPath: m_Layer
-      value: 9
-      objectReference: {fileID: 0}
     - target: {fileID: 4459480909196423263, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
       propertyPath: m_Name
       value: EnemyPistol (2)
-      objectReference: {fileID: 0}
-    - target: {fileID: 4459480909196423263, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
-      propertyPath: m_Layer
-      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 6407867842017934101, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -24015,11 +23851,11 @@ SceneRoots:
   - {fileID: 4392728589972397992}
   - {fileID: 3661494613827829935}
   - {fileID: 2348604507549961342}
-  - {fileID: 2119246969749674846}
   - {fileID: 5743736918863786632}
-  - {fileID: 5123832242203858567}
   - {fileID: 884938523970516372}
+  - {fileID: 5123832242203858567}
   - {fileID: 1734560813233343710}
+  - {fileID: 2119246969749674846}
   - {fileID: 1008663281}
   - {fileID: 1036309469}
   - {fileID: 227786776}
