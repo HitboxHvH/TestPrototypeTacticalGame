@@ -125,7 +125,7 @@ public class EnemyWeaponSystem : MonoBehaviour
                 if (bulletPrefab != null)
                 {
                     GameObject bullet = Instantiate(bulletPrefab, shotOrigin.position, bulletRotation);
-                    if (bullet.TryGetComponent<PlayerBulletSystem>(out var bulletSystem))
+                    if (bullet.TryGetComponent<EnemyBulletSystem>(out var bulletSystem))
                     {
                         bulletSystem.BulletInitialization(bulletRotation * -Vector2.up, "Wall");
                     }
