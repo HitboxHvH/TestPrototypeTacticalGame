@@ -31,6 +31,7 @@ public class UXManager : MonoBehaviour
     private TextMeshProUGUI healthInfoText;
     private TextMeshProUGUI ammoText;
     private TextMeshProUGUI grenadeText;//Test new code
+    private TextMeshProUGUI nameText;//Test new code
     private EventSystem eventSystem;
     private Camera cam;
     private bool isStopped = false;
@@ -59,6 +60,7 @@ public class UXManager : MonoBehaviour
         healthInfoText = healthInfo.GetComponentInChildren<TextMeshProUGUI>();
         ammoText = statsIndicator.transform.Find("AmmoText").GetComponent<TextMeshProUGUI>();
         grenadeText = statsIndicator.transform.Find("GrenadeText").GetComponent<TextMeshProUGUI>();//Test new code
+        nameText = statsIndicator.transform.Find("NameText").GetComponent<TextMeshProUGUI>(); //Test new code
         eventSystem = EventSystem.current;
         cam = Camera.main;
     }
@@ -116,6 +118,7 @@ public class UXManager : MonoBehaviour
         statsIndicator.SetActive(true);
         ammoText.text = $"{playerWeaponSystem.currentAmmo}/{playerWeaponSystem.maxAmmo} Ammo";//Test new code
         grenadeText.text = $"{playerGrenadePlanning.grenades}/{playerGrenadePlanning.grenadesMax} Grenade"; //Test new code
+        nameText.text = $"{playerTransform.name}";
 
         //To do: Потом оптимизировать
         if (playerHealthSystem.health >= 85f)
