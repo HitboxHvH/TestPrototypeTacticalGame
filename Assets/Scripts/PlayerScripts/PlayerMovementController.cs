@@ -32,9 +32,10 @@ public class PlayerMovementController : MonoBehaviour
     [SerializeField] private float minWallDistance = 0.125f;
     [Tooltip("Минимальная дистанция между точками")]
     [SerializeField] private float minPointDistance = 0.05f;
+    //To do: Есть идея по улучшению оптимизации сделать скрипт или единый рейкаст на который будут ссылаться все экземпляры класса PlayerMovementController
     private Camera cam;
     private Vector2 mousePosition;
-    //Add layer mask
+    private LayerMask selectableMask; //Test new code(потом SerializeField добавить для отображения в инспекторе)
     private RaycastHit2D playerHit;
     private Vector2 leftClickPressPosition;
     private Vector2 rightClickPressPosition;
@@ -65,28 +66,30 @@ public class PlayerMovementController : MonoBehaviour
 
 
 
-    void Start() //To do: нулл гарды логи не много переписать
+    void Start()
     {       
         //To do: Потом когда систему гранат вынесу отдельно надо сделать будет изменение пути из любой точки +когда добавляешь гранату на N точке чтобы боец подходя к ней останавливался и кидал гранату а потом как кинул продолжал путь
         if (isGlobalDragging == true) isGlobalDragging = false; //To do: Если потом будет механика спавна бойцов она может поломать логику
         if (isGlobalRotating == true) isGlobalRotating = false; //To do: Если потом будет механика спавна бойцов она может поломать логику
-        rb2D = GetComponent<Rigidbody2D>(); if (rb2D == null) Debug.LogError($"PlayerMovementController: Компонент Rigidbody2D не найден!");
-        cam = Camera.main; if (cam == null) Debug.LogError($"PlayerMovementController: Компонент Camera не найден!");
+        rb2D = GetComponent<Rigidbody2D>(); if (rb2D == null) Debug.LogError($"PlayerMovementController: Обьект {name} компонент Rigidbody2D не найден!");
+        cam = Camera.main; if (cam == null) Debug.LogError($"PlayerMovementController: Обьект {name} компонент Camera не найден!");
+        selectableMask = LayerMask.GetMask("Player");
         pathBlockLayer = LayerMask.GetMask("Wall", "Obstacle");
-        uxManager = uxPanel.GetComponent<UXManager>(); if (uxManager == null) Debug.LogError($"PlayerMovementController: Компонент UXManager не найден!");
-        indicatorSpriteRenderer = transform.Find("HoverIndicator").GetComponent<SpriteRenderer>(); if (indicatorSpriteRenderer == null) Debug.LogError($"PlayerController: Компонент SpriteRenderer на обьекте HoverIndicator не найден!");
-        bodyLineRenderer = GetComponent<LineRenderer>(); if (bodyLineRenderer == null) Debug.LogError($"PlayerMovementController: Компонент bodyLineRederer не найден!");
-        legsLineRenderer = transform.Find("Legs").GetComponent<LineRenderer>(); if (legsLineRenderer == null) Debug.LogError($"PlayerMovementController: Компонент legsLineRederer не найден!");
-        legsAnimator = transform.Find("Legs").GetComponent<Animator>(); if (legsAnimator == null) Debug.LogError($"PlayerMovementController: Компонент legsAnimator не найден!");
-        legsAudioSource = transform.Find("Legs").GetComponent<AudioSource>(); if (legsAudioSource == null) Debug.LogError($"PlayerMovementController: Компонент legsAudioSource не найден!");
-        legsAudioSource.clip = walkAudio; if (legsAudioSource.clip == null) Debug.Log($"PlayerMovementController: legsAudioSource.clip не назначен!");
+        uxManager = uxPanel.GetComponent<UXManager>(); if (uxManager == null) Debug.LogError($"PlayerMovementController: Обьект {name} компонент UXManager не найден!");
+        indicatorSpriteRenderer = transform.Find("HoverIndicator").GetComponent<SpriteRenderer>(); if (indicatorSpriteRenderer == null) Debug.LogError($"PlayerController: Обьект {name} компонент SpriteRenderer на обьекте HoverIndicator не найден!");
+        bodyLineRenderer = GetComponent<LineRenderer>(); if (bodyLineRenderer == null) Debug.LogError($"PlayerMovementController: Обьект {name} компонент bodyLineRederer не найден!");
+        legsLineRenderer = transform.Find("Legs").GetComponent<LineRenderer>(); if (legsLineRenderer == null) Debug.LogError($"PlayerMovementController: Обьект {name} компонент legsLineRederer не найден!");
+        legsAnimator = transform.Find("Legs").GetComponent<Animator>(); if (legsAnimator == null) Debug.LogError($"PlayerMovementController: Обьект {name} компонент legsAnimator не найден!");
+        legsAudioSource = transform.Find("Legs").GetComponent<AudioSource>(); if (legsAudioSource == null) Debug.LogError($"PlayerMovementController: Обьект {name} компонент legsAudioSource не найден!");
+        legsAudioSource.clip = walkAudio; if (legsAudioSource.clip == null) Debug.Log($"PlayerMovementController: Обьект {name} legsAudioSource.clip не назначен!");
     }
 
 
     void Update()
-    {
-        if (PlayerGrenadePlanning.grenadePlanning == false) mousePosition = cam.ScreenToWorldPoint(Mouse.current.position.ReadValue()); //Test new code
-        if (UXManager.uxOpen == false) playerHit = Physics2D.Raycast(mousePosition, Vector2.zero); //To do: добавить маску Player для фикса C13 (#24)
+    {   
+        //To do: Сейчас каждый экземпляр PlayerMovementController имеет свой Raycast. В идеале должен быть 1 глобальный рейкаст на который будут ссылаться все экземпляры (Не критично чуть позже будет доработано)
+        if (PlayerGrenadePlanning.grenadePlanning == false) mousePosition = cam.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+        if (UXManager.uxOpen == false) playerHit = Physics2D.Raycast(mousePosition, Vector2.zero, selectableMask);
         else if (UXManager.uxOpen == true && playerHit != default) playerHit = default;
     
         HandleLeftClick();
