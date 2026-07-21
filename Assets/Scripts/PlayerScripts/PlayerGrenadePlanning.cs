@@ -62,9 +62,7 @@ public class PlayerGrenadePlanning : MonoBehaviour
     void Update()
     {   
         if (isLocalGrenagePlanning == true)
-        {   
-            //To do: Есть баг когда трассер не успевает за бойцом это решится только после тотальной переработки системы гранат сейчас можно временный баг фикс сделать
-            //To do: есть визуальный баг когда во время входа в режим планирования лайн рендер на 0 кординаты x,y ставит на 1 секунду
+        {
             mousePosition = cam.ScreenToWorldPoint(Mouse.current.position.ReadValue());
 
             if (grenadeInputReady == false) //To do: Потом будет убираться так как это костыль
@@ -77,11 +75,13 @@ public class PlayerGrenadePlanning : MonoBehaviour
             {
                 isGlobalGrenadePlanning = true;
                 armorLineRenderer.positionCount = 2;
-                armorLineRenderer.SetPosition(0, transform.position);
+                //armorLineRenderer.SetPosition(0, transform.position); //OLd code
             }
 
             if (isGlobalGrenadePlanning == true)
-            {
+            {   
+                //To do: Временное решение бага #89 (Потом после рефакторинга и переработки это решение убрать)
+                armorLineRenderer.SetPosition(0, transform.position);//Tes new code
                 Vector2 direction = mousePosition - (Vector2)transform.position;
                 if (direction.magnitude > maxThrowDistance) mousePosition = (Vector2)transform.position + direction.normalized * maxThrowDistance;
                 throwTarget = mousePosition;
@@ -118,12 +118,12 @@ public class PlayerGrenadePlanning : MonoBehaviour
     {   
         //To do: Это можно потом будет в апдейт перенести
         armorLineRenderer.positionCount = 2;
-        armorLineRenderer.SetPosition(0, startPosition);
+        //armorLineRenderer.SetPosition(0, startPosition); //Old code
     }
 
     public void ThrowGrenade()
     {
-        currentGrenades --;//Test new code (Позже в логах кол-во гранат писать)
+        currentGrenades --;
         isLocalGrenagePlanning = false;
         isGlobalGrenadePlanning = false;
         armorLineRenderer.positionCount = 0;
