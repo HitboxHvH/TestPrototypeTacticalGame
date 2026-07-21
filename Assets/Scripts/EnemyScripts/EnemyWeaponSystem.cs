@@ -65,16 +65,16 @@ public class EnemyWeaponSystem : MonoBehaviour
 
     void Start()
     {   
-        if (shotOrigin == null) shotOrigin = transform.Find("ShotOrigin"); if (shotOrigin == null) Debug.LogError($"PlayerWeaponSystem: обьект {name} компонент 'ShotOrigin' не найден!");
-        enemyVisionSystem = GetComponent<EnemyVisionSystem>(); if (enemyVisionSystem == null) Debug.LogError($"EnemyWeaponSystem: обьект {name} компонент 'EnemyVisionSystem' не найден!");
+        if (shotOrigin == null) shotOrigin = transform.Find("ShotOrigin"); if (shotOrigin == null) Debug.LogError($"PlayerWeaponSystem: Обьект {name} компонент 'ShotOrigin' не найден!");
+        enemyVisionSystem = GetComponent<EnemyVisionSystem>(); if (enemyVisionSystem == null) Debug.LogError($"EnemyWeaponSystem: Обьект {name} компонент 'EnemyVisionSystem' не найден!");
         shotLayer = LayerMask.GetMask("Player", "Enemy", "Wall");
         ammoInMagazine = magazineSize + 1;
         //To do: Пока префабов сброшенных магазинов и пуль нету чуть позже добавлю
-        if (bulletPrefab == null) Debug.LogError($"PlayerWeaponSystem: обьект {name} префаб bulletPrefab не найден!");
-        if (flashShotPrefab == null) Debug.LogError($"PlayerWeaponSystem: обьект {name} префаб flashShotPrefab не найден!");
-        if (dropSpentCasingPrefab == null) Debug.LogError($"PlayerWeaponSystem: обьект {name} префаб dropSpentCasingPrefab не найден!");
-        if (dropMagazinePrefab == null) Debug.LogError($"PlayerWeaponSystem: обьект {name} префаб dropMagazinePrefab не найден!");
-        audioSource = GetComponent<AudioSource>(); if (audioSource == null) Debug.LogError($"EnemyWeaponSystem: обьект {name} компонент 'AudioSource' не найден!");
+        if (bulletPrefab == null) Debug.LogError($"PlayerWeaponSystem: Обьект {name} префаб bulletPrefab не найден!");
+        if (flashShotPrefab == null) Debug.LogError($"PlayerWeaponSystem: Обьект {name} префаб flashShotPrefab не найден!");
+        if (dropSpentCasingPrefab == null) Debug.LogError($"PlayerWeaponSystem: Обьект {name} префаб dropSpentCasingPrefab не найден!");
+        if (dropMagazinePrefab == null) Debug.LogError($"PlayerWeaponSystem: Обьект {name} префаб dropMagazinePrefab не найден!");
+        audioSource = GetComponent<AudioSource>(); if (audioSource == null) Debug.LogError($"EnemyWeaponSystem: Обьект {name} компонент 'AudioSource' не найден!");
     }
 
 
@@ -125,7 +125,7 @@ public class EnemyWeaponSystem : MonoBehaviour
                 if (bulletPrefab != null)
                 {
                     GameObject bullet = Instantiate(bulletPrefab, shotOrigin.position, bulletRotation);
-                    if (bullet.TryGetComponent<PlayerBulletSystem>(out var bulletSystem))
+                    if (bullet.TryGetComponent<EnemyBulletSystem>(out var bulletSystem))
                     {
                         bulletSystem.BulletInitialization(bulletRotation * -Vector2.up, "Wall");
                     }
@@ -152,12 +152,13 @@ public class EnemyWeaponSystem : MonoBehaviour
 
     private IEnumerator ReloadCoroutine()
     {   
-        if (ammoInMagazine >= magazineSize || isReloading == true)
+        if (ammoInMagazine >= magazineSize + 1 || isReloading == true)
         {
             Debug.Log($"EnemyWeaponSystem: Противнику {name} перезарядка невозможна. Магазин полный или уже идёт перезарядка.");
             yield break;
         }
 
+        //To do: Чуть позже рассмотреть вариант добавления буфера перезарядки как у игрока (Покан не критичино из за отсутствия AI/StateMachine)
         //To do: Чуть позже пофиксить баг с воспроизведением звука перезарядки во время паузы. Возможно Pause() + UnPause() могут помочь
         isReloading = true;
         DropMagazine();

@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 9054487145852461869}
   - component: {fileID: 5272736276989524891}
   - component: {fileID: 960292795056539321}
-  m_Layer: 6
+  m_Layer: 9
   m_Name: Legs
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -221,7 +221,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2985875989655973502}
-  m_Layer: 6
+  m_Layer: 9
   m_Name: ShotOrigin
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -261,7 +261,7 @@ GameObject:
   - component: {fileID: 7312479661065590936}
   - component: {fileID: 1135526191764307825}
   - component: {fileID: 2389193063242289995}
-  m_Layer: 6
+  m_Layer: 9
   m_Name: EnemyPistol
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -370,6 +370,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyVisionSystem
   fieldOfView: 90
   detectionRadius: 10
+  wallLayer:
+    serializedVersion: 2
+    m_Bits: 8
   nearestTarget: {fileID: 0}
 --- !u!114 &7601331217590161568
 MonoBehaviour:
@@ -397,8 +400,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da736ba5836f1db45b77bca318819544, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyWeaponSystem
-  shotOrigin: {fileID: 0}
-  maxShotDistance: 10
+  shotOrigin: {fileID: 2985875989655973502}
+  maxShotDistance: 8
   weaponSpread: 7
   bulletCount: 1
   shotTime: 1.5

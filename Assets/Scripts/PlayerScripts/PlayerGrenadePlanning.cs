@@ -1,6 +1,5 @@
 using UnityEngine.InputSystem;
 using UnityEngine;
-using UnityEditor.EditorTools;
 
 public class PlayerGrenadePlanning : MonoBehaviour
 {
@@ -18,13 +17,15 @@ public class PlayerGrenadePlanning : MonoBehaviour
     [Tooltip("Максимальное кол-во гранат")]
     [SerializeField] private int maxGrenades = 2;
     private int currentGrenades;
-    public int grenades => currentGrenades;
+    public int grenades => currentGrenades; //To do: потом ренеймнуть переменные
+    public int grenadesMax => maxGrenades; //Test new code (Потом ренеймнуть)
 
 
     [Header("Настройки планирования:")]
     [Tooltip("Максимальная дистанция броска")]
     [SerializeField] private float maxThrowDistance = 10f;
     private Vector2 throwTarget;
+    //To do: Если будет 1 рейкаст скрипт то тогда не придется высчитывать все эти лишние вычисления
     private Camera cam;
     private Vector2 mousePosition;
     private bool grenadeInputReady = false; //To do: это был костыль для защиты от бага (если убрать этот флаг то граната будет моментально кидаться)
@@ -54,7 +55,7 @@ public class PlayerGrenadePlanning : MonoBehaviour
     void Start() //To do: Потом переписать скрипт
     {   
         if (isGlobalGrenadePlanning == true) isGlobalGrenadePlanning = false;
-        currentGrenades = maxGrenades;//Test new code
+        currentGrenades = maxGrenades;
         cam = Camera.main;
         armorLineRenderer = transform.Find("Armor").GetComponent<LineRenderer>();
         audioSource = GetComponent<AudioSource>();
@@ -63,8 +64,7 @@ public class PlayerGrenadePlanning : MonoBehaviour
     void Update()
     {   
         if (isLocalGrenagePlanning == true)
-        {   
-            //To do: есть визуальный баг когда во время входа в режим планирования лайн рендер на 0 кординаты x,y ставит на 1 секунду
+        {
             mousePosition = cam.ScreenToWorldPoint(Mouse.current.position.ReadValue());
 
             if (grenadeInputReady == false) //To do: Потом будет убираться так как это костыль
@@ -77,11 +77,13 @@ public class PlayerGrenadePlanning : MonoBehaviour
             {
                 isGlobalGrenadePlanning = true;
                 armorLineRenderer.positionCount = 2;
-                armorLineRenderer.SetPosition(0, transform.position);
+                //armorLineRenderer.SetPosition(0, transform.position); //OLd code
             }
 
             if (isGlobalGrenadePlanning == true)
-            {
+            {   
+                //To do: Временное решение бага #89 (Потом после рефакторинга и переработки это решение убрать)
+                armorLineRenderer.SetPosition(0, transform.position);//Tes new code
                 Vector2 direction = mousePosition - (Vector2)transform.position;
                 if (direction.magnitude > maxThrowDistance) mousePosition = (Vector2)transform.position + direction.normalized * maxThrowDistance;
                 throwTarget = mousePosition;
@@ -118,12 +120,12 @@ public class PlayerGrenadePlanning : MonoBehaviour
     {   
         //To do: Это можно потом будет в апдейт перенести
         armorLineRenderer.positionCount = 2;
-        armorLineRenderer.SetPosition(0, startPosition);
+        //armorLineRenderer.SetPosition(0, startPosition); //Old code
     }
 
     public void ThrowGrenade()
     {
-        currentGrenades --;//Test new code (Позже в логах кол-во гранат писать)
+        currentGrenades --;
         isLocalGrenagePlanning = false;
         isGlobalGrenadePlanning = false;
         armorLineRenderer.positionCount = 0;
