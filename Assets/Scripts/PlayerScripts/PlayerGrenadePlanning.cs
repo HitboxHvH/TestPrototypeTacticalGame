@@ -53,7 +53,7 @@ public class PlayerGrenadePlanning : MonoBehaviour
     void Start() //To do: Потом переписать скрипт
     {   
         if (isGlobalGrenadePlanning == true) isGlobalGrenadePlanning = false;
-        currentGrenades = maxGrenades;//Test new code
+        currentGrenades = maxGrenades;
         cam = Camera.main;
         armorLineRenderer = transform.Find("Armor").GetComponent<LineRenderer>();
         audioSource = GetComponent<AudioSource>();

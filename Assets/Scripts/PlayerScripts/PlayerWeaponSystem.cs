@@ -138,7 +138,7 @@ public class PlayerWeaponSystem : MonoBehaviour
                 if (bulletPrefab != null)
                 {
                     GameObject bullet = Instantiate(bulletPrefab, shotOrigin.position, bulletRotation);
-                    if (bullet.TryGetComponent<PlayerBulletSystem>(out var bulletSystem))
+                    if (bullet.TryGetComponent<PlayerBulletSystem>(out var bulletSystem)) //
                     {
                         bulletSystem.BulletInitialization(bulletRotation * -Vector2.up, "Wall");
                     }
@@ -166,7 +166,7 @@ public class PlayerWeaponSystem : MonoBehaviour
     public void ReloadWeapon() => StartCoroutine(ReloadCoroutine());
     private IEnumerator ReloadCoroutine()
     {
-        if (ammoInMagazine >= magazineSize || isReloading == true)
+        if (ammoInMagazine >= magazineSize + 1 || isReloading == true)
         {
             Debug.Log($"PlayerWeaponSystem: Боец {name} не может перезарядиться. Магазин полный или уже идет перезарядка.");
             yield break;

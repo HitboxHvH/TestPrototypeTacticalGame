@@ -152,12 +152,13 @@ public class EnemyWeaponSystem : MonoBehaviour
 
     private IEnumerator ReloadCoroutine()
     {   
-        if (ammoInMagazine >= magazineSize || isReloading == true)
+        if (ammoInMagazine >= magazineSize + 1 || isReloading == true)
         {
             Debug.Log($"EnemyWeaponSystem: Противнику {name} перезарядка невозможна. Магазин полный или уже идёт перезарядка.");
             yield break;
         }
 
+        //To do: Чуть позже рассмотреть вариант добавления буфера перезарядки как у игрока (Покан не критичино из за отсутствия AI/StateMachine)
         //To do: Чуть позже пофиксить баг с воспроизведением звука перезарядки во время паузы. Возможно Pause() + UnPause() могут помочь
         isReloading = true;
         DropMagazine();

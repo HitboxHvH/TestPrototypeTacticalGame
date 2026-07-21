@@ -22,7 +22,7 @@ public class EnemyBulletSystem : MonoBehaviour
 
 
     public void BulletInitialization(Vector2 moveDirection, string wallLayerName)
-    {   
+    {
         indexWallLayer = LayerMask.NameToLayer(wallLayerName);
         rb2D = GetComponent<Rigidbody2D>();
         rb2D.linearVelocity = moveDirection * bulletSpeed;
