@@ -368,8 +368,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 48eb2984d4897c14298788b9617825cc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyVisionSystem
-  fieldOfView: 90
+  fieldOfView: 120
   detectionRadius: 10
+  distanceRotateFire: 1
   wallLayer:
     serializedVersion: 2
     m_Bits: 8
@@ -401,7 +402,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyWeaponSystem
   shotOrigin: {fileID: 2985875989655973502}
-  maxShotDistance: 8
+  maxShotDistance: 6
   weaponSpread: 7
   bulletCount: 1
   shotTime: 1.5

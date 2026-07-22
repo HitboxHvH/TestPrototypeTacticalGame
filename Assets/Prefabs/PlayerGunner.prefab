@@ -524,6 +524,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerVisionSystem
   fieldOfView: 90
   detectionRadius: 10
+  distanceRotateFire: 1
   wallLayer:
     serializedVersion: 2
     m_Bits: 8
@@ -555,8 +556,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerWeaponSystemTest
   shotOrigin: {fileID: 3563996303881783117}
-  maxShotDistance: 8
-  weaponSpread: 7
+  maxShotDistance: 6
+  weaponSpread: 6
   bulletCount: 1
   shotTime: 0.5
   magazineSize: 12
