@@ -405,7 +405,7 @@ MonoBehaviour:
   maxShotDistance: 6
   weaponSpread: 7
   bulletCount: 1
-  shotTime: 1.5
+  shotTime: 0.8
   magazineSize: 10
   fullReloadTime: 3
   tacticalReloadTime: 2.2
