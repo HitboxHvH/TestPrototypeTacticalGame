@@ -51,16 +51,25 @@ public class PlayerBulletSystem : MonoBehaviour
         {   
             isHit = true;
 
-            if (other.TryGetComponent<EnemyHealthSystem>(out var enemyHealthSystem))
-            {
-                enemyHealthSystem.DamageUpdate(bulletDamage, transform.position);
+            if (other.TryGetComponent<EnemyArmorPlateSystem>(out var enemyArmorPlateSystem))
+            {   
+                enemyArmorPlateSystem.ApplyArmorDamage(bulletDamage, transform.position);
             }
             else
-            {
-                Debug.LogWarning($"PlayerBulletSystem: Пуля {name} попала в {other.name}, но у него нет компонента EnemyHealthSystem.");
+            {   
+                Debug.LogWarning($"PlayerBulletSystem: Пуля {name} попала в {other.name}, но у него нет брони, проверяем здоровье...");
+
+                if (other.TryGetComponent<EnemyHealthSystem>(out var enemyHealthSystem))
+                {
+                    enemyHealthSystem.DamageUpdate(bulletDamage, transform.position);
+                }
+                else
+                {
+                    Debug.LogWarning($"PlayerBulletSystem: Пуля {name} попала в {other.name}, но у него нет компонента PlayerHealthSystem.");
+                }
             }
 
-            DestroyBulletByCollision(other);          
+            DestroyBulletByCollision(other);  
         }
         else if (other.gameObject.layer == indexWallLayer)
         {

@@ -22,7 +22,7 @@ public class PlayerGrenadePlanning : MonoBehaviour
 
     [Header("Настройки планирования:")]
     [Tooltip("Максимальная дистанция броска")]
-    [SerializeField] private float maxThrowDistance = 10f;
+    [SerializeField] private float maxThrowDistance = 6f;
     private Vector2 throwTarget;
     //To do: Если будет 1 рейкаст скрипт то тогда не придется высчитывать все эти лишние вычисления
     private Camera cam;
