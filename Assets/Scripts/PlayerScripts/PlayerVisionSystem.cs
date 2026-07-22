@@ -5,6 +5,7 @@ public class PlayerVisionSystem : MonoBehaviour
     [Header("Настройки поля зрения:")]
     [SerializeField] private float fieldOfView = 90f;
     [SerializeField] private float detectionRadius = 10f;
+    [Tooltip("Дистанция захвата: переключение на новую цель только если она ближе этого порога")]
     [SerializeField] private float distanceRotateFire = 1f;
     [SerializeField] private LayerMask wallLayer;
     [SerializeField] private Transform nearestTarget;
@@ -13,20 +14,19 @@ public class PlayerVisionSystem : MonoBehaviour
     public Transform target => nearestTarget;
 
     // NonAlloc буфер и фильтр
-    private Collider2D[] overlapBuffer = new Collider2D[30]; // подогнать под макс. число врагов в радиусе
+    private Collider2D[] overlapBuffer = new Collider2D[30];
     private ContactFilter2D enemyFilter;
 
     // Таймер периодического сканирования
     private float scanTimer = 0f;
-    private float scanInterval = 0.2f; // интервал сканирования (сек)
-    private Transform bestTargetCache;  // кеш результата FindNewTarget
+    private float scanInterval = 0.2f;
+    private Transform bestTargetCache;
 
     void Start()
     {
         if (wallLayer == 0) wallLayer = LayerMask.GetMask("Wall");
         if (wallLayer == 0) Debug.LogError($"PlayerVisionSystem: {name} объект слой Wall не был найден.");
 
-        // Настраиваем фильтр для слоя Enemy
         enemyFilter = new ContactFilter2D();
         enemyFilter.SetLayerMask(LayerMask.GetMask("Enemy"));
         enemyFilter.useLayerMask = true;
@@ -36,7 +36,7 @@ public class PlayerVisionSystem : MonoBehaviour
     {   
         if (PauseManager.paused == true) return;
 
-        // Периодически обновляем кеш лучшей цели
+        // Периодическое сканирование
         scanTimer -= Time.deltaTime;
         if (scanTimer <= 0f)
         {
@@ -46,23 +46,19 @@ public class PlayerVisionSystem : MonoBehaviour
 
         Transform bestTarget = bestTargetCache;
 
-        // Оригинальная логика выбора цели
+        // --- ИСПРАВЛЕННАЯ ЛОГИКА: липкость цели ---
         if (bestTarget != null)
         {
             float distanceToBest = Vector2.Distance(transform.position, bestTarget.position);
 
+            // Переключаемся только если:
+            // - новая цель внутри порога захвата (distanceRotateFire), или
+            // - текущей цели нет / она невалидна
             if (distanceToBest <= distanceRotateFire || currentTarget == null || !IsTargetValid(currentTarget))
             {
                 currentTarget = bestTarget;
             }
-            else
-            {
-                float distanceToCurrent = Vector2.Distance(transform.position, currentTarget.position);
-                if (distanceToBest < distanceToCurrent)
-                {
-                    currentTarget = bestTarget;
-                }
-            }
+            // Иначе удерживаем текущую цель (даже если bestTarget чуть ближе, но дальше порога)
         }
         else if (currentTarget != null && !IsTargetValid(currentTarget))
         {
@@ -98,13 +94,11 @@ public class PlayerVisionSystem : MonoBehaviour
         float nearestDistance = Mathf.Infinity;
         Transform newTarget = null;
 
-        // NonAlloc – без мусора
         int hitCount = Physics2D.OverlapCircle(transform.position, detectionRadius, enemyFilter, overlapBuffer);
 
         for (int i = 0; i < hitCount; i++)
         {
             Collider2D hitCollider = overlapBuffer[i];
-            // Слой Enemy уже отфильтрован, тег не проверяем
 
             Vector2 directionToTarget = (hitCollider.transform.position - transform.position).normalized;
             float angle = Vector2.Angle(-transform.up, directionToTarget);

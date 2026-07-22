@@ -5,17 +5,16 @@ public class EnemyVisionSystem : MonoBehaviour
     [Header("Настройки поля зрения:")]
     [SerializeField] private float fieldOfView = 90f;
     [SerializeField] private float detectionRadius = 10f;
+    [Tooltip("Дистанция захвата: переключение на новую цель только если она ближе этого порога")]
     [SerializeField] private float distanceRotateFire = 1f;
     [SerializeField] private LayerMask wallLayer;
     [SerializeField] private Transform nearestTarget;
     private Transform currentTarget;
     public Transform target => nearestTarget;
 
-    // NonAlloc буфер и фильтр
     private Collider2D[] overlapBuffer = new Collider2D[30];
     private ContactFilter2D playerFilter;
 
-    // Таймер периодического сканирования
     private float scanTimer = 0f;
     private float scanInterval = 0.2f;
     private Transform bestTargetCache;
@@ -25,7 +24,6 @@ public class EnemyVisionSystem : MonoBehaviour
         if (wallLayer == 0) wallLayer = LayerMask.GetMask("Wall");
         if (wallLayer == 0) Debug.LogError($"EnemyVisionSystem: {name} объект слой Wall не был найден.");
 
-        // Фильтр для слоя Player
         playerFilter = new ContactFilter2D();
         playerFilter.SetLayerMask(LayerMask.GetMask("Player"));
         playerFilter.useLayerMask = true;
@@ -35,7 +33,6 @@ public class EnemyVisionSystem : MonoBehaviour
     {       
         if (PauseManager.paused == true) return;
 
-        // Периодически обновляем кеш лучшей цели
         scanTimer -= Time.deltaTime;
         if (scanTimer <= 0f)
         {
@@ -45,7 +42,7 @@ public class EnemyVisionSystem : MonoBehaviour
 
         Transform bestTarget = bestTargetCache;
 
-        // Оригинальная логика выбора цели
+        // --- ИСПРАВЛЕННАЯ ЛОГИКА: липкость цели ---
         if (bestTarget != null)
         {
             float distanceToBest = Vector2.Distance(transform.position, bestTarget.position);
@@ -54,14 +51,7 @@ public class EnemyVisionSystem : MonoBehaviour
             {
                 currentTarget = bestTarget;
             }
-            else
-            {
-                float distanceToCurrent = Vector2.Distance(transform.position, currentTarget.position);
-                if (distanceToBest < distanceToCurrent)
-                {
-                    currentTarget = bestTarget;
-                }
-            }
+            // Иначе держим currentTarget
         }
         else if (currentTarget != null && !IsTargetValid(currentTarget))
         {
