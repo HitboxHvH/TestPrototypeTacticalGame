@@ -77,9 +77,9 @@ public class PlayerWeaponSystem : MonoBehaviour
         ammoInMagazine = magazineSize + 1;
         //To do: Пока префабов сброшенных магазинов и пуль нету чуть позже добавлю
         if (bulletPrefab == null) Debug.LogError($"PlayerWeaponSystem: Обьект {name} префаб bulletPrefab не найден!");
-        if (flashShotPrefab == null) Debug.LogError($"PlayerWeaponSystem: Обьект {name} префаб flashShotPrefab не найден!");
-        if (dropSpentCasingPrefab == null) Debug.LogError($"PlayerWeaponSystem: Обьект {name} префаб dropSpentCasingPrefab не найден!");
-        if (dropMagazinePrefab == null) Debug.LogError($"PlayerWeaponSystem: Обьект {name} префаб dropMagazinePrefab не найден!");
+        if (flashShotPrefab == null) Debug.LogWarning($"PlayerWeaponSystem: Обьект {name} префаб flashShotPrefab не найден!");
+        if (dropSpentCasingPrefab == null) Debug.LogWarning($"PlayerWeaponSystem: Обьект {name} префаб dropSpentCasingPrefab не найден!");
+        if (dropMagazinePrefab == null) Debug.LogWarning($"PlayerWeaponSystem: Обьект {name} префаб dropMagazinePrefab не найден!");
         audioSource = GetComponent<AudioSource>(); if (audioSource == null) Debug.LogError($"PlayerWeaponSystem: Обьект {name} компонент 'AudioSource' не найден!");
     }
 
@@ -122,18 +122,24 @@ public class PlayerWeaponSystem : MonoBehaviour
         isShooting = true;
         try
         {
+            if (bulletPrefab == null)
+            {   
+                /*To do: 
+                Есть идея потом когда будет 1 единый родитель скрипт системы оружия сделать 
+                так чтобы логи ссылались на названия скрипта в котором они воспроизводятся
+                */
+                Debug.LogWarning($"PlayerWeaponSystem: Боец {name} префаб bulletPrefab не назначен. Выстрел отменен без потери боезапаса");
+                yield break;
+            }
+
             ammoInMagazine--;
             for (int i = 0; i < bulletCount; i++)
-            {   
-                float randomSpread = Random.Range(-weaponSpread/2, weaponSpread/2); 
+            {
+                float randomSpread = Random.Range(-weaponSpread/2, weaponSpread/2);
                 Quaternion bulletRotation = transform.rotation * Quaternion.Euler(0, 0, randomSpread);
-
-                if (bulletPrefab != null)
-                {
-                    GameObject bullet = Instantiate(bulletPrefab, shotOrigin.position, bulletRotation);
-                    if (bullet.TryGetComponent<PlayerBulletSystem>(out var bulletSystem))
-                    bulletSystem.BulletInitialization(bulletRotation * -Vector2.up, "Wall");
-                }
+                GameObject bullet = Instantiate(bulletPrefab, shotOrigin.position, bulletRotation);
+                if (bullet.TryGetComponent<PlayerBulletSystem>(out var bulletSystem))
+                bulletSystem.BulletInitialization(bulletRotation * -Vector2.up);
             }
 
             if (flashShotPrefab != null)
