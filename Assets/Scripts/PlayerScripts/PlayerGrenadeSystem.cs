@@ -19,7 +19,7 @@ public class PlayerGrenadeSystem : MonoBehaviour
     [Tooltip("Задержка до взрыва")]
     [SerializeField] private float explosionDelay = 3f;
     private float smallExplosionRadius = 1.5f;
-    private float largeExplosionDamage = 100f;
+    private float largeExplosionDamage = 80f;
     private float mediumExplosionRadius = 0f; //Test Потом значения подобрать (А также можно будет ренейм сделать в упор на опасность зоны чтобы не путать)
     private float mediumExplosionDamage = 0f; //Test Потом значения подобрать
     private float largeExplosionRadius = 0f; //Test Потом значения подобрать

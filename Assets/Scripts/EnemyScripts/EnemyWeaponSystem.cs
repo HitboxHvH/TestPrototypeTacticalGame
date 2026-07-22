@@ -14,7 +14,7 @@ public class EnemyWeaponSystem : MonoBehaviour
     [Tooltip("Точка выстрела")]
     [SerializeField] private Transform shotOrigin;
     [Tooltip("Максимальная дистанция выстрела")]
-    [SerializeField] private float maxShotDistance = 8f;
+    [SerializeField] private float maxShotDistance = 6f;
     [Tooltip("Разброс оружия")]
     [SerializeField] private float weaponSpread = 5f;
     [Tooltip("Кол-во выпускаемых пуль")]
