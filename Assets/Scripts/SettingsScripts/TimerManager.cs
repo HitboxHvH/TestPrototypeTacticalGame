@@ -1,6 +1,7 @@
 using UnityEngine.UI;
 using UnityEngine;
 using TMPro;
+using System.Threading;
 
 public class TimerManager : MonoBehaviour
 {   
@@ -21,15 +22,13 @@ public class TimerManager : MonoBehaviour
 
     void Start()
     {
-        if (timerText == null)
-        {
-            timerText = GetComponent<TextMeshProUGUI>();
-            if (timerText == null) Debug.LogError($"TimerManager: компонент TextMeshProUGUI не найден!");
-        }
+        if (timerText == null) timerText = GetComponent<TextMeshProUGUI>();
+        if (timerText == null) Debug.LogError($"TimerManager: Обьект {name} компонент TextMeshProUGUI не найден!");
     }
 
     void Update()
     {
+        if (timerText == null) return;
         currentTime += Time.deltaTime;
         UpdateUI();
     }

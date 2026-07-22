@@ -16031,7 +16031,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1336297773218847944, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
       propertyPath: weaponSpread
-      value: 6
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 3034788345095428302, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
       propertyPath: uxPanel
@@ -23122,7 +23122,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1336297773218847944, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
       propertyPath: weaponSpread
-      value: 6
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 3034788345095428302, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
       propertyPath: uxPanel
@@ -24604,6 +24604,14 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 1740893296905005934, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
+      propertyPath: shotTime
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 1740893296905005934, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
+      propertyPath: weaponSpread
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1740893296905005934, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
       propertyPath: maxShotDistance
       value: 6
       objectReference: {fileID: 0}
@@ -24668,6 +24676,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1740893296905005934, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
+      propertyPath: shotTime
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 1740893296905005934, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
+      propertyPath: weaponSpread
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 1740893296905005934, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
       propertyPath: maxShotDistance
       value: 6
@@ -24734,6 +24750,14 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 1740893296905005934, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
+      propertyPath: shotTime
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 1740893296905005934, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
+      propertyPath: weaponSpread
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1740893296905005934, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
       propertyPath: maxShotDistance
       value: 6
       objectReference: {fileID: 0}
@@ -24799,6 +24823,14 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 1740893296905005934, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
+      propertyPath: shotTime
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 1740893296905005934, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
+      propertyPath: weaponSpread
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1740893296905005934, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
       propertyPath: maxShotDistance
       value: 6
       objectReference: {fileID: 0}
@@ -24863,6 +24895,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1740893296905005934, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
+      propertyPath: shotTime
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 1740893296905005934, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
+      propertyPath: weaponSpread
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 1740893296905005934, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
       propertyPath: maxShotDistance
       value: 6
@@ -25047,6 +25087,14 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 1740893296905005934, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
+      propertyPath: shotTime
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 1740893296905005934, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
+      propertyPath: weaponSpread
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1740893296905005934, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
       propertyPath: maxShotDistance
       value: 6
       objectReference: {fileID: 0}
@@ -25111,6 +25159,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1740893296905005934, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
+      propertyPath: shotTime
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 1740893296905005934, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
+      propertyPath: weaponSpread
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 1740893296905005934, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
       propertyPath: maxShotDistance
       value: 6

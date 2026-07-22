@@ -557,7 +557,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerWeaponSystemTest
   shotOrigin: {fileID: 3563996303881783117}
   maxShotDistance: 6
-  weaponSpread: 6
+  weaponSpread: 5
   bulletCount: 1
   shotTime: 0.5
   magazineSize: 12

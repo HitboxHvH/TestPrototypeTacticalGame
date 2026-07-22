@@ -112,11 +112,7 @@ public class PlayerWeaponSystem : MonoBehaviour
             }
         }
 
-
-        if (isReloadBuffered == true)
-        {
-            StartCoroutine(ReloadCoroutine());
-        } 
+        if (isReloadBuffered && isShooting == false && isReloading == false) StartCoroutine(ReloadCoroutine());//To do: В теории надо проверять перед обычной перезарядкой
         //To do: Как будто бы не хватает метода на подобии UpdateMovementAudioAndAnimation() из PlayerMovementController
     }
 
@@ -129,19 +125,14 @@ public class PlayerWeaponSystem : MonoBehaviour
             ammoInMagazine--;
             for (int i = 0; i < bulletCount; i++)
             {   
-                /*To do: можно будет потом добавить расчет с учетом shotDir
-                (Сейчас просто оружие поворачивается на противника а потом стреляет это работае но это не мног не правильно)
-                */
                 float randomSpread = Random.Range(-weaponSpread/2, weaponSpread/2); 
                 Quaternion bulletRotation = transform.rotation * Quaternion.Euler(0, 0, randomSpread);
 
                 if (bulletPrefab != null)
                 {
                     GameObject bullet = Instantiate(bulletPrefab, shotOrigin.position, bulletRotation);
-                    if (bullet.TryGetComponent<PlayerBulletSystem>(out var bulletSystem)) //
-                    {
-                        bulletSystem.BulletInitialization(bulletRotation * -Vector2.up, "Wall");
-                    }
+                    if (bullet.TryGetComponent<PlayerBulletSystem>(out var bulletSystem))
+                    bulletSystem.BulletInitialization(bulletRotation * -Vector2.up, "Wall");
                 }
             }
 

@@ -17,8 +17,7 @@ public class PlayerGrenadePlanning : MonoBehaviour
     [Tooltip("Максимальное кол-во гранат")]
     [SerializeField] private int maxGrenades = 2;
     private int currentGrenades;
-    public int grenades => currentGrenades; //To do: потом ренеймнуть переменные
-    public int grenadesMax => maxGrenades; //Test new code (Потом ренеймнуть)
+    public int grenades => currentGrenades;
 
 
     [Header("Настройки планирования:")]
@@ -125,13 +124,14 @@ public class PlayerGrenadePlanning : MonoBehaviour
 
     public void ThrowGrenade()
     {
-        currentGrenades --;
-        isLocalGrenagePlanning = false;
-        isGlobalGrenadePlanning = false;
-        armorLineRenderer.positionCount = 0;
+        if (grenadePrefab != null) //Test new code
+        {   
+            currentGrenades --;
+            isLocalGrenagePlanning = false;
+            isGlobalGrenadePlanning = false;
+            armorLineRenderer.positionCount = 0;
 
-        if (grenadePrefab != null)
-        {
+
             Vector2 spawnPos = (Vector2)transform.position + ((throwTarget - (Vector2)transform.position).normalized * 0.1f);
             GameObject grenade = Instantiate(grenadePrefab, spawnPos, Quaternion.identity);    
             audioSource.PlayOneShot(pinPullAudio); //To do: Надо сделать спавн гранаты позже звука + звук играет во время паузы
