@@ -32,14 +32,17 @@ public class PauseManager : MonoBehaviour
 
 
     void Update()
-    {
-        if (Keyboard.current.spaceKey.wasPressedThisFrame)
+    {   
+        var kb = Keyboard.current;
+        if (kb == null) return;
+
+        if (kb.spaceKey.wasPressedThisFrame)
         {
             TogglePause();
         }
 
         // ####################################################################################
-        if (Keyboard.current.rKey.wasPressedThisFrame) // Потом убрать или вынести в отдельный скрипт (можно еще обратно вернуться GameStatusManager)
+        if (kb.rKey.wasPressedThisFrame) // Потом убрать или вынести в отдельный скрипт (можно еще обратно вернуться GameStatusManager)
         {
             RestartGame();
         }
