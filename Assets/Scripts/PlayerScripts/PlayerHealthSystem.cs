@@ -87,6 +87,7 @@ public class PlayerHealthSystem : MonoBehaviour
         playerWeaponSystem.StopAllCoroutines();
         playerWeaponSystem.enabled = false;
         playerVisionSystem.enabled = false;
+        //To do: Добавить выключение панели
         playerMovementController.enabled = false;
         GetComponent<SpriteRenderer>().sortingOrder = 1;
         bodyLineRenderer.enabled = false; //To do Пока просто компонент отрубаем но в будующем надо будет именно очищать

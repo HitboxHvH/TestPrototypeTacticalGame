@@ -72,6 +72,8 @@ public class UXManager : MonoBehaviour
         if (isUxOpen == false && isStopped == false && isHovered == false) return;
         transform.position = new Vector3(playerTransform.position.x, playerTransform.position.y, transform.position.z);
 
+        if (playerHealthSystem.dead == true && isHovered == true) CloseStatsIndicator(); //Test new unstable code
+
         if (Mouse.current.leftButton.wasPressedThisFrame && isUxOpen == true && (IsPointerOverUI() == false || IsPointerOverWorldObject() == true))
         {
             CloseAllUX();
