@@ -27,6 +27,7 @@ public class PlayerGrenadePlanning : MonoBehaviour
     //To do: Если будет 1 рейкаст скрипт то тогда не придется высчитывать все эти лишние вычисления
     private Camera cam;
     private Vector2 mousePosition;
+    //To do: невозможно сейчас убрать, требуется переработка для замены костыля на нормальное решение
     private bool grenadeInputReady = false; //To do: это был костыль для защиты от бага (если убрать этот флаг то граната будет моментально кидаться)
     private static bool isGlobalGrenadePlanning = false;
     private bool isLocalGrenagePlanning = false; 

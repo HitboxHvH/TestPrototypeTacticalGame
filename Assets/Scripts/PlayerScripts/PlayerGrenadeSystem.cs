@@ -79,7 +79,7 @@ public class PlayerGrenadeSystem : MonoBehaviour
         Vector2 direction = (targetPosition - (Vector2)transform.position).normalized;
         rb2D.linearVelocity = direction * flyingSpeed;
 
-        Invoke("GrenadeExplode", explosionDelay);
+        //Invoke("GrenadeExplode", explosionDelay);
         Debug.Log($"PlayerGrenadeSystem: Граната {name} запущена к {targetPosition}.");
     }
 
@@ -101,7 +101,9 @@ public class PlayerGrenadeSystem : MonoBehaviour
         if (!isFlying) return;
 
         if (Vector2.Distance(transform.position, targetPosition) < 0.2f)
-        {
+        {   
+            //
+            Invoke("GrenadeExplode", explosionDelay); //Test new unstable code
             rb2D.linearVelocity = Vector2.zero;
             isFlying = false;
         }
@@ -143,6 +145,26 @@ public class PlayerGrenadeSystem : MonoBehaviour
 
         Debug.Log($"PlayerGrenadeSystem: Граната {name} взорвалась. Радиус: {smallExplosionRadius}.");
         Destroy(gameObject, explosionAudio != null ? explosionAudio.length : 0f); //?
+    }
+
+
+    void OnCollisionEnter2D(Collision2D collision) //Test new unstable code
+    {
+        // Если граната уже не летит — пропускаем
+        //if (!isFlying) return;
+
+        //To do: Потом добавить небольшой отскок при столкновении со стеной пока просто стоп временное решение (до переработки системы)
+        // ⬇️ ПРОВЕРКА ПО СЛОЮ WALL 
+        if (collision.gameObject.layer == LayerMask.NameToLayer("Wall"))
+        {
+            // Останавливаем гранату
+            Invoke("GrenadeExplode", explosionDelay); //Test new unstable code
+            rb2D.linearVelocity = Vector2.zero;
+        
+            isFlying = false;
+
+            Debug.Log($"PlayerGrenadeSystem: Граната столкнулась со стеной (слой Wall), остановлена.");
+        }
     }
 
 
