@@ -16029,6 +16029,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1108649788331556716, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1336297773218847944, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
       propertyPath: weaponSpread
       value: 5
@@ -16037,9 +16041,17 @@ PrefabInstance:
       propertyPath: uxPanel
       value: 
       objectReference: {fileID: 1707247044}
+    - target: {fileID: 5144973387855435943, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5544819621241829263, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
       propertyPath: m_Name
       value: Solder (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5814972555963810817, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7004333636978463216, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
       propertyPath: m_LocalPosition.x
@@ -23124,6 +23136,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1108649788331556716, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1336297773218847944, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
       propertyPath: weaponSpread
       value: 5
@@ -23132,9 +23148,17 @@ PrefabInstance:
       propertyPath: uxPanel
       value: 
       objectReference: {fileID: 670094113}
+    - target: {fileID: 5144973387855435943, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5544819621241829263, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
       propertyPath: m_Name
       value: Solder (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5814972555963810817, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7004333636978463216, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
       propertyPath: m_LocalPosition.x
@@ -25033,17 +25057,25 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1336297773218847944, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
-      propertyPath: bulletPrefab
-      value: 
-      objectReference: {fileID: 5368483843708479877, guid: e1ee15246cbd0b6429889b161511836d, type: 3}
+    - target: {fileID: 1108649788331556716, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3034788345095428302, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
       propertyPath: uxPanel
       value: 
       objectReference: {fileID: 140459469}
+    - target: {fileID: 5144973387855435943, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5544819621241829263, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
       propertyPath: m_Name
       value: Solder
+      objectReference: {fileID: 0}
+    - target: {fileID: 5814972555963810817, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7004333636978463216, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
       propertyPath: m_LocalPosition.x
@@ -25084,10 +25116,6 @@ PrefabInstance:
     - target: {fileID: 7004333636978463216, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 90
-      objectReference: {fileID: 0}
-    - target: {fileID: 9002614883442470770, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
-      propertyPath: maxThrowDistance
-      value: 6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

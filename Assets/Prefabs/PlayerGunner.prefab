@@ -42,7 +42,7 @@ GameObject:
   - component: {fileID: 4154239323195613741}
   - component: {fileID: 1821713987833507938}
   - component: {fileID: 6382132604192041791}
-  m_Layer: 6
+  m_Layer: 0
   m_Name: Armor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -245,7 +245,7 @@ GameObject:
   - component: {fileID: 3653442105525254125}
   - component: {fileID: 2623331730468193448}
   - component: {fileID: 9051301234339518469}
-  m_Layer: 6
+  m_Layer: 0
   m_Name: FrontArmor
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -898,7 +898,7 @@ GameObject:
   - component: {fileID: 8655192660138116752}
   - component: {fileID: 7155748530541109796}
   - component: {fileID: 2575492175447757789}
-  m_Layer: 6
+  m_Layer: 0
   m_Name: BackArmor
   m_TagString: Player
   m_Icon: {fileID: 0}
