@@ -403,7 +403,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyWeaponSystem
   shotOrigin: {fileID: 2985875989655973502}
   maxShotDistance: 6
-  weaponSpread: 7
+  weaponSpread: 5
   bulletCount: 1
   shotTime: 0.8
   magazineSize: 10

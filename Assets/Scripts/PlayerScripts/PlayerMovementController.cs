@@ -89,7 +89,7 @@ public class PlayerMovementController : MonoBehaviour
     {   
         //To do: Сейчас каждый экземпляр PlayerMovementController имеет свой Raycast. В идеале должен быть 1 глобальный рейкаст на который будут ссылаться все экземпляры (Не критично чуть позже будет доработано)
         if (PlayerGrenadePlanning.grenadePlanning == false) mousePosition = cam.ScreenToWorldPoint(Mouse.current.position.ReadValue());
-        if (UXManager.uxOpen == false) playerHit = Physics2D.Raycast(mousePosition, Vector2.zero, selectableMask);
+        if (UXManager.uxOpen == false) playerHit = Physics2D.Raycast(mousePosition, Vector2.zero, Mathf.Infinity, selectableMask);
         else if (UXManager.uxOpen == true && playerHit != default) playerHit = default;
     
         HandleLeftClick();

@@ -2,67 +2,57 @@ using UnityEngine;
 
 public class EnemyVisionSystem : MonoBehaviour
 {   
-    /* Hitbox:
-    Система поля видимости противника
-    */
-
     [Header("Настройки поля зрения:")]
-    [Tooltip("Угол поля зрения (FOV)")]
     [SerializeField] private float fieldOfView = 90f;
-    [Tooltip("Радиус обнаружения")]
     [SerializeField] private float detectionRadius = 10f;
-    [Tooltip("Дистанция для перевода огня")] //Test new code (временное тестовое решение потом переработать)
-    [SerializeField] private float distanceRotateFire = 1f; //Test new code
-    [Tooltip("Слой стены")]
+    [Tooltip("Дистанция захвата: переключение на новую цель только если она ближе этого порога")]
+    [SerializeField] private float distanceRotateFire = 1f;
     [SerializeField] private LayerMask wallLayer;
-    [Tooltip("Ближайщая цель")]
     [SerializeField] private Transform nearestTarget;
     private Transform currentTarget;
     public Transform target => nearestTarget;
 
+    private Collider2D[] overlapBuffer = new Collider2D[30];
+    private ContactFilter2D playerFilter;
 
-    
+    private float scanTimer = 0f;
+    private float scanInterval = 0.2f;
+    private Transform bestTargetCache;
+
     void Start()
     {
-        //To do: Полностью переписать систему обзора
-        //To do: Можно константу использовать для слоя (например, private const string WALL_LAYER_NAME = "Wall")
         if (wallLayer == 0) wallLayer = LayerMask.GetMask("Wall");
-        if (wallLayer == 0) Debug.LogError($"EnemyVisionSystem: {name} обьект слой Wall не был найден.");
+        if (wallLayer == 0) Debug.LogError($"EnemyVisionSystem: {name} объект слой Wall не был найден.");
+
+        playerFilter = new ContactFilter2D();
+        playerFilter.SetLayerMask(LayerMask.GetMask("Player"));
+        playerFilter.useLayerMask = true;
     }
-    
 
     void Update()
     {       
         if (PauseManager.paused == true) return;
 
-        // Находим ближайшую цель в поле зрения
-        Transform bestTarget = FindNewTarget();
+        scanTimer -= Time.deltaTime;
+        if (scanTimer <= 0f)
+        {
+            scanTimer = scanInterval;
+            bestTargetCache = FindNewTarget();
+        }
 
-        // Если есть ближайшая цель
+        Transform bestTarget = bestTargetCache;
+
+        // --- ИСПРАВЛЕННАЯ ЛОГИКА: липкость цели ---
         if (bestTarget != null)
         {
             float distanceToBest = Vector2.Distance(transform.position, bestTarget.position);
 
-            // Если дистанция до ближайшей цели МЕНЬШЕ или РАВНА distanceRotateFire
-            // ИЛИ если текущей цели нет
-            // ИЛИ текущая цель невалидна
             if (distanceToBest <= distanceRotateFire || currentTarget == null || !IsTargetValid(currentTarget))
             {
                 currentTarget = bestTarget;
             }
-            // Если текущая цель есть и она валидна
-            else
-            {
-                float distanceToCurrent = Vector2.Distance(transform.position, currentTarget.position);
-
-                // Если ближайшая цель БЛИЖЕ текущей - переключаемся
-                if (distanceToBest < distanceToCurrent)
-                {
-                    currentTarget = bestTarget;
-                }
-            }
+            // Иначе держим currentTarget
         }
-        // Если целей в поле зрения нет
         else if (currentTarget != null && !IsTargetValid(currentTarget))
         {
             currentTarget = null;
@@ -71,26 +61,21 @@ public class EnemyVisionSystem : MonoBehaviour
         nearestTarget = currentTarget;
     }
 
-
     bool IsTargetValid(Transform target)
     {
         if (target == null) return false;
 
-        // Проверка, жив ли враг
         PlayerHealthSystem health = target.GetComponent<PlayerHealthSystem>();
         if (health == null || health.dead) return false;
 
         Vector2 directionToTarget = (target.position - transform.position).normalized;
         float distance = Vector2.Distance(transform.position, target.position);
 
-        // Проверка радиуса
         if (distance > detectionRadius) return false;
 
-        // Проверка FOV
         float angle = Vector2.Angle(-transform.up, directionToTarget);
         if (angle > fieldOfView / 2) return false;
 
-        // Проверка стены
         RaycastHit2D hit = Physics2D.Raycast(transform.position, directionToTarget, distance, wallLayer);
         if (hit.collider != null) return false;
 
@@ -101,11 +86,12 @@ public class EnemyVisionSystem : MonoBehaviour
     {
         float nearestDistance = Mathf.Infinity;
         Transform newTarget = null;
-        Collider2D[] allHitColliders = Physics2D.OverlapCircleAll(transform.position, detectionRadius);
 
-        foreach (Collider2D hitCollider in allHitColliders)
+        int hitCount = Physics2D.OverlapCircle(transform.position, detectionRadius, playerFilter, overlapBuffer);
+
+        for (int i = 0; i < hitCount; i++)
         {
-            if (!hitCollider.CompareTag("Player")) continue;
+            Collider2D hitCollider = overlapBuffer[i];
 
             Vector2 directionToTarget = (hitCollider.transform.position - transform.position).normalized;
             float angle = Vector2.Angle(-transform.up, directionToTarget);
@@ -125,7 +111,6 @@ public class EnemyVisionSystem : MonoBehaviour
         }
         return newTarget;
     }
-
 
     void OnDrawGizmos()
     {

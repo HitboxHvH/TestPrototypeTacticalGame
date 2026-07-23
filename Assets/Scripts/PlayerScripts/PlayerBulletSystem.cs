@@ -21,9 +21,9 @@ public class PlayerBulletSystem : MonoBehaviour
     
 
 
-    public void BulletInitialization(Vector2 moveDirection, string wallLayerName)
+    public void BulletInitialization(Vector2 moveDirection) //To do: Если просто поставить префаб пули через редактор то пуля не будет корректно отображаться
     {   
-        indexWallLayer = LayerMask.NameToLayer(wallLayerName);
+        indexWallLayer = LayerMask.NameToLayer("Wall");
         rb2D = GetComponent<Rigidbody2D>();
         rb2D.linearVelocity = moveDirection * bulletSpeed;
         Invoke("DestroyByLifetime", destroyTime);
@@ -51,16 +51,25 @@ public class PlayerBulletSystem : MonoBehaviour
         {   
             isHit = true;
 
-            if (other.TryGetComponent<EnemyHealthSystem>(out var enemyHealthSystem))
-            {
-                enemyHealthSystem.DamageUpdate(bulletDamage, transform.position);
+            if (other.TryGetComponent<EnemyArmorPlateSystem>(out var enemyArmorPlateSystem))
+            {   
+                enemyArmorPlateSystem.ApplyArmorDamage(bulletDamage, transform.position);
             }
             else
-            {
-                Debug.LogWarning($"PlayerBulletSystem: Пуля {name} попала в {other.name}, но у него нет компонента EnemyHealthSystem.");
+            {   
+                Debug.LogWarning($"PlayerBulletSystem: Пуля {name} попала в {other.name}, но у него нет брони, проверяем здоровье...");
+
+                if (other.TryGetComponent<EnemyHealthSystem>(out var enemyHealthSystem))
+                {
+                    enemyHealthSystem.DamageUpdate(bulletDamage, transform.position);
+                }
+                else
+                {
+                    Debug.LogWarning($"PlayerBulletSystem: Пуля {name} попала в {other.name}, но у него нет компонента PlayerHealthSystem.");
+                }
             }
 
-            DestroyBulletByCollision(other);          
+            DestroyBulletByCollision(other);  
         }
         else if (other.gameObject.layer == indexWallLayer)
         {

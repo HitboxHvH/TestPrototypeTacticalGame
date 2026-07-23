@@ -49,6 +49,12 @@ public class PlayerGrenadeSystem : MonoBehaviour
 
 
 
+    void Awake()
+    {
+        spriteRenderer = GetComponent<SpriteRenderer>();//Test
+    }
+
+
     public void GrenadeInitialization(Vector2 target, Collider2D ownerCollider)
     {      
         //To do: Сделать нормальную физику гранат при столкновении
@@ -58,7 +64,6 @@ public class PlayerGrenadeSystem : MonoBehaviour
         startTime = Time.time;//Test code (Потом убрать как будет пофикшен баг)
         wallMask = LayerMask.GetMask("Wall");
         rb2D = GetComponent<Rigidbody2D>();
-        spriteRenderer = GetComponent<SpriteRenderer>();//Test
         audioSource = GetComponent<AudioSource>();
 
         Collider2D grenadeCollider = GetComponent<Collider2D>();
