@@ -231,18 +231,19 @@ public class PlayerMovementController : MonoBehaviour
 
 
     void UpdateUXIndicators()
-    {   
+    {
+        //Old stable code (Плоховатая реализация потом пересмотреть варианты решения)
         bool isHovered = isGlobalDragging == false && isGlobalRotating == false && PlayerGrenadePlanning.grenadePlanning == false && playerHit.collider != null && playerHit.collider.gameObject == gameObject;
-
+        
         //To do: Сделать так чтобы индикатор во время поворота на бойце работал а на других бойцах не работал (решение может быть в локальном и глобальном булевых переменных)
         if (isHovered == true && indicatorSpriteRenderer.enabled == false)
         {   
-            uxManager.OpenStatsIndicator();//Test new code
+            uxManager.OpenStatsIndicator();
             indicatorSpriteRenderer.enabled = true;
         }
         else if (isHovered == false && indicatorSpriteRenderer.enabled == true)
         {
-            uxManager.CloseStatsIndicator();//Test new code
+            uxManager.CloseStatsIndicator();
             indicatorSpriteRenderer.enabled = false;
         }
     }

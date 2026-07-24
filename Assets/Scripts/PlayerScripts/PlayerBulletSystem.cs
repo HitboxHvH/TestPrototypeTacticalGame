@@ -10,7 +10,7 @@ public class PlayerBulletSystem : MonoBehaviour
 
     [Header("Настройки пули:")]
     [Tooltip("Скорость пули")]
-    [SerializeField] private float bulletSpeed = 5f; 
+    [SerializeField] private float bulletSpeed = 10f; 
     [Tooltip("Урон пули")]
     [SerializeField] private float bulletDamage = 35f;
     [Tooltip("Время жизни пули")]
