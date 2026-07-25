@@ -61,6 +61,7 @@ public class PauseManager : MonoBehaviour
 
     public void PauseOn()
     {   
+        //To do: Лучше ранний выход сделать
         if (isPaused == false)
         {
             isPaused = true;
@@ -76,6 +77,7 @@ public class PauseManager : MonoBehaviour
 
     public void PauseOff()
     {   
+        //To do: Лучше ранний выход сделать
         if (isPaused == true)
         {
             isPaused = false;

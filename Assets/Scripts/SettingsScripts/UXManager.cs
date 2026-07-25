@@ -30,8 +30,8 @@ public class UXManager : MonoBehaviour
     private Image healtInfoImage;
     private TextMeshProUGUI healthInfoText;
     private TextMeshProUGUI ammoText;
-    private TextMeshProUGUI grenadeText;//Test new code
-    private TextMeshProUGUI nameText;//Test new code
+    private TextMeshProUGUI grenadeText;
+    private TextMeshProUGUI nameText;
     private EventSystem eventSystem;
     private Camera cam;
     private bool isStopped = false;
@@ -59,8 +59,8 @@ public class UXManager : MonoBehaviour
         healtInfoImage = healthInfo.GetComponent<Image>();
         healthInfoText = healthInfo.GetComponentInChildren<TextMeshProUGUI>();
         ammoText = statsIndicator.transform.Find("AmmoText").GetComponent<TextMeshProUGUI>();
-        grenadeText = statsIndicator.transform.Find("GrenadeText").GetComponent<TextMeshProUGUI>();//Test new code
-        nameText = statsIndicator.transform.Find("NameText").GetComponent<TextMeshProUGUI>(); //Test new code
+        grenadeText = statsIndicator.transform.Find("GrenadeText").GetComponent<TextMeshProUGUI>();
+        nameText = statsIndicator.transform.Find("NameText").GetComponent<TextMeshProUGUI>();
         eventSystem = EventSystem.current;
         cam = Camera.main;
     }
@@ -74,7 +74,7 @@ public class UXManager : MonoBehaviour
 
         //Test new unstable code
         if (playerHealthSystem.dead == true && isHovered == true) CloseStatsIndicator();
-        if (playerHealthSystem.dead == true) CloseStopIndicator();
+        if (playerHealthSystem.dead == true && isStopped == true) CloseStopIndicator();
 
         if (Mouse.current.leftButton.wasPressedThisFrame && isUxOpen == true && (IsPointerOverUI() == false || IsPointerOverWorldObject() == true))
         {
@@ -114,15 +114,15 @@ public class UXManager : MonoBehaviour
     }
 
 
-    public void OpenStatsIndicator()//Доработать потом
-    {   
-        //To do: Если удерживать панель открытой и перс умрет панель не закроется
+
+    public void OpenStatsIndicator()
+    {
         //To do: Свериться с референсом обновляются ли там каждый кадр данные или нет
         //To do: При открытии панели она резко скачет до  нужного места что делает не много не приятно
         isHovered = true;
         statsIndicator.SetActive(true);
-        ammoText.text = $"{playerWeaponSystem.currentAmmo}/{playerWeaponSystem.maxAmmo}";//Test new code
-        grenadeText.text = $"{playerGrenadePlanning.grenades}"; //Test new code
+        ammoText.text = $"{playerWeaponSystem.currentAmmo}/{playerWeaponSystem.maxAmmo}";
+        grenadeText.text = $"{playerGrenadePlanning.grenades}";
         nameText.text = $"{playerTransform.name}";
 
         //To do: Потом оптимизировать
@@ -141,18 +141,15 @@ public class UXManager : MonoBehaviour
             healthInfo.SetActive(true);
             healtInfoImage.color = Color.red;
             healthInfoText.color = new Color(0.4f, 0f, 0f);
-            //Здесь уже красный должен быть
         }
     }
 
-    public void CloseStatsIndicator()//Доработать потом
-    {   
-        //To do: Можно добавить лог потом
-        if (isHovered == false) return;
- 
+    public void CloseStatsIndicator()
+    {
         isHovered = false;
         statsIndicator.SetActive(false);
     }
+
 
     
     public void OpenStopIndicator()
@@ -169,8 +166,7 @@ public class UXManager : MonoBehaviour
     }
 
     public void CloseStopIndicator()
-    {   
-        //To do: Есть баг когда стоп индикатор остается на игроке после смерти
+    {
         if (isStopped == false)
         {
             Debug.Log($"UXManager: StopIndicator бойца {playerTransform.name} уже деактивирован, повторная деактивация не возможна.");
@@ -181,6 +177,7 @@ public class UXManager : MonoBehaviour
         stopIndicator.SetActive(false);
         Debug.Log($"UXManager: StopIndicator бойца {playerTransform.name} деактивирован.");
     }
+
 
 
     public void OpenUX()

@@ -201,7 +201,8 @@ public class PlayerMovementController : MonoBehaviour
             }
 
             if (isGlobalRotating == true)
-            {
+            {   
+                bodyLineRenderer.SetPosition(0, transform.position);
                 bodyLineRenderer.SetPosition(1, mousePosition);
 
                 Vector2 direction = mousePosition - (Vector2)transform.position;
