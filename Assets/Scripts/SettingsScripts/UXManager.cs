@@ -72,7 +72,9 @@ public class UXManager : MonoBehaviour
         if (isUxOpen == false && isStopped == false && isHovered == false) return;
         transform.position = new Vector3(playerTransform.position.x, playerTransform.position.y, transform.position.z);
 
+        //Test new unstable code
         if (playerHealthSystem.dead == true && isHovered == true) CloseStatsIndicator();
+        if (playerHealthSystem.dead == true) CloseStopIndicator();
 
         if (Mouse.current.leftButton.wasPressedThisFrame && isUxOpen == true && (IsPointerOverUI() == false || IsPointerOverWorldObject() == true))
         {
@@ -145,6 +147,9 @@ public class UXManager : MonoBehaviour
 
     public void CloseStatsIndicator()//Доработать потом
     {   
+        //To do: Можно добавить лог потом
+        if (isHovered == false) return;
+ 
         isHovered = false;
         statsIndicator.SetActive(false);
     }
