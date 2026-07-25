@@ -165,6 +165,7 @@ public class UXManager : MonoBehaviour
 
     public void CloseStopIndicator()
     {   
+        //To do: Есть баг когда стоп индикатор остается на игроке после смерти
         if (isStopped == false)
         {
             Debug.Log($"UXManager: StopIndicator бойца {playerTransform.name} уже деактивирован, повторная деактивация не возможна.");

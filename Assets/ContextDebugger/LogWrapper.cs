@@ -20,5 +20,17 @@ public class LogWrapper : MonoBehaviour
     void OnLogReceived(string condition, string stackTrace, LogType type)
     {
         // Обработка всех логов (чуть позже сделать сортировку логов)
+
+        // Форматируем лог с типом
+        string prefix = type switch
+        {
+            LogType.Error => "❌ ERROR",
+            LogType.Warning => "⚠️ WARNING",
+            LogType.Exception => "💥 EXCEPTION",
+            _ => "ℹ️ LOG"
+        };
+        
+        // Добавляем в статическое хранилище
+        //LogStorage.AddLog($"{prefix}: {condition}");
     }
 }

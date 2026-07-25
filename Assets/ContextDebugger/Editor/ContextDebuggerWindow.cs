@@ -3,7 +3,9 @@ using UnityEditor;
 using System.Collections.Generic;
 
 public class ContextDebuggerWindow : EditorWindow
-{
+{   
+    //Old stable console
+
     private Vector2 scrollPos;
     private int selectedTab = 0;
     private string[] tabNames = new string[0];
