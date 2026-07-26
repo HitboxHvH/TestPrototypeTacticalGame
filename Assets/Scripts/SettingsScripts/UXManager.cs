@@ -197,7 +197,7 @@ public class UXManager : MonoBehaviour
     {   
         if (wasPausedBeforeOpen == false) pauseManager.PauseOff();
         isUxOpen = false;
-        foreach (Transform child in transform) child.gameObject.SetActive(false);
+        foreach (Transform child in transform) if (child.gameObject != stopIndicator && child.gameObject != statsIndicator) child.gameObject.SetActive(false);
         Debug.Log($"UXManager: UX панель бойца {playerTransform.name} деактивирована.");
     }
 
