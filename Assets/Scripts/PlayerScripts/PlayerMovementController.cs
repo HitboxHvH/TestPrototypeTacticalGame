@@ -87,6 +87,7 @@ public class PlayerMovementController : MonoBehaviour
 
     void Update()
     {   
+        //To do: Дополнение к нижесказанной идее. Сделать 1 скрипт управляющий и сделать так чтобы он вычислял данные первый в Update а его потребители получали данные и использовали их позже допустим в  LateUpdate 
         //To do: Сейчас каждый экземпляр PlayerMovementController имеет свой Raycast. В идеале должен быть 1 глобальный рейкаст на который будут ссылаться все экземпляры (Не критично чуть позже будет доработано)
         if (PlayerGrenadePlanning.grenadePlanning == false) mousePosition = cam.ScreenToWorldPoint(Mouse.current.position.ReadValue());
         if (UXManager.uxOpen == false) playerHit = Physics2D.Raycast(mousePosition, Vector2.zero, Mathf.Infinity, selectableMask);
@@ -100,7 +101,7 @@ public class PlayerMovementController : MonoBehaviour
     }
 
 
-    void HandleLeftClick()
+    private void HandleLeftClick()
     {   
         if (Mouse.current.leftButton.wasPressedThisFrame && isGlobalRotating == false && PlayerGrenadePlanning.grenadePlanning == false && playerHit.collider != null && playerHit.collider.gameObject == gameObject)
         {   
@@ -170,19 +171,19 @@ public class PlayerMovementController : MonoBehaviour
                     rb2D.linearVelocity = Vector2.zero;
                     isPathSet = false;
                     uxManager.OpenStopIndicator();
-                    Debug.Log($"PlayerMovementController: Боец {name} остановлен isPathSet: {isPathSet}.");
+                    Debug.Log($"PlayerMovementController: Боец {name} остановлен.");
                 }
                 else
                 {
                     isPathSet = pathPoints.Count > 0;
                     uxManager.CloseStopIndicator();
-                    Debug.Log($"PlayerMovementController: Боец {name} продолжает путь isPathSet: {isPathSet}.");
+                    Debug.Log($"PlayerMovementController: Боец {name} продолжает путь.");
                 }
             }
         }
     }
 
-    void HandleRightClick()
+    private void HandleRightClick()
     {
         if (Mouse.current.rightButton.wasPressedThisFrame && isGlobalDragging == false && PlayerGrenadePlanning.grenadePlanning == false && playerHit.collider != null && playerHit.collider.gameObject == gameObject)
         {
@@ -231,12 +232,13 @@ public class PlayerMovementController : MonoBehaviour
     }
 
 
-    void UpdateUXIndicators()
+    private void UpdateUXIndicators()
     {
         //Old stable code (Плоховатая реализация потом пересмотреть варианты решения)
         bool isHovered = isGlobalDragging == false && isGlobalRotating == false && PlayerGrenadePlanning.grenadePlanning == false && playerHit.collider != null && playerHit.collider.gameObject == gameObject;
         
-        //To do: Сделать так чтобы индикатор во время поворота на бойце работал а на других бойцах не работал (решение может быть в локальном и глобальном булевых переменных)
+        //To do(prio:Medium): Индикатор остается во время планирования а также во время поворота
+        //To do(prio:Medium): Сделать так чтобы индикатор во время поворота на бойце работал а на других бойцах не работал (решение может быть в локальном и глобальном булевых переменных)
         if (isHovered == true && indicatorSpriteRenderer.enabled == false)
         {   
             uxManager.OpenStatsIndicator();
@@ -249,7 +251,7 @@ public class PlayerMovementController : MonoBehaviour
         }
     }
 
-    void UpdateMovementAudioAndAnimation()
+    private void UpdateMovementAudioAndAnimation()
     {   
         bool isMoving = isPathSet == true && rb2D.linearVelocity.magnitude > 0.1f && PauseManager.paused == false;
         legsAnimator.SetBool("IsWalking", isMoving);
@@ -264,7 +266,7 @@ public class PlayerMovementController : MonoBehaviour
         }
     }
 
-    void UpdateLegsLineRenderer()
+    private void UpdateLegsLineRenderer()
     {
         if (isPathSet && pathPoints.Count > 0 && currentPointIndex < pathPoints.Count)
         {

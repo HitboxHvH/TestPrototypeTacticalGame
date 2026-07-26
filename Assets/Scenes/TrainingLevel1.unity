@@ -9384,10 +9384,10 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 897083063}
-  - {fileID: 907111725}
-  - {fileID: 755096337}
   - {fileID: 1888965231}
+  - {fileID: 755096337}
+  - {fileID: 907111725}
+  - {fileID: 897083063}
   - {fileID: 104417541}
   - {fileID: 1278958879}
   m_Father: {fileID: 802260543}
@@ -11545,10 +11545,10 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 872316768}
-  - {fileID: 1356962695}
-  - {fileID: 1306208290}
   - {fileID: 1148413832}
+  - {fileID: 1306208290}
+  - {fileID: 1356962695}
+  - {fileID: 872316768}
   - {fileID: 305516753}
   - {fileID: 1099666818}
   m_Father: {fileID: 802260543}

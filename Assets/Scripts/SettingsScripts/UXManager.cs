@@ -14,65 +14,68 @@ public class UXManager : MonoBehaviour
     - Проксирование команд игрока к системам бойца (перезарядка, очистка пути)
     - Позиционирование панели относительно бойца в реальном времени
     To do: Сделать тотальный рефакторинг кода
+    To do: Переписать коментарий
     */
 
     [Header("Настройки:")]
     [Tooltip("Трансформ игрока")]
     [SerializeField] private Transform playerTransform;
-    private PlayerHealthSystem playerHealthSystem;
-    private PlayerMovementController playerMovementController;
-    private PlayerWeaponSystem playerWeaponSystem;
-    private PlayerGrenadePlanning playerGrenadePlanning;
-    private PauseManager pauseManager;
-    private GameObject stopIndicator;
-    private GameObject statsIndicator;
-    private GameObject healthInfo;
-    private Image healtInfoImage;
-    private TextMeshProUGUI healthInfoText;
-    private TextMeshProUGUI ammoText;
-    private TextMeshProUGUI grenadeText;
-    private TextMeshProUGUI nameText;
+    private Camera cam; //To do: Потом подтягивать значения мыши из 1 централизованного скрипта
+    private Vector2 mousePosition;
     private EventSystem eventSystem;
-    private Camera cam;
+    private bool isHovered = false; //To do: Можно будет потом теоретически ссылаться на булевую переменную isHovered из PlayerMovementController
     private bool isStopped = false;
-    private static bool isUxOpen = false;
-    private bool isHovered = false;//To do: хз можно будет потом просто ссылаться на булевую переменную из PlayerMovementController
     private bool wasPausedBeforeOpen = false;
+    private static bool isUxOpen = false;
     public bool stopped => isStopped;
     public static bool uxOpen => isUxOpen;
 
 
+    private PlayerWeaponSystem playerWeaponSystem;
+    private PlayerGrenadePlanning playerGrenadePlanning;
+    private PlayerHealthSystem playerHealthSystem; //To do: Необходимо позже добавить метод лечения
+    private PlayerMovementController playerMovementController;
+    private PauseManager pauseManager;
 
+
+    private GameObject stopIndicator; 
+    private GameObject statsIndicator;
+    private GameObject healthInfo;
+    private Image healtInfoImage;
+    private TextMeshProUGUI nameText;
+    private TextMeshProUGUI ammoText;
+    private TextMeshProUGUI grenadeText;
+    private TextMeshProUGUI healthInfoText;    
+    
+    
+    
     void Start()
     {
-        //To do: Позже сделать глобал переработку 
-        //To do: Сделать так чтобы нельзя было нажимать на кнопки где уже нет возможности воспользоваться их функционалом
         if (isUxOpen == true) isUxOpen = false;
-        playerHealthSystem = playerTransform.GetComponent<PlayerHealthSystem>();
-        playerMovementController = playerTransform.GetComponent<PlayerMovementController>();
-        playerWeaponSystem = playerTransform.GetComponent<PlayerWeaponSystem>();
-        playerGrenadePlanning = playerTransform.GetComponent<PlayerGrenadePlanning>();
-        pauseManager = FindFirstObjectByType<PauseManager>();
-        stopIndicator = transform.Find("StopIndicator").gameObject;
-        statsIndicator = transform.Find("StatsIndicator").gameObject;
-        healthInfo = statsIndicator.transform.Find("HealthInfo").gameObject;
-        healtInfoImage = healthInfo.GetComponent<Image>();
-        healthInfoText = healthInfo.GetComponentInChildren<TextMeshProUGUI>();
-        ammoText = statsIndicator.transform.Find("AmmoText").GetComponent<TextMeshProUGUI>();
-        grenadeText = statsIndicator.transform.Find("GrenadeText").GetComponent<TextMeshProUGUI>();
-        nameText = statsIndicator.transform.Find("NameText").GetComponent<TextMeshProUGUI>();
-        eventSystem = EventSystem.current;
-        cam = Camera.main;
+        cam = Camera.main; if (cam == null) Debug.LogError($"UXManager: Обьект {name} компонент Camera не найден!");
+        eventSystem = EventSystem.current; if (eventSystem == null) Debug.LogError($"UXManager: Обьект {name} компонент EventSystem не найден!");
+        playerWeaponSystem = playerTransform.GetComponent<PlayerWeaponSystem>(); if (playerWeaponSystem == null) Debug.LogError($"UXManager: Обьект {name} компонент PlayerWeaponSystem не найден!");
+        playerGrenadePlanning = playerTransform.GetComponent<PlayerGrenadePlanning>(); if (playerGrenadePlanning == null) Debug.LogError($"UXManager: Обьект {name} компонент PlayerGrenadePlanning не найден!");
+        playerHealthSystem = playerTransform.GetComponent<PlayerHealthSystem>(); if (playerHealthSystem == null) Debug.LogError($"UXManager: Обьект {name} компонент PlayerHeathSystem не найден!");
+        playerMovementController = playerTransform.GetComponent<PlayerMovementController>(); if (playerMovementController == null) Debug.LogError($"UXManager: Обьект {name} компонент PlayerMovementController не найден!");
+        pauseManager = FindFirstObjectByType<PauseManager>(); if (pauseManager == null) Debug.LogError($"UXManager: Обьект {name} компонент PauseManager не найден!");
+        stopIndicator = transform.Find("StopIndicator").gameObject; if (stopIndicator == null) Debug.LogError($"UXManager: Обьект {name} компонент StopIndicator не найден!");
+        statsIndicator = transform.Find("StatsIndicator").gameObject; if (statsIndicator == null) Debug.LogError($"UXManager: Обьект {name} компонент StatsIndicator не найден!");
+        healthInfo = statsIndicator.transform.Find("HealthInfo").gameObject; if (healthInfo == null) Debug.LogError($"UXManager: Обьект {name} компонент HealthInfo не найден!");
+        healtInfoImage = healthInfo.GetComponent<Image>(); if (healtInfoImage == null) Debug.LogError($"UXManager: Обьект {name} компонент HealthInfoImage не найден!");
+        nameText = statsIndicator.transform.Find("NameText").GetComponent<TextMeshProUGUI>(); if (nameText == null) Debug.LogError($"UXManager: Обьект {name} компонент NameText не найден!");
+        ammoText = statsIndicator.transform.Find("AmmoText").GetComponent<TextMeshProUGUI>(); if (ammoText == null) Debug.LogError($"UXManager: Обьект {name} компонент AmmoText не найден!");
+        grenadeText = statsIndicator.transform.Find("GrenadeText").GetComponent<TextMeshProUGUI>(); if (grenadeText == null) Debug.LogError($"UXManager: Обьект {name} компонент GrenadeText не найден!");
+        healthInfoText = healthInfo.GetComponentInChildren<TextMeshProUGUI>(); if (healthInfoText == null) Debug.LogError($"UXManager: Обьект {name} компонент HealthInfoText не найден!");   
     }
 
 
     void Update()
     {       
-        //To do: Опять визуальный баг с эффектом телепортации UX панели
+        //To do: Сделать так чтобы нельзя было нажимать на кнопки где уже нет возможности воспользоваться их функционалом
         if (isUxOpen == false && isStopped == false && isHovered == false) return;
         transform.position = new Vector3(playerTransform.position.x, playerTransform.position.y, transform.position.z);
-
-        //Test new unstable code
+        StatsIndicatorUpdate();
         if (playerHealthSystem.dead == true && isHovered == true) CloseStatsIndicator();
         if (playerHealthSystem.dead == true && isStopped == true) CloseStopIndicator();
 
@@ -82,51 +85,16 @@ public class UXManager : MonoBehaviour
         }
     }
 
-
-    private bool IsPointerOverUI()
-    {
-        return eventSystem != null && eventSystem.IsPointerOverGameObject();
-    }
-
-    private bool IsPointerOverWorldObject()
+    private void StatsIndicatorUpdate()
     {   
-        Vector2 mousePosition = cam.ScreenToWorldPoint(Mouse.current.position.ReadValue());
-        RaycastHit2D worldObjectHit = Physics2D.Raycast(mousePosition, Vector2.zero);
-        return worldObjectHit.collider != null;
-    }
+        //Rewrite new unstable code
+        if (isHovered == false) return;
 
-
-    public void ReloadWeapon()
-    {
-        playerWeaponSystem.ReloadWeapon();
-        CloseUX();
-    }
-    public void ClearPathPoints()
-    {   
-        playerMovementController.ClearPathPoints();
-        CloseUX();
-    }
-
-    public void UseGrenade()
-    {   
-        playerGrenadePlanning.HandleGrenadeInput();
-        CloseUX(); //To do: Если не ошибаюсь то гранаты не должны закрывать UX(Чуть позже свериться с референсом)
-    }
-
-
-
-    public void OpenStatsIndicator()
-    {
-        //To do: Свериться с референсом обновляются ли там каждый кадр данные или нет
-        //To do: При открытии панели она резко скачет до  нужного места что делает не много не приятно
-        isHovered = true;
-        statsIndicator.SetActive(true);
+        nameText.text = $"{playerTransform.name}";
         ammoText.text = $"{playerWeaponSystem.currentAmmo}/{playerWeaponSystem.maxAmmo}";
         grenadeText.text = $"{playerGrenadePlanning.grenades}";
-        nameText.text = $"{playerTransform.name}";
-
-        //To do: Потом оптимизировать
-        if (playerHealthSystem.health >= 85f)
+        
+        if (playerHealthSystem.health >= 85f) //Пока нормально но чуть позже не много подкорректировать
         {
             healthInfo.SetActive(false);
         }
@@ -144,12 +112,33 @@ public class UXManager : MonoBehaviour
         }
     }
 
+
+    private bool IsPointerOverUI()
+    {
+        return eventSystem != null && eventSystem.IsPointerOverGameObject();
+    }
+
+    private bool IsPointerOverWorldObject()
+    {   
+        mousePosition = cam.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+        RaycastHit2D worldObjectHit = Physics2D.Raycast(mousePosition, Vector2.zero);
+        return worldObjectHit.collider != null;
+    }
+
+
+    public void OpenStatsIndicator()
+    {
+        isHovered = true;
+        statsIndicator.SetActive(true);
+        Debug.Log($"UXManager: StopIndicator бойца {playerTransform.name} активирован.");
+    }
+
     public void CloseStatsIndicator()
     {
         isHovered = false;
         statsIndicator.SetActive(false);
+        Debug.Log($"UXManager: StopIndicator бойца {playerTransform.name} деактивирован.");
     }
-
 
     
     public void OpenStopIndicator()
@@ -179,7 +168,6 @@ public class UXManager : MonoBehaviour
     }
 
 
-
     public void OpenUX()
     {
         wasPausedBeforeOpen = PauseManager.paused;
@@ -203,4 +191,25 @@ public class UXManager : MonoBehaviour
         foreach (UXManager manager in allManagers) manager.CloseUX();
         Debug.Log($"UXManager: Все UX панели закрыты. Кол-во закрытых панелей: {allManagers.Length}.");
     }
+
+
+    public void ReloadWeapon() //
+    {
+        playerWeaponSystem.ReloadWeapon();
+        CloseUX();
+    }
+
+    public void UseGrenade()
+    {   
+        playerGrenadePlanning.HandleGrenadeInput();
+        CloseUX(); //To do: Если не ошибаюсь то гранаты не должны закрывать UX(Чуть позже свериться с референсом)
+    }
+
+    //To do: Тут потом будет метод лечения
+
+    public void ClearPathPoints()
+    {   
+        playerMovementController.ClearPathPoints();
+        CloseUX();
+    } 
 }
