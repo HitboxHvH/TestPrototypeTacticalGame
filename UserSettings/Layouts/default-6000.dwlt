@@ -218,8 +218,8 @@ MonoBehaviour:
     y: 0
     width: 760.8
     height: 454.4
-  m_MinSize: {x: 202, y: 226}
-  m_MaxSize: {x: 4002, y: 4026}
+  m_MinSize: {x: 200, y: 200}
+  m_MaxSize: {x: 4000, y: 4000}
   m_ActualView: {fileID: 17}
   m_Panes:
   - {fileID: 17}
@@ -281,7 +281,7 @@ MonoBehaviour:
   m_MinSize: {x: 100, y: 112}
   m_MaxSize: {x: 8096, y: 16192}
   vertical: 1
-  controlID: 128
+  controlID: 118
   draggingID: 0
 --- !u!114 &12
 MonoBehaviour:
@@ -754,7 +754,7 @@ MonoBehaviour:
       m_LastClickedID:
         m_Data: 0
       m_ExpandedIDs:
-      - m_Data: -1360
+      - m_Data: -1368
       m_RenameOverlay:
         m_UserAcceptedRename: 0
         m_Name: 
@@ -1417,9 +1417,9 @@ MonoBehaviour:
   m_AudioPlay: 0
   m_DebugDrawModesUseInteractiveLightBakingData: 0
   m_Position:
-    m_Target: {x: -2.186988, y: 0.79635715, z: 36.529575}
+    m_Target: {x: -3.3650246, y: 0.7963572, z: 36.529575}
     speed: 2
-    m_Value: {x: -2.186988, y: 0.79635715, z: 36.529575}
+    m_Value: {x: -3.3650246, y: 0.7963572, z: 36.529575}
   m_RenderMode: 0
   m_CameraMode:
     drawMode: 0
@@ -2212,9 +2212,9 @@ MonoBehaviour:
       e32: 0
       e33: 1
   m_PreviewAnimator: {fileID: 0}
-  m_AnimatorController: {fileID: 9100000, guid: c6610239454733444ae3b76dc15549c4, type: 2}
+  m_AnimatorController: {fileID: 9100000, guid: 2d0284bb91153cf47b77a50942965e13, type: 2}
   m_BreadCrumbs:
-  - m_Target: {fileID: 5389429230000168118, guid: c6610239454733444ae3b76dc15549c4, type: 2}
+  - m_Target: {fileID: 7863963828122140321, guid: 2d0284bb91153cf47b77a50942965e13, type: 2}
     m_ScrollPosition: {x: 0, y: 0}
   stateMachineGraph: {fileID: 0}
   stateMachineGraphGUI: {fileID: 0}
@@ -2548,8 +2548,8 @@ MonoBehaviour:
     m_DynamicPanelBehavior: 0
   m_ShowAlpha: 0
   m_MipLevel: 0
-  m_Zoom: 1
+  m_Zoom: -0.044999994
   m_ScrollPosition: {x: -2.1600342, y: 0}
   m_SelectedObject: {fileID: 0}
-  m_SelectedSpriteRectGUID: 00000000000000000000000000000000
+  m_SelectedSpriteRectGUID: 5e97eb03825dee720800000000000000
   m_LastUsedModuleTypeName: UnityEditor.U2D.Sprites.SpriteFrameModule

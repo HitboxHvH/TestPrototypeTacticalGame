@@ -52,9 +52,9 @@ public class PlayerMovementController : MonoBehaviour
 
 
     //Test new unstable code
-    private bool isLocalHovered = false;
+    [SerializeField] private bool isLocalHovered = false;
     private static bool isGlobalHovered = false;
-    //public static bool isHovered => isGlobalHovehed; 
+    public bool isHovered => isLocalHovered; //Test new unstable code
 
 
 
@@ -244,15 +244,16 @@ public class PlayerMovementController : MonoBehaviour
 
     private void UpdateUXIndicators()
     {   
+        //To do (low): Требуется полностью вынести всю логику UX из этого скрипта в скрипт UX manager 
         //To do: Есть баг когда индикатор поворачивается за бойцом
-        //To do: Есть баг со StatsIndicator (он иногда отображается хотя не должен) надо будет позже разобраться. Возможное решение рефакторинг
-        isLocalHovered = isGlobalDragging == false && isGlobalRotating == false && PlayerGrenadePlanning.grenadePlanning == false && playerHit.collider != null && playerHit.collider.gameObject == gameObject;
         isGlobalHovered = isLocalDragging && isGlobalDragging == true || isLocalRotating && isGlobalRotating == true;
-
+        isLocalHovered = isGlobalDragging == false && isGlobalRotating == false && PlayerGrenadePlanning.grenadePlanning == false && playerHit.collider != null && playerHit.collider.gameObject == gameObject;
+        
         //Old stable code
         if (isGlobalHovered == true || isLocalHovered == true)
         {
             if (isLocalHovered == true) uxManager.OpenStatsIndicator();
+            else uxManager.CloseStatsIndicator(); //Test new unstable code
             indicatorSpriteRenderer.enabled = true;
         }
         else if (isLocalHovered == false && isGlobalDragging == false && isGlobalRotating == false)

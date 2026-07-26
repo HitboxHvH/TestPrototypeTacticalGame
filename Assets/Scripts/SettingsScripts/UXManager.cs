@@ -84,11 +84,12 @@ public class UXManager : MonoBehaviour
     void Update()
     {       
         //To do: Сделать так чтобы нельзя было нажимать на кнопки где уже нет возможности воспользоваться их функционалом
-        if (isUxOpen == false && isStopped == false && isHovered == false) return;
+        //if (isUxOpen == false && isStopped == false && isHovered == false) return; // Old stable code
+        if (isUxOpen == false && isStopped == false && playerMovementController.isHovered == false) return;
         transform.position = new Vector3(playerTransform.position.x, playerTransform.position.y, transform.position.z);
         StatsIndicatorUpdate();
         UpdateButtonsState();
-        if (playerHealthSystem.dead == true && isHovered == true) CloseStatsIndicator();
+        //if (playerHealthSystem.dead == true && isHovered == true) CloseStatsIndicator(); //Old stable code
         if (playerHealthSystem.dead == true && isStopped == true) CloseStopIndicator();
         if (Mouse.current.leftButton.wasPressedThisFrame && isUxOpen == true && (IsPointerOverUI() == false || IsPointerOverWorldObject() == true)) CloseAllUX();
     }
@@ -96,7 +97,7 @@ public class UXManager : MonoBehaviour
     private void StatsIndicatorUpdate()
     {   
         //Rewrite new unstable code
-        if (isHovered == false) return;
+        if (isHovered == false) return; //Old stable code
 
         nameText.text = $"{playerTransform.name}";
         ammoText.text = $"{playerWeaponSystem.currentAmmo}/{playerWeaponSystem.maxAmmo}";
