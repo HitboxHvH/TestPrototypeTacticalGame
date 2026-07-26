@@ -82,7 +82,6 @@ public class PauseManager : MonoBehaviour
         {
             isPaused = false;
             Time.timeScale = 1f;
-            if (UXManager.uxOpen == true) UXManager.CloseAllUX();
             image.sprite = unPausedSprite;
             Debug.Log($"PauseManager: Игра продолжается. TimeScale: {Time.timeScale}. Image Sprite: {image.sprite}.");
         }

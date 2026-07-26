@@ -3,7 +3,6 @@ using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using UnityEngine;
 using TMPro;
-using UnityEditor.EditorTools;
 
 public class UXManager : MonoBehaviour
 {       
@@ -20,15 +19,14 @@ public class UXManager : MonoBehaviour
 
     [Header("Настройки:")]
     [Tooltip("Кнопка перезарядки")]
-    [SerializeField] private Button reloadButton; //Test new unstable code (Добавить автонахождение в старт в случае если null)
+    [SerializeField] private Button reloadButton;
     [Tooltip("Кнопка гранаты")]
-    [SerializeField] private Button grenadeButton; //Test new unstable code
+    [SerializeField] private Button grenadeButton;
     //Тут кнопка лечения будет
     [Tooltip("Кнопка очистки")]
-    [SerializeField] private Button clearButton; //Test new unstable code
+    [SerializeField] private Button clearButton;
     [Tooltip("Трансформ игрока")]
     [SerializeField] private Transform playerTransform;
-    //To do: Добавить получение кнопок отвечабщих за перезарядку очистку и гранаты сериалайз + автопоиск в дочерках
     private Camera cam; //To do: Потом подтягивать значения мыши из 1 централизованного скрипта
     private Vector2 mousePosition;
     private EventSystem eventSystem;
@@ -187,7 +185,7 @@ public class UXManager : MonoBehaviour
 
 
     public void OpenUX()
-    {
+    {   
         wasPausedBeforeOpen = PauseManager.paused;
         if (wasPausedBeforeOpen == false) pauseManager.PauseOn();
         isUxOpen = true;
@@ -196,7 +194,7 @@ public class UXManager : MonoBehaviour
     }
 
     public void CloseUX()
-    {
+    {   
         if (wasPausedBeforeOpen == false) pauseManager.PauseOff();
         isUxOpen = false;
         foreach (Transform child in transform) child.gameObject.SetActive(false);
