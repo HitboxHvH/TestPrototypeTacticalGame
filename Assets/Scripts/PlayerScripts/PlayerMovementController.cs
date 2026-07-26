@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine.InputSystem;
 using UnityEngine;
+using NUnit.Framework;
 
 public class PlayerMovementController : MonoBehaviour
 {
@@ -48,6 +49,14 @@ public class PlayerMovementController : MonoBehaviour
     private LayerMask pathBlockLayer;
     private bool isPathSet = false;
     public bool hasPath => isPathSet;
+
+
+    //Test new unstable code
+    private bool isLocalHovered = false;
+    private static bool isGlobalHovered = false;
+    //public static bool isHovered => isGlobalHovehed; 
+
+
 
 
     [Header("Настройки отображения:")]
@@ -156,7 +165,7 @@ public class PlayerMovementController : MonoBehaviour
         }
 
         if (Mouse.current.leftButton.wasReleasedThisFrame && isLocalDragging == true)
-        {   
+        {
             isLocalDragging = false;
         
             if (isGlobalDragging == true)
@@ -167,7 +176,6 @@ public class PlayerMovementController : MonoBehaviour
             }
             else
             {   
-                //To do: Есть баг когда ставишь стоп индикатор открываешь UX а потом выходишь из него путем нажатия не на UX закрывается стоп индикатор
                 if (uxManager.stopped == false)
                 {   
                     rb2D.linearVelocity = Vector2.zero;
@@ -235,18 +243,19 @@ public class PlayerMovementController : MonoBehaviour
 
 
     private void UpdateUXIndicators()
-    {
-        //Old stable code (Плоховатая реализация потом пересмотреть варианты решения)
-        bool isHovered = isGlobalDragging == false && isGlobalRotating == false && PlayerGrenadePlanning.grenadePlanning == false && playerHit.collider != null && playerHit.collider.gameObject == gameObject;
-        
-        //To do(prio:Medium): Индикатор остается во время планирования а также во время поворота
-        //To do(prio:Medium): Сделать так чтобы индикатор во время поворота на бойце работал а на других бойцах не работал (решение может быть в локальном и глобальном булевых переменных)
-        if (isHovered == true && indicatorSpriteRenderer.enabled == false)
-        {   
-            uxManager.OpenStatsIndicator();
+    {   
+        //To do: Есть баг когда индикатор поворачивается за бойцом
+        //To do: Есть баг со StatsIndicator (он иногда отображается хотя не должен) надо будет позже разобраться. Возможное решение рефакторинг
+        isLocalHovered = isGlobalDragging == false && isGlobalRotating == false && PlayerGrenadePlanning.grenadePlanning == false && playerHit.collider != null && playerHit.collider.gameObject == gameObject;
+        isGlobalHovered = isLocalDragging && isGlobalDragging == true || isLocalRotating && isGlobalRotating == true;
+
+        //Old stable code
+        if (isGlobalHovered == true || isLocalHovered == true)
+        {
+            if (isLocalHovered == true) uxManager.OpenStatsIndicator();
             indicatorSpriteRenderer.enabled = true;
         }
-        else if (isHovered == false && indicatorSpriteRenderer.enabled == true)
+        else if (isLocalHovered == false && isGlobalDragging == false && isGlobalRotating == false)
         {
             uxManager.CloseStatsIndicator();
             indicatorSpriteRenderer.enabled = false;
