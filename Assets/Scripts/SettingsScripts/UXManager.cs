@@ -3,6 +3,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using UnityEngine;
 using TMPro;
+using UnityEditor.EditorTools;
 
 public class UXManager : MonoBehaviour
 {       
@@ -18,8 +19,16 @@ public class UXManager : MonoBehaviour
     */
 
     [Header("Настройки:")]
+    [Tooltip("Кнопка перезарядки")]
+    [SerializeField] private Button reloadButton; //Test new unstable code (Добавить автонахождение в старт в случае если null)
+    [Tooltip("Кнопка гранаты")]
+    [SerializeField] private Button grenadeButton; //Test new unstable code
+    //Тут кнопка лечения будет
+    [Tooltip("Кнопка очистки")]
+    [SerializeField] private Button clearButton; //Test new unstable code
     [Tooltip("Трансформ игрока")]
     [SerializeField] private Transform playerTransform;
+    //To do: Добавить получение кнопок отвечабщих за перезарядку очистку и гранаты сериалайз + автопоиск в дочерках
     private Camera cam; //To do: Потом подтягивать значения мыши из 1 централизованного скрипта
     private Vector2 mousePosition;
     private EventSystem eventSystem;
@@ -52,6 +61,10 @@ public class UXManager : MonoBehaviour
     void Start()
     {
         if (isUxOpen == true) isUxOpen = false;
+        if (reloadButton == null) reloadButton = transform.Find("ReloadButton")?.GetComponent<Button>(); if (reloadButton == null) Debug.LogError($"UXManager: Обьект {name} компонент ReloadButton не найден!");
+        if (grenadeButton == null) grenadeButton = transform.Find("GrenadeButton")?.GetComponent<Button>(); if (grenadeButton == null) Debug.LogError($"UXManager: Обьект {name} компонент GrenadeButton не найден!");
+        //To do: Здесь добавить кнопку лечения
+        if (clearButton == null) clearButton = transform.Find("ClearButton")?.GetComponent<Button>(); if (clearButton == null) Debug.LogError($"UXManager: Обьект {name} компонент ClearButton не найден!");
         cam = Camera.main; if (cam == null) Debug.LogError($"UXManager: Обьект {name} компонент Camera не найден!");
         eventSystem = EventSystem.current; if (eventSystem == null) Debug.LogError($"UXManager: Обьект {name} компонент EventSystem не найден!");
         playerWeaponSystem = playerTransform.GetComponent<PlayerWeaponSystem>(); if (playerWeaponSystem == null) Debug.LogError($"UXManager: Обьект {name} компонент PlayerWeaponSystem не найден!");
@@ -76,13 +89,10 @@ public class UXManager : MonoBehaviour
         if (isUxOpen == false && isStopped == false && isHovered == false) return;
         transform.position = new Vector3(playerTransform.position.x, playerTransform.position.y, transform.position.z);
         StatsIndicatorUpdate();
+        UpdateButtonsState();
         if (playerHealthSystem.dead == true && isHovered == true) CloseStatsIndicator();
         if (playerHealthSystem.dead == true && isStopped == true) CloseStopIndicator();
-
-        if (Mouse.current.leftButton.wasPressedThisFrame && isUxOpen == true && (IsPointerOverUI() == false || IsPointerOverWorldObject() == true))
-        {
-            CloseAllUX();
-        }
+        if (Mouse.current.leftButton.wasPressedThisFrame && isUxOpen == true && (IsPointerOverUI() == false || IsPointerOverWorldObject() == true)) CloseAllUX();
     }
 
     private void StatsIndicatorUpdate()
@@ -110,6 +120,14 @@ public class UXManager : MonoBehaviour
             healtInfoImage.color = Color.red;
             healthInfoText.color = new Color(0.4f, 0f, 0f);
         }
+    }
+
+    private void UpdateButtonsState()
+    {
+        if (reloadButton != null) reloadButton.interactable = playerWeaponSystem.currentAmmo < playerWeaponSystem.maxAmmo + 1;
+        if (grenadeButton != null) grenadeButton.interactable = playerGrenadePlanning.grenades > 0;
+        //To do: тут будет кнопка лечения
+        if (clearButton != null) clearButton.interactable = playerMovementController.hasPath == true;
     }
 
 
@@ -193,7 +211,7 @@ public class UXManager : MonoBehaviour
     }
 
 
-    public void ReloadWeapon() //
+    public void ReloadWeapon()
     {
         playerWeaponSystem.ReloadWeapon();
         CloseUX();

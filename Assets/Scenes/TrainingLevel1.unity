@@ -9409,6 +9409,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 54b988aaacd40994a91ad5ccde5735c7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UXManager
+  reloadButton: {fileID: 1888965232}
+  grenadeButton: {fileID: 755096341}
+  clearButton: {fileID: 907111726}
   playerTransform: {fileID: 567588611}
 --- !u!1 &166395924
 GameObject:
@@ -11570,6 +11573,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 54b988aaacd40994a91ad5ccde5735c7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UXManager
+  reloadButton: {fileID: 1148413835}
+  grenadeButton: {fileID: 1306208292}
+  clearButton: {fileID: 1356962698}
   playerTransform: {fileID: 1846501428}
 --- !u!1 &680344017
 GameObject:

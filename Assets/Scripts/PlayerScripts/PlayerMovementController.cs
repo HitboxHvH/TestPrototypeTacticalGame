@@ -47,6 +47,7 @@ public class PlayerMovementController : MonoBehaviour
     private int currentPointIndex = 0;
     private LayerMask pathBlockLayer;
     private bool isPathSet = false;
+    public bool hasPath => isPathSet;
 
 
     [Header("Настройки отображения:")]
@@ -165,7 +166,8 @@ public class PlayerMovementController : MonoBehaviour
                 Debug.Log($"PlayerMovementController: Боец {name} идёт по пути из {pathPoints.Count} точек.");
             }
             else
-            {
+            {   
+                //To do: Есть баг когда ставишь стоп индикатор открываешь UX а потом выходишь из него путем нажатия не на UX закрывается стоп индикатор
                 if (uxManager.stopped == false)
                 {   
                     rb2D.linearVelocity = Vector2.zero;
