@@ -14,9 +14,9 @@ public class PlayerHealthSystem : MonoBehaviour
 
     private float maxHealth = 100f;
     private float currentHealth;
-    public float health => currentHealth; //Rename +ставить проперти в конце блока
+    public float health => currentHealth;
     private bool isDead;
-    public bool dead => isDead; //To do: Есть предположение что не нужен проперти для флага isDead
+    public bool dead => isDead;
 
 
     private Animator animator;

@@ -176,8 +176,7 @@ public class PlayerMovementController : MonoBehaviour
             }
             else
             {   
-                //if (uxManager.stopped == false)
-                if (uxManager.stopped == true)
+                if (uxManager.stopped == false)
                 {   
                     rb2D.linearVelocity = Vector2.zero;
                     isPathSet = false;
