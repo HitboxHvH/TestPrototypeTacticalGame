@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine.InputSystem;
 using UnityEngine;
+using NUnit.Framework;
 
 public class PlayerMovementController : MonoBehaviour
 {
@@ -47,6 +48,15 @@ public class PlayerMovementController : MonoBehaviour
     private int currentPointIndex = 0;
     private LayerMask pathBlockLayer;
     private bool isPathSet = false;
+    public bool hasPath => isPathSet;
+
+
+    //Test new unstable code
+    private bool isLocalHovered = false;
+    private static bool isGlobalHovered = false;
+    public bool isHovered => isLocalHovered; //Test new unstable code
+
+
 
 
     [Header("Настройки отображения:")]
@@ -87,6 +97,7 @@ public class PlayerMovementController : MonoBehaviour
 
     void Update()
     {   
+        //To do: Дополнение к нижесказанной идее. Сделать 1 скрипт управляющий и сделать так чтобы он вычислял данные первый в Update а его потребители получали данные и использовали их позже допустим в  LateUpdate 
         //To do: Сейчас каждый экземпляр PlayerMovementController имеет свой Raycast. В идеале должен быть 1 глобальный рейкаст на который будут ссылаться все экземпляры (Не критично чуть позже будет доработано)
         if (PlayerGrenadePlanning.grenadePlanning == false) mousePosition = cam.ScreenToWorldPoint(Mouse.current.position.ReadValue());
         if (UXManager.uxOpen == false) playerHit = Physics2D.Raycast(mousePosition, Vector2.zero, Mathf.Infinity, selectableMask);
@@ -100,7 +111,7 @@ public class PlayerMovementController : MonoBehaviour
     }
 
 
-    void HandleLeftClick()
+    private void HandleLeftClick()
     {   
         if (Mouse.current.leftButton.wasPressedThisFrame && isGlobalRotating == false && PlayerGrenadePlanning.grenadePlanning == false && playerHit.collider != null && playerHit.collider.gameObject == gameObject)
         {   
@@ -154,7 +165,7 @@ public class PlayerMovementController : MonoBehaviour
         }
 
         if (Mouse.current.leftButton.wasReleasedThisFrame && isLocalDragging == true)
-        {   
+        {
             isLocalDragging = false;
         
             if (isGlobalDragging == true)
@@ -164,25 +175,26 @@ public class PlayerMovementController : MonoBehaviour
                 Debug.Log($"PlayerMovementController: Боец {name} идёт по пути из {pathPoints.Count} точек.");
             }
             else
-            {
-                if (uxManager.stopped == false)
+            {   
+                //if (uxManager.stopped == false)
+                if (uxManager.stopped == true)
                 {   
                     rb2D.linearVelocity = Vector2.zero;
                     isPathSet = false;
                     uxManager.OpenStopIndicator();
-                    Debug.Log($"PlayerMovementController: Боец {name} остановлен isPathSet: {isPathSet}.");
+                    Debug.Log($"PlayerMovementController: Боец {name} остановлен.");
                 }
                 else
                 {
                     isPathSet = pathPoints.Count > 0;
                     uxManager.CloseStopIndicator();
-                    Debug.Log($"PlayerMovementController: Боец {name} продолжает путь isPathSet: {isPathSet}.");
+                    Debug.Log($"PlayerMovementController: Боец {name} продолжает путь.");
                 }
             }
         }
     }
 
-    void HandleRightClick()
+    private void HandleRightClick()
     {
         if (Mouse.current.rightButton.wasPressedThisFrame && isGlobalDragging == false && PlayerGrenadePlanning.grenadePlanning == false && playerHit.collider != null && playerHit.collider.gameObject == gameObject)
         {
@@ -201,7 +213,8 @@ public class PlayerMovementController : MonoBehaviour
             }
 
             if (isGlobalRotating == true)
-            {
+            {   
+                bodyLineRenderer.SetPosition(0, transform.position);
                 bodyLineRenderer.SetPosition(1, mousePosition);
 
                 Vector2 direction = mousePosition - (Vector2)transform.position;
@@ -230,24 +243,29 @@ public class PlayerMovementController : MonoBehaviour
     }
 
 
-    void UpdateUXIndicators()
+    private void UpdateUXIndicators()
     {   
-        bool isHovered = isGlobalDragging == false && isGlobalRotating == false && PlayerGrenadePlanning.grenadePlanning == false && playerHit.collider != null && playerHit.collider.gameObject == gameObject;
-
-        //To do: Сделать так чтобы индикатор во время поворота на бойце работал а на других бойцах не работал (решение может быть в локальном и глобальном булевых переменных)
-        if (isHovered == true && indicatorSpriteRenderer.enabled == false)
-        {   
-            uxManager.OpenStatsIndicator();//Test new code
+        //To do: в игре референсе при зажатии пкм автоматом закрывается StatsIndicator
+        //To do (low): Требуется полностью вынести всю логику UX из этого скрипта в скрипт UX manager 
+        //To do: Есть баг когда индикатор поворачивается за бойцом
+        isGlobalHovered = isLocalDragging && isGlobalDragging == true || isLocalRotating && isGlobalRotating == true;
+        isLocalHovered = isGlobalDragging == false && isGlobalRotating == false && PlayerGrenadePlanning.grenadePlanning == false && playerHit.collider != null && playerHit.collider.gameObject == gameObject;
+        
+        //Old stable code
+        if (isGlobalHovered == true || isLocalHovered == true)
+        {
+            if (isLocalHovered == true) uxManager.OpenStatsIndicator();
+            else uxManager.CloseStatsIndicator(); //Test new unstable code
             indicatorSpriteRenderer.enabled = true;
         }
-        else if (isHovered == false && indicatorSpriteRenderer.enabled == true)
+        else if (isLocalHovered == false && isGlobalDragging == false && isGlobalRotating == false)
         {
-            uxManager.CloseStatsIndicator();//Test new code
+            uxManager.CloseStatsIndicator();
             indicatorSpriteRenderer.enabled = false;
         }
     }
 
-    void UpdateMovementAudioAndAnimation()
+    private void UpdateMovementAudioAndAnimation()
     {   
         bool isMoving = isPathSet == true && rb2D.linearVelocity.magnitude > 0.1f && PauseManager.paused == false;
         legsAnimator.SetBool("IsWalking", isMoving);
@@ -262,7 +280,7 @@ public class PlayerMovementController : MonoBehaviour
         }
     }
 
-    void UpdateLegsLineRenderer()
+    private void UpdateLegsLineRenderer()
     {
         if (isPathSet && pathPoints.Count > 0 && currentPointIndex < pathPoints.Count)
         {

@@ -25,6 +25,7 @@ public class PlayerGrenadeSystem : MonoBehaviour
     private float largeExplosionRadius = 0f; //Test Потом значения подобрать
     private float smallExplosionDamage = 0f; //Test Потом значения подобрать
     private bool isFlying = false; //можно ренеймнуть
+    private bool hasExploded = false;
     private Vector2 targetPosition;
     private LayerMask wallMask;
     private Rigidbody2D rb2D;
@@ -60,6 +61,7 @@ public class PlayerGrenadeSystem : MonoBehaviour
         //To do: Сделать нормальную физику гранат при столкновении
         //To do: Есть баг когда граната летит и нажимаем паузу она становится невидимой
         //To do: null гарды потом добавить
+        hasExploded = false;
         hasStarted = true;//Test code (Потом убрать как будет пофикшен баг)
         startTime = Time.time;//Test code (Потом убрать как будет пофикшен баг)
         wallMask = LayerMask.GetMask("Wall");
@@ -112,6 +114,8 @@ public class PlayerGrenadeSystem : MonoBehaviour
 
     void GrenadeExplode()
     {   
+        if (hasExploded) return; // ⬅️ ЕСЛИ УЖЕ ВЗОРВАЛАСЬ — ВЫХОД
+        hasExploded = true;
         //To do: Не много переставить потом
         isFlying = false;
         //GetComponent<SpriteRenderer>().enabled = false; //старый рабочий вариант
@@ -151,7 +155,7 @@ public class PlayerGrenadeSystem : MonoBehaviour
     void OnCollisionEnter2D(Collision2D collision) //Test new unstable code
     {
         // Если граната уже не летит — пропускаем
-        //if (!isFlying) return;
+        if (!isFlying) return;
 
         //To do: Потом добавить небольшой отскок при столкновении со стеной пока просто стоп временное решение (до переработки системы)
         // ⬇️ ПРОВЕРКА ПО СЛОЮ WALL 

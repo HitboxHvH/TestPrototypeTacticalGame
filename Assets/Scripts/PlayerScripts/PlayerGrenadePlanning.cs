@@ -18,6 +18,7 @@ public class PlayerGrenadePlanning : MonoBehaviour
     [SerializeField] private int maxGrenades = 2;
     private int currentGrenades;
     public int grenades => currentGrenades;
+    //To do: есть баг когда гранаты летят бесконечно сделать как то фикс этого бага
 
 
     [Header("Настройки планирования:")]

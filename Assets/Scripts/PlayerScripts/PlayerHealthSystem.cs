@@ -15,7 +15,7 @@ public class PlayerHealthSystem : MonoBehaviour
     private float maxHealth = 100f;
     private float currentHealth;
     public float health => currentHealth; //Rename +ставить проперти в конце блока
-    private bool isDead = false;
+    private bool isDead;
     public bool dead => isDead; //To do: Есть предположение что не нужен проперти для флага isDead
 
 
@@ -87,6 +87,7 @@ public class PlayerHealthSystem : MonoBehaviour
         playerWeaponSystem.StopAllCoroutines();
         playerWeaponSystem.enabled = false;
         playerVisionSystem.enabled = false;
+        //To do: Добавить выключение панели
         playerMovementController.enabled = false;
         GetComponent<SpriteRenderer>().sortingOrder = 1;
         bodyLineRenderer.enabled = false; //To do Пока просто компонент отрубаем но в будующем надо будет именно очищать

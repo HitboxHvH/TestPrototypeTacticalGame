@@ -106,7 +106,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 852ca54f03da09d40944b85548d9904a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerBulletSystem
-  bulletSpeed: 5
+  bulletSpeed: 10
   bulletDamage: 35
   destroyTime: 2
 --- !u!61 &4124807026651934517

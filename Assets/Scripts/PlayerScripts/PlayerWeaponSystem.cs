@@ -9,6 +9,7 @@ public class PlayerWeaponSystem : MonoBehaviour
     выпуск использованных пуль и магазинов на пол 
     время перезарядки, задержки между выстрелами а также время реакции игрока на противника
 
+    To do: Предложение по оптимизации использовать Job System или простые встроенные using System.Threading;
     To do:
     Сделать потом максимальную дистанцию выстрела под каждый вид оружия, +сделать окно для того чтобы боец упел заметить цель а потом только выстрелить
     (Позже на будующее) Сделать один класс оружия а после его наследовать и добавлять необходимый функционал
@@ -45,6 +46,18 @@ public class PlayerWeaponSystem : MonoBehaviour
     public int maxAmmo => magazineSize;
     public int currentAmmo => ammoInMagazine;
     
+
+    //Test new unstable code
+    [Header("Настройки отображения")]
+    [Tooltip("Обьект где играет анимация")]
+    [SerializeField] private GameObject animationObject; //ПОтом автополучение добавить через старт
+    [Tooltip("Аниматор")]
+    [SerializeField] private Animator animator;
+    [Tooltip("Анимация полной перезарядки")]
+    [SerializeField] private AnimationClip fullReloadClip;
+    [Tooltip("Анимация тактической перезарядки")]
+    [SerializeField] private AnimationClip tacticalReloadClip;
+
 
     [Header("Настройки префабов:")]
     [Tooltip("Префаб выпускаемой пули")]
@@ -188,6 +201,7 @@ public class PlayerWeaponSystem : MonoBehaviour
                 reloadType = "тактическую";
                 Debug.Log($"PlayerWeaponSystem: Боец {name} начал {reloadType} перезарядку. Текущий обьем магазина: {ammoInMagazine}/{magazineSize}");
                 //To do: Добавить анимацию тактической перезарядки (на персе + ux анимацию круговую)
+                animationObject.SetActive(true); animator.SetTrigger(tacticalReloadClip.name); //Test new unstable code
                 audioSource.PlayOneShot(tacticalReloadAudio);
                 yield return new WaitForSeconds(tacticalReloadTime);
                 ammoInMagazine = magazineSize + 1;
@@ -197,12 +211,14 @@ public class PlayerWeaponSystem : MonoBehaviour
                 reloadType = "полную";
                 Debug.Log($"PlayerWeaponSystem: Боец {name} начал {reloadType} перезарядку. Текущий обьем магазина: {ammoInMagazine}/{magazineSize}");
                 //To do: Добавить анимацию полной перезарядки (на персе + ux анимацию круговую)
+                animationObject.SetActive(true); animator.SetTrigger(fullReloadClip.name); //Test new unstable code
                 audioSource.PlayOneShot(fullReloadAudio);
                 yield return new WaitForSeconds(fullReloadTime);
                 ammoInMagazine = magazineSize;
             }
 
             isReloading = false;
+            //animationObject.SetActive(false);//Test new unstable code
             Debug.Log($"PlayerWeaponSystem: Боец {name} закончил {reloadType} перезарядку. Текущий обьем магазина: {ammoInMagazine}/{magazineSize}");
         }
     }
