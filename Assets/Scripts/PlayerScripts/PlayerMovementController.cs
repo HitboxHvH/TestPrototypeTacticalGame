@@ -52,7 +52,7 @@ public class PlayerMovementController : MonoBehaviour
 
 
     //Test new unstable code
-    [SerializeField] private bool isLocalHovered = false;
+    private bool isLocalHovered = false;
     private static bool isGlobalHovered = false;
     public bool isHovered => isLocalHovered; //Test new unstable code
 
@@ -176,7 +176,8 @@ public class PlayerMovementController : MonoBehaviour
             }
             else
             {   
-                if (uxManager.stopped == false)
+                //if (uxManager.stopped == false)
+                if (uxManager.stopped == true)
                 {   
                     rb2D.linearVelocity = Vector2.zero;
                     isPathSet = false;
@@ -244,6 +245,7 @@ public class PlayerMovementController : MonoBehaviour
 
     private void UpdateUXIndicators()
     {   
+        //To do: в игре референсе при зажатии пкм автоматом закрывается StatsIndicator
         //To do (low): Требуется полностью вынести всю логику UX из этого скрипта в скрипт UX manager 
         //To do: Есть баг когда индикатор поворачивается за бойцом
         isGlobalHovered = isLocalDragging && isGlobalDragging == true || isLocalRotating && isGlobalRotating == true;

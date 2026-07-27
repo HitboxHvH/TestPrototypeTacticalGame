@@ -45,6 +45,7 @@ public class UXManager : MonoBehaviour
     private PauseManager pauseManager;
 
 
+    private GameObject reloadAnimation; //Test new unstable code
     private GameObject stopIndicator; 
     private GameObject statsIndicator;
     private GameObject healthInfo;
@@ -70,6 +71,7 @@ public class UXManager : MonoBehaviour
         playerHealthSystem = playerTransform.GetComponent<PlayerHealthSystem>(); if (playerHealthSystem == null) Debug.LogError($"UXManager: Обьект {name} компонент PlayerHeathSystem не найден!");
         playerMovementController = playerTransform.GetComponent<PlayerMovementController>(); if (playerMovementController == null) Debug.LogError($"UXManager: Обьект {name} компонент PlayerMovementController не найден!");
         pauseManager = FindFirstObjectByType<PauseManager>(); if (pauseManager == null) Debug.LogError($"UXManager: Обьект {name} компонент PauseManager не найден!");
+        reloadAnimation = transform.Find("ReloadAnimation").gameObject; //Test new unstable code
         stopIndicator = transform.Find("StopIndicator").gameObject; if (stopIndicator == null) Debug.LogError($"UXManager: Обьект {name} компонент StopIndicator не найден!");
         statsIndicator = transform.Find("StatsIndicator").gameObject; if (statsIndicator == null) Debug.LogError($"UXManager: Обьект {name} компонент StatsIndicator не найден!");
         healthInfo = statsIndicator.transform.Find("HealthInfo").gameObject; if (healthInfo == null) Debug.LogError($"UXManager: Обьект {name} компонент HealthInfo не найден!");
@@ -82,21 +84,20 @@ public class UXManager : MonoBehaviour
 
 
     void Update()
-    {       
-        //To do: Сделать так чтобы нельзя было нажимать на кнопки где уже нет возможности воспользоваться их функционалом
-        //if (isUxOpen == false && isStopped == false && isHovered == false) return; // Old stable code
-        if (isUxOpen == false && isStopped == false && playerMovementController.isHovered == false) return;
+    {
+        //if (isUxOpen == false && isStopped == false && isHovered == false) return;
         transform.position = new Vector3(playerTransform.position.x, playerTransform.position.y, transform.position.z);
         StatsIndicatorUpdate();
         UpdateButtonsState();
-        //if (playerHealthSystem.dead == true && isHovered == true) CloseStatsIndicator(); //Old stable code
+        if (playerHealthSystem.dead == true && reloadAnimation.activeSelf == true) reloadAnimation.SetActive(false); //Test new unstable code 
+        if (playerHealthSystem.dead == true && isHovered == true) CloseStatsIndicator();
         if (playerHealthSystem.dead == true && isStopped == true) CloseStopIndicator();
         if (Mouse.current.leftButton.wasPressedThisFrame && isUxOpen == true && (IsPointerOverUI() == false || IsPointerOverWorldObject() == true)) CloseAllUX();
     }
 
     private void StatsIndicatorUpdate()
     {   
-        //Rewrite new unstable code
+        //To do (low): Rewrite new unstable code 
         if (isHovered == false) return; //Old stable code
 
         nameText.text = $"{playerTransform.name}";
@@ -144,17 +145,21 @@ public class UXManager : MonoBehaviour
 
 
     public void OpenStatsIndicator()
-    {
+    {   
+        if (isHovered == true) return; //Test new unstable code
+
         isHovered = true;
         statsIndicator.SetActive(true);
-        Debug.Log($"UXManager: StopIndicator бойца {playerTransform.name} активирован.");
+        Debug.Log($"UXManager: StatsIndicator бойца {playerTransform.name} активирован.");
     }
 
     public void CloseStatsIndicator()
-    {
+    {   
+        if (isHovered == false) return; //Test new unstable code
+
         isHovered = false;
         statsIndicator.SetActive(false);
-        Debug.Log($"UXManager: StopIndicator бойца {playerTransform.name} деактивирован.");
+        Debug.Log($"UXManager: StatsIndicator бойца {playerTransform.name} деактивирован.");
     }
 
     
@@ -190,7 +195,7 @@ public class UXManager : MonoBehaviour
         wasPausedBeforeOpen = PauseManager.paused;
         if (wasPausedBeforeOpen == false) pauseManager.PauseOn();
         isUxOpen = true;
-        foreach (Transform child in transform) if (child.gameObject != stopIndicator && child.gameObject != statsIndicator) child.gameObject.SetActive(true);//Test new code
+        foreach (Transform child in transform) if (child.gameObject != stopIndicator && child.gameObject != statsIndicator && child.gameObject != reloadAnimation) child.gameObject.SetActive(true);//Test new code
         Debug.Log($"UXManager: UX панель бойца {playerTransform.name} активирована.");
     }
 
@@ -198,7 +203,7 @@ public class UXManager : MonoBehaviour
     {   
         if (wasPausedBeforeOpen == false) pauseManager.PauseOff();
         isUxOpen = false;
-        foreach (Transform child in transform) if (child.gameObject != stopIndicator && child.gameObject != statsIndicator) child.gameObject.SetActive(false);
+        foreach (Transform child in transform) if (child.gameObject != stopIndicator && child.gameObject != statsIndicator && child.gameObject != reloadAnimation) child.gameObject.SetActive(false);
         Debug.Log($"UXManager: UX панель бойца {playerTransform.name} деактивирована.");
     }
 
