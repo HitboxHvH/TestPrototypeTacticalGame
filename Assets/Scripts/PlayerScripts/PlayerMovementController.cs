@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine.InputSystem;
 using UnityEngine;
-using NUnit.Framework;
 
 public class PlayerMovementController : MonoBehaviour
 {
@@ -54,7 +53,7 @@ public class PlayerMovementController : MonoBehaviour
     //Test new unstable code
     private bool isLocalHovered = false;
     private static bool isGlobalHovered = false;
-    public bool isHovered => isLocalHovered; //Test new unstable code
+    //public bool isHovered => isLocalHovered; //Test new unstable code
 
 
 
@@ -100,8 +99,8 @@ public class PlayerMovementController : MonoBehaviour
         //To do: Дополнение к нижесказанной идее. Сделать 1 скрипт управляющий и сделать так чтобы он вычислял данные первый в Update а его потребители получали данные и использовали их позже допустим в  LateUpdate 
         //To do: Сейчас каждый экземпляр PlayerMovementController имеет свой Raycast. В идеале должен быть 1 глобальный рейкаст на который будут ссылаться все экземпляры (Не критично чуть позже будет доработано)
         if (PlayerGrenadePlanning.grenadePlanning == false) mousePosition = cam.ScreenToWorldPoint(Mouse.current.position.ReadValue());
-        if (UXManager.uxOpen == false) playerHit = Physics2D.Raycast(mousePosition, Vector2.zero, Mathf.Infinity, selectableMask);
-        else if (UXManager.uxOpen == true && playerHit != default) playerHit = default;
+        if (UXManager.uxOpen == false && UIManager.uiOpen == false) playerHit = Physics2D.Raycast(mousePosition, Vector2.zero, Mathf.Infinity, selectableMask);
+        else if (playerHit != default && UXManager.uxOpen == true || playerHit != default && UIManager.uiOpen == true) playerHit = default;
     
         HandleLeftClick();
         HandleRightClick();
@@ -254,7 +253,7 @@ public class PlayerMovementController : MonoBehaviour
         if (isGlobalHovered == true || isLocalHovered == true)
         {
             if (isLocalHovered == true) uxManager.OpenStatsIndicator();
-            else uxManager.CloseStatsIndicator(); //Test new unstable code
+            else uxManager.CloseStatsIndicator(); //To do: Костыльное решение потом заменить при рефакторинге
             indicatorSpriteRenderer.enabled = true;
         }
         else if (isLocalHovered == false && isGlobalDragging == false && isGlobalRotating == false)
