@@ -31,9 +31,8 @@ public class UXManager : MonoBehaviour
     private Vector2 mousePosition;
     private EventSystem eventSystem;
     private bool isHovered = false; //To do: Можно будет потом теоретически ссылаться на булевую переменную isHovered из PlayerMovementController
-    private bool isStopped = false; 
-    //private bool wasPausedBeforeOpen = false; //Old stable code
-    private static bool wasPausedBeforeOpen; //Test new unstable code
+    private bool isStopped = false;
+    private static bool wasPausedBeforeOpen;
     private static bool isUxOpen = false;
     public bool stopped => isStopped;
     public static bool uxOpen => isUxOpen;

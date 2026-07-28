@@ -15,6 +15,12 @@ public class UIManager : MonoBehaviour
 
 
 
+    void Start()
+    {
+        if (isUiOpen == true) isUiOpen = false;
+    }
+
+
     void Update()
     {
         if (Keyboard.current.escapeKey.wasPressedThisFrame)

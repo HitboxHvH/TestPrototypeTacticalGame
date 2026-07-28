@@ -1,23 +1,30 @@
-using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine;
 
 public class SceneLoaderManager : MonoBehaviour
-{
-    public void LoadScene(string sceneName)
-    {
-        Debug.Log($"SceneLoader: Загружается сцена '{sceneName}'.");
-        SceneManager.LoadScene(sceneName);
+{   
+    /* Hitbox:
+    Менеджер загрузки сцен отвечает за перезагрузку и загрузку сцен.
+    */
+
+
+    public void LoadScene(string loadScene)
+    {   
+        Debug.Log($"SceneLoaderManager: Загрузка сцены {loadScene}.");
+        SceneManager.LoadScene(loadScene);
     }
 
-    public void LoadTrainingLevel1()
-    {
-        Debug.Log("SceneLoader: Загружается TrainingLevel1.");
-        SceneManager.LoadScene("TrainingLevel1");
-    }
+    public void RestartCurrentScene()
+    {   
+        Scene currentScene = SceneManager.GetActiveScene();
+        Debug.Log($"SceneLoaderManager: Перезапуск сцены {currentScene.name}.");
+        SceneManager.LoadScene(currentScene.buildIndex);
+    }    
 
     public void QuitGame()
-    {
-        Debug.Log("SceneLoader: Выход из игры.");
+    {   
+        Scene currentScene = SceneManager.GetActiveScene();
+        Debug.Log($"SceneLoaderManager: Выход из игры. Текущая сцена {currentScene}.");
         Application.Quit();
     }
 }
