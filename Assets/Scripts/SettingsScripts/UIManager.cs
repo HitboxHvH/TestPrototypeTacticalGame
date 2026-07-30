@@ -17,6 +17,7 @@ public class UIManager : MonoBehaviour
 
     void Start()
     {
+        //To do: Добавить автозакрытие UI при старте если я забуду выключить в редакторе
         if (isUiOpen == true) isUiOpen = false;
     }
 
@@ -36,17 +37,17 @@ public class UIManager : MonoBehaviour
         }
     }
 
-    private void OpenUI()
+    public void OpenUI()
     {
         isUiOpen = true;
         uiPanel.SetActive(true);
-        Debug.Log($"UImanager: UI панель была открыта нажатием на клавишу esc.");
+        Debug.Log($"UImanager: UI панель была открыта.");
     }
 
-    private void CloseUI()
+    public void CloseUI()
     {
         isUiOpen = false;
         uiPanel.SetActive(false);
-        Debug.Log($"UImanager: UI панель была закрыта нажатием на клавишу esc.");
+        Debug.Log($"UImanager: UI панель была закрыта.");
     }
 }

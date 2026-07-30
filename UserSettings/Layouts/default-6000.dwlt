@@ -19,7 +19,7 @@ MonoBehaviour:
     width: 1536
     height: 780.8
   m_ShowMode: 4
-  m_Title: Project
+  m_Title: Game
   m_RootView: {fileID: 2}
   m_MinSize: {x: 875, y: 338}
   m_MaxSize: {x: 10000, y: 10000}
@@ -750,17 +750,11 @@ MonoBehaviour:
   m_SceneHierarchy:
     m_TreeViewState:
       scrollPos: {x: 0, y: 0}
-      m_SelectedIDs:
-      - m_Data: -19376
+      m_SelectedIDs: []
       m_LastClickedID:
-        m_Data: -19376
+        m_Data: 0
       m_ExpandedIDs:
-      - m_Data: -19376
-      - m_Data: -13602
-      - m_Data: -13066
-      - m_Data: -3588
-      - m_Data: -2590
-      - m_Data: -1368
+      - m_Data: -1360
       m_RenameOverlay:
         m_UserAcceptedRename: 0
         m_Name: 
@@ -1144,7 +1138,7 @@ MonoBehaviour:
       sizeOverridden: 0
     - dockPosition: 1
       containerId: overlay-container--right
-      displayed: 0
+      displayed: 1
       id: Scene View/Tilemap Focus
       index: 5
       contents: '{"m_Layout":4,"m_Collapsed":false,"m_Folded":false,"m_Floating":false,"m_FloatingSnapOffset":{"x":-136.0,"y":-44.0},"m_SnapOffsetDelta":{"x":0.0,"y":0.0},"m_FloatingSnapCorner":3,"m_Size":{"x":0.0,"y":0.0},"m_SizeOverridden":false}'
@@ -1413,7 +1407,7 @@ MonoBehaviour:
     m_OverlaysVisible: 1
     m_DynamicPanelBehavior: 0
   m_WindowGUID: cc27987af1a868c49b0894db9c0f5429
-  m_Gizmos: 1
+  m_Gizmos: 0
   m_OverrideSceneCullingMask: 6917529027641081856
   m_SceneIsLit: 1
   m_SceneLighting: 1
@@ -1423,9 +1417,9 @@ MonoBehaviour:
   m_AudioPlay: 0
   m_DebugDrawModesUseInteractiveLightBakingData: 0
   m_Position:
-    m_Target: {x: 0.9641995, y: -0.45302334, z: -0.019245734}
+    m_Target: {x: -3.319854, y: 0.02825534, z: 0.0029367753}
     speed: 2
-    m_Value: {x: 0.9641995, y: -0.45302334, z: -0.019245734}
+    m_Value: {x: -3.319854, y: 0.02825534, z: 0.0029367753}
   m_RenderMode: 0
   m_CameraMode:
     drawMode: 0
@@ -1475,9 +1469,9 @@ MonoBehaviour:
     speed: 2
     m_Value: {x: 0, y: 0, z: 0, w: 1}
   m_Size:
-    m_Target: 6.020615
+    m_Target: 3.8023548
     speed: 2
-    m_Value: 6.020615
+    m_Value: 3.8023548
   m_Ortho:
     m_Target: 1
     speed: 2
@@ -1617,18 +1611,18 @@ MonoBehaviour:
   m_FolderTreeState:
     scrollPos: {x: 0, y: 70}
     m_SelectedIDs:
-    - m_Data: 52654
+    - m_Data: 52678
     m_LastClickedID:
-      m_Data: 52654
+      m_Data: 52678
     m_ExpandedIDs:
     - m_Data: 0
-    - m_Data: 52068
-    - m_Data: 52070
-    - m_Data: 52072
-    - m_Data: 52074
-    - m_Data: 52076
-    - m_Data: 52078
-    - m_Data: 52080
+    - m_Data: 52092
+    - m_Data: 52094
+    - m_Data: 52096
+    - m_Data: 52098
+    - m_Data: 52100
+    - m_Data: 52102
+    - m_Data: 52104
     - m_Data: 1000000000
     m_RenameOverlay:
       m_UserAcceptedRename: 0
@@ -1662,13 +1656,13 @@ MonoBehaviour:
       m_Data: 0
     m_ExpandedIDs:
     - m_Data: 0
-    - m_Data: 52068
-    - m_Data: 52070
-    - m_Data: 52072
-    - m_Data: 52074
-    - m_Data: 52076
-    - m_Data: 52078
-    - m_Data: 52080
+    - m_Data: 52092
+    - m_Data: 52094
+    - m_Data: 52096
+    - m_Data: 52098
+    - m_Data: 52100
+    - m_Data: 52102
+    - m_Data: 52104
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -1695,10 +1689,9 @@ MonoBehaviour:
       m_Icon: {fileID: 0}
       m_ResourceFile: 
   m_ListAreaState:
-    m_SelectedInstanceIDs:
-    - m_Data: -19376
-    m_LastClickedInstanceID: -19376
-    m_HadKeyboardFocusLastEvent: 0
+    m_SelectedInstanceIDs: []
+    m_LastClickedInstanceID: 0
+    m_HadKeyboardFocusLastEvent: 1
     m_ExpandedInstanceIDs:
     - m_Data: 54008
     - m_Data: 50412
@@ -2572,8 +2565,8 @@ MonoBehaviour:
     m_DynamicPanelBehavior: 0
   m_ShowAlpha: 0
   m_MipLevel: 0
-  m_Zoom: -0.002812499
+  m_Zoom: 1
   m_ScrollPosition: {x: -2.880005, y: 0}
   m_SelectedObject: {fileID: 0}
-  m_SelectedSpriteRectGUID: 5e97eb03825dee720800000000000000
+  m_SelectedSpriteRectGUID: 00000000000000000000000000000000
   m_LastUsedModuleTypeName: UnityEditor.U2D.Sprites.SpriteFrameModule

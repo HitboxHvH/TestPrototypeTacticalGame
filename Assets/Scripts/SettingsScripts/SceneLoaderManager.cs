@@ -19,7 +19,7 @@ public class SceneLoaderManager : MonoBehaviour
         Scene currentScene = SceneManager.GetActiveScene();
         Debug.Log($"SceneLoaderManager: Перезапуск сцены {currentScene.name}.");
         SceneManager.LoadScene(currentScene.buildIndex);
-    }    
+    }
 
     public void QuitGame()
     {   

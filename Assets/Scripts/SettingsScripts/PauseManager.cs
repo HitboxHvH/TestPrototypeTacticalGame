@@ -2,8 +2,6 @@ using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using UnityEngine;
 
-using UnityEngine.SceneManagement; // Временно потом убрать надо
-
 public class PauseManager : MonoBehaviour
 {
     /* Hitbox:
@@ -33,30 +31,13 @@ public class PauseManager : MonoBehaviour
 
     void Update()
     {   
-        var kb = Keyboard.current;
-        if (kb == null) return;
+        var kb = Keyboard.current; if (kb == null) return;
 
         if (kb.spaceKey.wasPressedThisFrame)
         {
             TogglePause();
         }
-
-        // ####################################################################################
-        if (kb.rKey.wasPressedThisFrame) // Потом убрать или вынести в отдельный скрипт (можно еще обратно вернуться GameStatusManager)
-        {
-            RestartGame();
-        }
-        // #####################################################################################
     }
-
-    // ########################################################################
-    private void RestartGame() // Потом удалить метод
-    {
-        Debug.Log("PauseManager: Перезапуск игры...");
-        Time.timeScale = 1f;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
-    }
-    // ########################################################################
 
 
     public void PauseOn()
