@@ -38,6 +38,7 @@ public class PlayerHealthSystem : MonoBehaviour
     void Start()
     {   
         currentHealth = maxHealth;
+        MissionManager.players.Add(this.gameObject); //Test new code
         animator = GetComponent<Animator>();
         bodyLineRenderer = GetComponent<LineRenderer>(); //Пока временно так потом надо будет очищать
         playerWeaponSystem = GetComponent<PlayerWeaponSystem>();
@@ -81,6 +82,7 @@ public class PlayerHealthSystem : MonoBehaviour
     {   
         isDead = true;
         currentHealth = 0;
+        MissionManager.players.Remove(this.gameObject);//Test new code
         GetComponent<Collider2D>().enabled = false;
         GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
         playerMovementController.ClearPathPoints();

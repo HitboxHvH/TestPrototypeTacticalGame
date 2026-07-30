@@ -33,6 +33,7 @@ public class EnemyHealthSystem : MonoBehaviour
     void Start()
     {   
         currentHealth = maxHealth;
+        MissionManager.enemies.Add(this.gameObject); //Test new code
         animator = GetComponent<Animator>();
         enemyWeaponSystem = GetComponent<EnemyWeaponSystem>();
         enemyVisionSystem = GetComponent<EnemyVisionSystem>();
@@ -75,6 +76,7 @@ public class EnemyHealthSystem : MonoBehaviour
     {
         isDead = true;
         currentHealth = 0;
+        MissionManager.enemies.Remove(this.gameObject);//Test new code
         GetComponent<Collider2D>().enabled = false;
         GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
         enemyWeaponSystem.StopAllCoroutines();

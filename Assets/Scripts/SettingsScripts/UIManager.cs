@@ -1,5 +1,6 @@
 using UnityEngine.InputSystem;
 using UnityEngine;
+using UnityEditor.EditorTools;
 
 public class UIManager : MonoBehaviour
 {   
@@ -9,7 +10,11 @@ public class UIManager : MonoBehaviour
     
     [Header("Настройки")]
     [Tooltip("Панель UI")] //Rename
-    [SerializeField] private GameObject uiPanel;
+    [SerializeField] private GameObject menuPanel;
+    [Tooltip("Меню победы")]
+    [SerializeField] private GameObject victoryMenu;
+    [Tooltip("Меню проигрыша")]
+    [SerializeField] private GameObject loseMenu;
     private PauseManager pauseManager; //Test new code
     private static bool isUiOpen = false;
     public static bool uiOpen => isUiOpen;
@@ -38,10 +43,12 @@ public class UIManager : MonoBehaviour
         }
     }
 
+
+    //
     public void OpenUI()
     {
         isUiOpen = true;
-        uiPanel.SetActive(true);
+        menuPanel.SetActive(true);
         pauseManager.PauseOn();//Test new code
         Debug.Log($"UImanager: UI панель была открыта.");
     }
@@ -49,7 +56,25 @@ public class UIManager : MonoBehaviour
     public void CloseUI()
     {
         isUiOpen = false;
-        uiPanel.SetActive(false);
+        menuPanel.SetActive(false);
         Debug.Log($"UImanager: UI панель была закрыта.");
+    }
+
+    public void OpenWictoryMenu()
+    {   
+        //To do: Добавить ограничение на использование камеры во время UI
+        isUiOpen = true;
+        victoryMenu.SetActive(true);
+        pauseManager.PauseOn(); //Test new code
+        Debug.Log("Test");
+    }
+
+    public void OpenLoseMenu()
+    {
+        //To do: Добавить ограничение на использование камеры во время UI
+        isUiOpen = true;
+        loseMenu.SetActive(true);
+        pauseManager.PauseOn(); //Test new code
+        Debug.Log("Test2");
     }
 }
