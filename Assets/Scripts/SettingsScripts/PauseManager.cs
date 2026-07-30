@@ -30,12 +30,12 @@ public class PauseManager : MonoBehaviour
 
 
     void Update()
-    {   
+    {
         var kb = Keyboard.current; if (kb == null) return;
 
-        if (kb.spaceKey.wasPressedThisFrame)
+        if (kb.spaceKey.wasPressedThisFrame && UIManager.uiOpen == false)
         {
-            TogglePause();
+            TogglePause(); 
         }
     }
 

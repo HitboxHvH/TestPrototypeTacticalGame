@@ -9,7 +9,8 @@ public class UIManager : MonoBehaviour
     
     [Header("Настройки")]
     [Tooltip("Панель UI")] //Rename
-    [SerializeField] private GameObject uiPanel; //Test
+    [SerializeField] private GameObject uiPanel;
+    private PauseManager pauseManager; //Test new code
     private static bool isUiOpen = false;
     public static bool uiOpen => isUiOpen;
 
@@ -17,8 +18,8 @@ public class UIManager : MonoBehaviour
 
     void Start()
     {
-        //To do: Добавить автозакрытие UI при старте если я забуду выключить в редакторе
-        if (isUiOpen == true) isUiOpen = false;
+        if (isUiOpen == true) isUiOpen = false; //To do: Добавить автозакрытие UI при старте если я забуду выключить в редакторе
+        pauseManager = FindFirstObjectByType<PauseManager>(); //To do: add null guard
     }
 
 
@@ -41,6 +42,7 @@ public class UIManager : MonoBehaviour
     {
         isUiOpen = true;
         uiPanel.SetActive(true);
+        pauseManager.PauseOn();//Test new code
         Debug.Log($"UImanager: UI панель была открыта.");
     }
 
