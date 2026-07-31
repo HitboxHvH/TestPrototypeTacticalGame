@@ -190,6 +190,7 @@ public class PlayerWeaponSystem : MonoBehaviour
         }
         else
         {   
+            //To do: есть подозрения что анимации перезарядки не те воспроизводятся когда начинается перезярядка
             //To do: Чуть позже пофиксить баг с воспроизведением звука перезарядки во время паузы. Возможно Pause() + UnPause() могут потенциально помочь
             isReloadBuffered = false;
             isReloading = true;
@@ -200,8 +201,7 @@ public class PlayerWeaponSystem : MonoBehaviour
             {
                 reloadType = "тактическую";
                 Debug.Log($"PlayerWeaponSystem: Боец {name} начал {reloadType} перезарядку. Текущий обьем магазина: {ammoInMagazine}/{magazineSize}");
-                //To do: Добавить анимацию тактической перезарядки (на персе + ux анимацию круговую)
-                animationObject.SetActive(true); animator.SetTrigger(tacticalReloadClip.name); //Test new unstable code
+                animationObject.SetActive(true); animator.SetTrigger(tacticalReloadClip.name); //To do: Осталось добавить только анимацию перезарядки перса
                 audioSource.PlayOneShot(tacticalReloadAudio);
                 yield return new WaitForSeconds(tacticalReloadTime);
                 ammoInMagazine = magazineSize + 1;
@@ -210,15 +210,13 @@ public class PlayerWeaponSystem : MonoBehaviour
             {
                 reloadType = "полную";
                 Debug.Log($"PlayerWeaponSystem: Боец {name} начал {reloadType} перезарядку. Текущий обьем магазина: {ammoInMagazine}/{magazineSize}");
-                //To do: Добавить анимацию полной перезарядки (на персе + ux анимацию круговую)
-                animationObject.SetActive(true); animator.SetTrigger(fullReloadClip.name); //Test new unstable code
+                animationObject.SetActive(true); animator.SetTrigger(fullReloadClip.name); //To do: Осталось добавить только анимацию перезарядки перса
                 audioSource.PlayOneShot(fullReloadAudio);
                 yield return new WaitForSeconds(fullReloadTime);
                 ammoInMagazine = magazineSize;
             }
 
             isReloading = false;
-            //animationObject.SetActive(false);//Test new unstable code
             Debug.Log($"PlayerWeaponSystem: Боец {name} закончил {reloadType} перезарядку. Текущий обьем магазина: {ammoInMagazine}/{magazineSize}");
         }
     }

@@ -32,7 +32,7 @@ public class UXManager : MonoBehaviour
     private EventSystem eventSystem;
     private bool isHovered = false; //To do: Можно будет потом теоретически ссылаться на булевую переменную isHovered из PlayerMovementController
     private bool isStopped = false;
-    private bool wasPausedBeforeOpen = false;
+    private static bool wasPausedBeforeOpen;
     private static bool isUxOpen = false;
     public bool stopped => isStopped;
     public static bool uxOpen => isUxOpen;
@@ -146,7 +146,7 @@ public class UXManager : MonoBehaviour
 
     public void OpenStatsIndicator()
     {   
-        if (isHovered == true) return; //Test new unstable code
+        if (isHovered == true) return;
 
         isHovered = true;
         statsIndicator.SetActive(true);
@@ -155,7 +155,7 @@ public class UXManager : MonoBehaviour
 
     public void CloseStatsIndicator()
     {   
-        if (isHovered == false) return; //Test new unstable code
+        if (isHovered == false) return;
 
         isHovered = false;
         statsIndicator.SetActive(false);
@@ -165,12 +165,7 @@ public class UXManager : MonoBehaviour
     
     public void OpenStopIndicator()
     {   
-        if (isStopped == true)
-        {
-            Debug.Log($"UXManager: StopIndicator бойца {playerTransform.name} уже активирован, повторная активация не возможна.");
-            return;
-        }
-
+        if (isStopped == true) return;
         isStopped = true;
         stopIndicator.SetActive(true);
         Debug.Log($"UXManager: StopIndicator бойца {playerTransform.name} активирован.");
@@ -178,12 +173,7 @@ public class UXManager : MonoBehaviour
 
     public void CloseStopIndicator()
     {
-        if (isStopped == false)
-        {
-            Debug.Log($"UXManager: StopIndicator бойца {playerTransform.name} уже деактивирован, повторная деактивация не возможна.");
-            return;
-        }
-
+        if (isStopped == false) return;
         isStopped = false;
         stopIndicator.SetActive(false);
         Debug.Log($"UXManager: StopIndicator бойца {playerTransform.name} деактивирован.");

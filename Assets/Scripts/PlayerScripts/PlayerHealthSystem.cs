@@ -14,9 +14,9 @@ public class PlayerHealthSystem : MonoBehaviour
 
     private float maxHealth = 100f;
     private float currentHealth;
-    public float health => currentHealth; //Rename +ставить проперти в конце блока
+    public float health => currentHealth;
     private bool isDead;
-    public bool dead => isDead; //To do: Есть предположение что не нужен проперти для флага isDead
+    public bool dead => isDead;
 
 
     private Animator animator;
@@ -38,6 +38,7 @@ public class PlayerHealthSystem : MonoBehaviour
     void Start()
     {   
         currentHealth = maxHealth;
+        MissionManager.players.Add(this.gameObject); //Test new code
         animator = GetComponent<Animator>();
         bodyLineRenderer = GetComponent<LineRenderer>(); //Пока временно так потом надо будет очищать
         playerWeaponSystem = GetComponent<PlayerWeaponSystem>();
@@ -81,6 +82,7 @@ public class PlayerHealthSystem : MonoBehaviour
     {   
         isDead = true;
         currentHealth = 0;
+        MissionManager.players.Remove(this.gameObject);//Test new code
         GetComponent<Collider2D>().enabled = false;
         GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
         playerMovementController.ClearPathPoints();

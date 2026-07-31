@@ -351,7 +351,7 @@ GameObject:
   - component: {fileID: 830425166}
   - component: {fileID: 830425169}
   m_Layer: 5
-  m_Name: Button
+  m_Name: StartButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -496,7 +496,7 @@ GameObject:
   - component: {fileID: 1658188274}
   - component: {fileID: 1658188273}
   m_Layer: 5
-  m_Name: Button
+  m_Name: ExitButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -764,7 +764,7 @@ GameObject:
   - component: {fileID: 1760765035}
   - component: {fileID: 1760765034}
   m_Layer: 0
-  m_Name: flux2-flex-65cc893b
+  m_Name: BackGround
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
