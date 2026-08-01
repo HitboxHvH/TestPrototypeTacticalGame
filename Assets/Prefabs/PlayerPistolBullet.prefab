@@ -107,7 +107,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerBulletSystem
   bulletSpeed: 10
-  bulletDamage: 35
+  bulletDamage: 0
   destroyTime: 2
 --- !u!61 &4124807026651934517
 BoxCollider2D:

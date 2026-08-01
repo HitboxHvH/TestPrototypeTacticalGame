@@ -312,6 +312,8 @@ public class PlayerMovementController : MonoBehaviour
 
     void FixedUpdate()
     {   
+        //To do: Сделать ручной поворот приоритетней чем поворот в FixedUpdate взято из игры референса
+        //To do: В игре референсе есть ограничитель по длине пути чтобы игрок не мог уранить билд из за перегрузки пути
         if (isPathSet && pathPoints.Count > 0 && currentPointIndex < pathPoints.Count)
         {
             Vector2 currentTarget = pathPoints[currentPointIndex];

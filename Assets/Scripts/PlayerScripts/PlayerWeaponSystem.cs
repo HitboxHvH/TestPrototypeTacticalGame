@@ -101,11 +101,33 @@ public class PlayerWeaponSystem : MonoBehaviour
     {   
         if (PauseManager.paused == true) return;
 
-        if (playerVisionSystem.target != null)
+        //Old stable code
+        //if (playerVisionSystem.target != null)
+        //{
+        //    directionToTarget = playerVisionSystem.target.position - transform.position;
+        //    weaponRaycast = Physics2D.Raycast(shotOrigin.position, directionToTarget, maxShotDistance, shotLayer); //To do: потом выделение в гизмос сделать стоит
+        //    transform.up = -directionToTarget;
+        //}
+        //else weaponRaycast = default;
+
+        //Test new unstable code
+        if (playerVisionSystem.target != null) //Пока только в Gizmos работает
         {
             directionToTarget = playerVisionSystem.target.position - transform.position;
-            weaponRaycast = Physics2D.Raycast(shotOrigin.position, directionToTarget, maxShotDistance, shotLayer); //To do: потом выделение в гизмос сделать стоит
+            weaponRaycast = Physics2D.Raycast(shotOrigin.position, directionToTarget, maxShotDistance, shotLayer);
             transform.up = -directionToTarget;
+
+            // Визуализация рейкаста: зелёный - можно стрелять, красный - выстрел заблокирован
+            Vector2 rayEnd = (Vector2)shotOrigin.position + directionToTarget.normalized * maxShotDistance;
+            Color rayColor = Color.gray; // цель есть, но пока нет попадания в диапазоне
+
+            if (weaponRaycast.collider != null)
+            {
+                rayEnd = weaponRaycast.point;
+                rayColor = weaponRaycast.collider.CompareTag("Enemy") ? Color.green : Color.red;
+            }
+
+            Debug.DrawLine(shotOrigin.position, rayEnd, rayColor);
         }
         else weaponRaycast = default;
         

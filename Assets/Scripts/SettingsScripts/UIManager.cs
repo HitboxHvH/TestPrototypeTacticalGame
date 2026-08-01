@@ -1,6 +1,5 @@
 using UnityEngine.InputSystem;
 using UnityEngine;
-using UnityEditor.EditorTools;
 
 public class UIManager : MonoBehaviour
 {   
