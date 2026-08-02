@@ -248,10 +248,9 @@ MonoBehaviour:
   m_SceneHierarchy:
     m_TreeViewState:
       scrollPos: {x: 0, y: 0}
-      m_SelectedIDs:
-      - m_Data: 51216
+      m_SelectedIDs: []
       m_LastClickedID:
-        m_Data: 51216
+        m_Data: 0
       m_ExpandedIDs:
       - m_Data: -1360
       m_RenameOverlay:
@@ -944,9 +943,9 @@ MonoBehaviour:
   m_AudioPlay: 0
   m_DebugDrawModesUseInteractiveLightBakingData: 0
   m_Position:
-    m_Target: {x: -2.5689805, y: 0.38512096, z: -0.0015786586}
+    m_Target: {x: -2.4323971, y: 0.8290069, z: -0.0015786586}
     speed: 2
-    m_Value: {x: -2.5689805, y: 0.38512096, z: -0.0015786586}
+    m_Value: {x: -2.4323971, y: 0.8290069, z: -0.0015786586}
   m_RenderMode: 0
   m_CameraMode:
     drawMode: 0
@@ -1168,9 +1167,9 @@ MonoBehaviour:
   m_FolderTreeState:
     scrollPos: {x: 0, y: 54}
     m_SelectedIDs:
-    - m_Data: 52862
+    - m_Data: 52858
     m_LastClickedID:
-      m_Data: 52862
+      m_Data: 52858
     m_ExpandedIDs:
     - m_Data: 0
     - m_Data: 52278
@@ -1246,9 +1245,8 @@ MonoBehaviour:
       m_Icon: {fileID: 0}
       m_ResourceFile: 
   m_ListAreaState:
-    m_SelectedInstanceIDs:
-    - m_Data: 51216
-    m_LastClickedInstanceID: 51216
+    m_SelectedInstanceIDs: []
+    m_LastClickedInstanceID: 0
     m_HadKeyboardFocusLastEvent: 0
     m_ExpandedInstanceIDs:
     - m_Data: 54008
@@ -1616,7 +1614,7 @@ MonoBehaviour:
   m_MinSize: {x: 100, y: 112}
   m_MaxSize: {x: 8096, y: 16192}
   vertical: 1
-  controlID: 130
+  controlID: 145
   draggingID: 0
 --- !u!114 &17
 MonoBehaviour:
@@ -2206,8 +2204,8 @@ MonoBehaviour:
     m_DynamicPanelBehavior: 0
   m_ShowAlpha: 0
   m_MipLevel: 0
-  m_Zoom: -0.022499992
-  m_ScrollPosition: {x: -2.880005, y: 0}
+  m_Zoom: 1
+  m_ScrollPosition: {x: -4.319977, y: 0}
   m_SelectedObject: {fileID: 0}
   m_SelectedSpriteRectGUID: 00000000000000000000000000000000
   m_LastUsedModuleTypeName: UnityEditor.U2D.Sprites.SpriteFrameModule

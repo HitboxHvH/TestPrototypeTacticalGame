@@ -61,6 +61,8 @@ public class UIManager : MonoBehaviour
 
     public void OpenWictoryMenu()
     {   
+        if (isUiOpen == true) return; //Test new code
+
         //To do: Добавить ограничение на использование камеры во время UI
         isUiOpen = true;
         victoryMenu.SetActive(true);
@@ -69,7 +71,9 @@ public class UIManager : MonoBehaviour
     }
 
     public void OpenLoseMenu()
-    {
+    {   
+        if (isUiOpen == true) return; //Test new code
+
         //To do: Добавить ограничение на использование камеры во время UI
         isUiOpen = true;
         loseMenu.SetActive(true);

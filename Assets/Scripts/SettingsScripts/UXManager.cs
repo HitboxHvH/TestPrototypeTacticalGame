@@ -214,7 +214,7 @@ public class UXManager : MonoBehaviour
     public void UseGrenade()
     {   
         playerGrenadePlanning.HandleGrenadeInput();
-        CloseUX(); //To do: Если не ошибаюсь то гранаты не должны закрывать UX(Чуть позже свериться с референсом)
+        CloseUX();
     }
 
     //To do: Тут потом будет метод лечения
