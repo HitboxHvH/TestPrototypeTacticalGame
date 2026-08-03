@@ -24,7 +24,7 @@ MonoBehaviour:
   m_MinSize: {x: 300, y: 112}
   m_MaxSize: {x: 24288, y: 16192}
   vertical: 0
-  controlID: 60
+  controlID: 2208
   draggingID: 0
 --- !u!114 &2
 MonoBehaviour:
@@ -153,7 +153,7 @@ MonoBehaviour:
   m_MinSize: {x: 200, y: 112}
   m_MaxSize: {x: 16192, y: 16192}
   vertical: 1
-  controlID: 61
+  controlID: 2209
   draggingID: 0
 --- !u!114 &4
 MonoBehaviour:
@@ -179,7 +179,7 @@ MonoBehaviour:
   m_MinSize: {x: 200, y: 56}
   m_MaxSize: {x: 16192, y: 8096}
   vertical: 0
-  controlID: 62
+  controlID: 2210
   draggingID: 0
 --- !u!114 &5
 MonoBehaviour:
@@ -943,9 +943,9 @@ MonoBehaviour:
   m_AudioPlay: 0
   m_DebugDrawModesUseInteractiveLightBakingData: 0
   m_Position:
-    m_Target: {x: -2.4323971, y: 0.8290069, z: -0.0015786586}
+    m_Target: {x: -0.4012377, y: -0.009844887, z: -0.010705735}
     speed: 2
-    m_Value: {x: -2.4323971, y: 0.8290069, z: -0.0015786586}
+    m_Value: {x: -0.4012377, y: -0.009844887, z: -0.010705735}
   m_RenderMode: 0
   m_CameraMode:
     drawMode: 0
@@ -995,9 +995,9 @@ MonoBehaviour:
     speed: 2
     m_Value: {x: 0, y: 0, z: 0, w: 1}
   m_Size:
-    m_Target: 4.148698
+    m_Target: 2.4123845
     speed: 2
-    m_Value: 4.148698
+    m_Value: 2.4123845
   m_Ortho:
     m_Target: 1
     speed: 2
@@ -1165,11 +1165,11 @@ MonoBehaviour:
     m_IsLocked: 0
   m_LastLocalAssetsSearchArea: 0
   m_FolderTreeState:
-    scrollPos: {x: 0, y: 54}
+    scrollPos: {x: 0, y: 0}
     m_SelectedIDs:
-    - m_Data: 52858
+    - m_Data: 52862
     m_LastClickedID:
-      m_Data: 52858
+      m_Data: 52862
     m_ExpandedIDs:
     - m_Data: 0
     - m_Data: 52278
@@ -1219,6 +1219,7 @@ MonoBehaviour:
     - m_Data: 52286
     - m_Data: 52288
     - m_Data: 52290
+    - m_Data: 1000000000
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -1247,7 +1248,7 @@ MonoBehaviour:
   m_ListAreaState:
     m_SelectedInstanceIDs: []
     m_LastClickedInstanceID: 0
-    m_HadKeyboardFocusLastEvent: 0
+    m_HadKeyboardFocusLastEvent: 1
     m_ExpandedInstanceIDs:
     - m_Data: 54008
     - m_Data: 50412
@@ -1614,7 +1615,7 @@ MonoBehaviour:
   m_MinSize: {x: 100, y: 112}
   m_MaxSize: {x: 8096, y: 16192}
   vertical: 1
-  controlID: 145
+  controlID: 2380
   draggingID: 0
 --- !u!114 &17
 MonoBehaviour:
@@ -2204,8 +2205,8 @@ MonoBehaviour:
     m_DynamicPanelBehavior: 0
   m_ShowAlpha: 0
   m_MipLevel: 0
-  m_Zoom: 1
-  m_ScrollPosition: {x: -4.319977, y: 0}
+  m_Zoom: -0.059999976
+  m_ScrollPosition: {x: -2.880005, y: 0}
   m_SelectedObject: {fileID: 0}
-  m_SelectedSpriteRectGUID: 00000000000000000000000000000000
+  m_SelectedSpriteRectGUID: 5e97eb03825dee720800000000000000
   m_LastUsedModuleTypeName: UnityEditor.U2D.Sprites.SpriteFrameModule

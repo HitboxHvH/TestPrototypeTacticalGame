@@ -312,6 +312,7 @@ public class PlayerMovementController : MonoBehaviour
 
     void FixedUpdate()
     {   
+        //To do: Сделать приоритет системы прицеливания над системой поворота во время движения
         //To do: Сделать плавный доворот через RotateTowards вместо мгновенного snap (сейчас может дёргаться при резких углах)
         //To do: В игре референсе есть ограничитель по длине пути чтобы игрок не мог уранить билд из за перегрузки пути
         if (isPathSet && pathPoints.Count > 0 && currentPointIndex < pathPoints.Count)

@@ -52,11 +52,13 @@ public class PlayerWeaponSystem : MonoBehaviour
     [Tooltip("Обьект где играет анимация")]
     [SerializeField] private GameObject animationObject; //ПОтом автополучение добавить через старт
     [Tooltip("Аниматор")]
-    [SerializeField] private Animator animator;
+    [SerializeField] private Animator animator; //To do: Добавить авто определение аниматора для каждого экземпляра
     [Tooltip("Анимация полной перезарядки")]
     [SerializeField] private AnimationClip fullReloadClip;
     [Tooltip("Анимация тактической перезарядки")]
     [SerializeField] private AnimationClip tacticalReloadClip;
+
+    private LineRenderer weaponLineRenderer; //Test new unstable code
 
 
     [Header("Настройки префабов:")]
@@ -85,6 +87,7 @@ public class PlayerWeaponSystem : MonoBehaviour
     {   
         //To do: Потом добавить красный рейкаст который будет показывать что стрельба не возможна(сделать позже на 3 этапе пока не критично)
         if (shotOrigin == null) shotOrigin = transform.Find("ShotOrigin"); if (shotOrigin == null) Debug.LogError($"PlayerWeaponSystem: Обьект {name} компонент 'ShotOrigin' не найден!");
+        weaponLineRenderer = shotOrigin.GetComponent<LineRenderer>(); if (weaponLineRenderer == null) Debug.LogError($"PlayerWeaponSystem: Обьект {name} компонент weaponLineRenderer не найден!"); //Test new code
         playerVisionSystem = GetComponent<PlayerVisionSystem>(); if (playerVisionSystem == null) Debug.LogError($"PlayerWeaponSystem: Обьект {name} компонент 'PlayerVisionSystem' не найден!");
         shotLayer = LayerMask.GetMask("Player", "Enemy", "Wall");
         ammoInMagazine = magazineSize + 1;
@@ -101,35 +104,30 @@ public class PlayerWeaponSystem : MonoBehaviour
     {   
         if (PauseManager.paused == true) return;
 
-        //Old stable code
-        //if (playerVisionSystem.target != null)
-        //{
-        //    directionToTarget = playerVisionSystem.target.position - transform.position;
-        //    weaponRaycast = Physics2D.Raycast(shotOrigin.position, directionToTarget, maxShotDistance, shotLayer); //To do: потом выделение в гизмос сделать стоит
-        //    transform.up = -directionToTarget;
-        //}
-        //else weaponRaycast = default;
-
-        //Test new unstable code
-        if (playerVisionSystem.target != null) //Пока только в Gizmos работает
-        {
+        if (playerVisionSystem.target != null)
+        {   
+            //To do: Есть момент когда игрок целится а потом если бойца куда то вести он перестает целиться я хз можно считать ли это багом но пусть будет заметка
             directionToTarget = playerVisionSystem.target.position - transform.position;
-            weaponRaycast = Physics2D.Raycast(shotOrigin.position, directionToTarget, maxShotDistance, shotLayer);
             transform.up = -directionToTarget;
-
-            // Визуализация рейкаста: зелёный - можно стрелять, красный - выстрел заблокирован
-            Vector2 rayEnd = (Vector2)shotOrigin.position + directionToTarget.normalized * maxShotDistance;
-            Color rayColor = Color.gray; // цель есть, но пока нет попадания в диапазоне
-
-            if (weaponRaycast.collider != null)
+            weaponRaycast = Physics2D.Raycast(shotOrigin.position, directionToTarget, maxShotDistance, shotLayer);
+            
+            //Не лучшее исполнение но рабочее
+            if (weaponRaycast.collider != null && !weaponRaycast.collider.CompareTag("Enemy"))
             {
-                rayEnd = weaponRaycast.point;
-                rayColor = weaponRaycast.collider.CompareTag("Enemy") ? Color.green : Color.red;
+                if (weaponLineRenderer.enabled == false) weaponLineRenderer.enabled = true;
+                weaponLineRenderer.SetPosition(0, shotOrigin.position);
+                weaponLineRenderer.SetPosition(1, weaponRaycast.point);
             }
-
-            Debug.DrawLine(shotOrigin.position, rayEnd, rayColor);
+            else
+            {
+                if (weaponLineRenderer.enabled == true) weaponLineRenderer.enabled = false; 
+            }
         }
-        else weaponRaycast = default;
+        else
+        {
+            weaponRaycast = default;
+            if (weaponLineRenderer.enabled == true) weaponLineRenderer.enabled = false;
+        }
         
         
         if (ammoInMagazine > 0)
