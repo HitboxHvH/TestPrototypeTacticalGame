@@ -312,7 +312,7 @@ public class PlayerMovementController : MonoBehaviour
 
     void FixedUpdate()
     {   
-        //To do: Сделать ручной поворот приоритетней чем поворот в FixedUpdate взято из игры референса
+        //To do: Сделать плавный доворот через RotateTowards вместо мгновенного snap (сейчас может дёргаться при резких углах)
         //To do: В игре референсе есть ограничитель по длине пути чтобы игрок не мог уранить билд из за перегрузки пути
         if (isPathSet && pathPoints.Count > 0 && currentPointIndex < pathPoints.Count)
         {
@@ -321,7 +321,7 @@ public class PlayerMovementController : MonoBehaviour
             rb2D.linearVelocity = direction * moveSpeed;
 
             Vector2 directionToTarget = currentTarget - rb2D.position;
-            if (directionToTarget != Vector2.zero)
+            if (isLocalRotating == false && directionToTarget != Vector2.zero)
             {
                 float angle = Mathf.Atan2(directionToTarget.y, directionToTarget.x) * Mathf.Rad2Deg;
                 transform.rotation = Quaternion.Euler(0, 0, angle + 90f);
