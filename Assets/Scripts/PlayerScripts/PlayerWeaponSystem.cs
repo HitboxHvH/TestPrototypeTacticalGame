@@ -221,7 +221,7 @@ public class PlayerWeaponSystem : MonoBehaviour
             {
                 reloadType = "тактическую";
                 Debug.Log($"PlayerWeaponSystem: Боец {name} начал {reloadType} перезарядку. Текущий обьем магазина: {ammoInMagazine}/{magazineSize}");
-                animationObject.SetActive(true); animator.SetTrigger(tacticalReloadClip.name); //To do: Осталось добавить только анимацию перезарядки перса
+                animationObject.SetActive(true); animator.Rebind(); animator.Play("TacticalReloadAnimation");//To do: Осталось добавить только анимацию перезарядки перса
                 audioSource.PlayOneShot(tacticalReloadAudio);
                 yield return new WaitForSeconds(tacticalReloadTime);
                 ammoInMagazine = magazineSize + 1;
@@ -230,13 +230,15 @@ public class PlayerWeaponSystem : MonoBehaviour
             {
                 reloadType = "полную";
                 Debug.Log($"PlayerWeaponSystem: Боец {name} начал {reloadType} перезарядку. Текущий обьем магазина: {ammoInMagazine}/{magazineSize}");
-                animationObject.SetActive(true); animator.SetTrigger(fullReloadClip.name); //To do: Осталось добавить только анимацию перезарядки перса
+                animationObject.SetActive(true); animator.Rebind(); animator.Play("FullReloadAnimation");//To do: Осталось добавить только анимацию перезарядки перса
                 audioSource.PlayOneShot(fullReloadAudio);
                 yield return new WaitForSeconds(fullReloadTime);
                 ammoInMagazine = magazineSize;
             }
 
             isReloading = false;
+            animator.Rebind(); //Костыль
+            animationObject.SetActive(false); //Костыль
             Debug.Log($"PlayerWeaponSystem: Боец {name} закончил {reloadType} перезарядку. Текущий обьем магазина: {ammoInMagazine}/{magazineSize}");
         }
     }
