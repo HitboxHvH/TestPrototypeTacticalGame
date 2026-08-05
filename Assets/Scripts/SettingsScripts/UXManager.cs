@@ -92,7 +92,7 @@ public class UXManager : MonoBehaviour
         if (playerHealthSystem.dead == true && reloadAnimation.activeSelf == true) reloadAnimation.SetActive(false); //Test new unstable code 
         if (playerHealthSystem.dead == true && isHovered == true) CloseStatsIndicator();
         if (playerHealthSystem.dead == true && isStopped == true) CloseStopIndicator();
-        if (Mouse.current.leftButton.wasPressedThisFrame && isUxOpen == true && (IsPointerOverUI() == false || IsPointerOverWorldObject() == true)) CloseAllUX();
+        if (Mouse.current.leftButton.wasPressedThisFrame && isUxOpen == true && (IsPointerOverUI() == false)) CloseAllUX();
     }
 
     private void StatsIndicatorUpdate()
@@ -135,14 +135,6 @@ public class UXManager : MonoBehaviour
     {
         return eventSystem != null && eventSystem.IsPointerOverGameObject();
     }
-
-    private bool IsPointerOverWorldObject()
-    {   
-        mousePosition = cam.ScreenToWorldPoint(Mouse.current.position.ReadValue());
-        RaycastHit2D worldObjectHit = Physics2D.Raycast(mousePosition, Vector2.zero);
-        return worldObjectHit.collider != null;
-    }
-
 
     public void OpenStatsIndicator()
     {   

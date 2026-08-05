@@ -1,20 +1,26 @@
 using UnityEngine.InputSystem;
 using UnityEngine;
+using TMPro;
 
 public class UIManager : MonoBehaviour
 {   
     /* Hitbox:
     UI Менеджер отвечающий за управление состояниями UI элементами игры
+    To do: Потом переписать код
     */
     
     [Header("Настройки")]
-    [Tooltip("Панель UI")] //Rename
+    [Tooltip("Меню интерфейса")]
     [SerializeField] private GameObject menuPanel;
-    [Tooltip("Меню победы")]
-    [SerializeField] private GameObject victoryMenu;
-    [Tooltip("Меню проигрыша")]
-    [SerializeField] private GameObject loseMenu;
-    private PauseManager pauseManager; //Test new code
+    [Tooltip("Меню окончания миссии")]
+    [SerializeField] private GameObject endMissionMenu;
+    private TextMeshProUGUI missionResultText;
+    private TextMeshProUGUI timeText; 
+    private TextMeshProUGUI solderInfoText; 
+    private TextMeshProUGUI enemyInfoText;
+    private PauseManager pauseManager; //To do: Сделать систему как в UX
+    private TimerManager timerManager;
+    private MissionManager missionManager; 
     private static bool isUiOpen = false;
     public static bool uiOpen => isUiOpen;
 
@@ -22,8 +28,16 @@ public class UIManager : MonoBehaviour
 
     void Start()
     {
-        if (isUiOpen == true) isUiOpen = false; //To do: Добавить автозакрытие UI при старте если я забуду выключить в редакторе
-        pauseManager = FindFirstObjectByType<PauseManager>(); //To do: add null guard
+        if (isUiOpen == true) isUiOpen = false;
+        if (menuPanel == null) menuPanel = transform.Find("MenuPanel").gameObject; if (menuPanel == null) Debug.LogError($"UIManager: Обьект {name} компонент MenuPanel не найден!");
+        if (endMissionMenu == null) endMissionMenu = transform.Find("EndMissionMenu").gameObject; if (endMissionMenu == null) Debug.LogError($"UIManager: Обьект {name} компонент EndMissionMenu не найден!");
+        missionResultText = endMissionMenu.transform.Find("MissionResultText").GetComponent<TextMeshProUGUI>(); if (missionResultText == null) Debug.LogError($"UIManager: Обьект {name} компонент MissionResultText не найден!");
+        timeText = endMissionMenu.transform.Find("TimeText").GetComponent<TextMeshProUGUI>(); if (timeText == null) Debug.LogError($"UIManager: Обьект {name} компонент TimeText не найден!");
+        solderInfoText = endMissionMenu.transform.Find("SolderInfoText").GetComponent<TextMeshProUGUI>(); if (solderInfoText == null) Debug.LogError($"UIManager: Обьект {name} компонент SolderInfoText не найден!");
+        enemyInfoText = endMissionMenu.transform.Find("EnemyInfoText").GetComponent<TextMeshProUGUI>(); if (enemyInfoText == null) Debug.LogError($"UIManager: Обьект {name} компонент EnemyInfoText не найден!");
+        pauseManager = FindFirstObjectByType<PauseManager>(); if (pauseManager == null) Debug.LogError($"UIManager: Обьект {name} компонент PauseManager не найден!");
+        timerManager = FindFirstObjectByType<TimerManager>(); if (timerManager == null) Debug.LogError($"UIManager: Обьект {name} компонент TimerMnaager не найден!");
+        missionManager = FindFirstObjectByType<MissionManager>(); if (missionManager == null) Debug.LogError($"UIManager: Обьект {name} компонент MissionManager не найден!");
     }
 
 
@@ -33,51 +47,58 @@ public class UIManager : MonoBehaviour
         {
             if (isUiOpen == false)
             {
-                OpenUI();
+                OpenMenu();
             }
             else
             {
-                CloseUI();
+                CloseMenu();
             }
         }
     }
 
 
-    //
-    public void OpenUI()
+    public void OpenMenu()
     {
         isUiOpen = true;
         menuPanel.SetActive(true);
-        pauseManager.PauseOn();//Test new code
+        //To do: тут такая же система как и в UX с сохранением состояния паузы(с каким режимом паузы зашел в UI с таким и вышел)
+        pauseManager.PauseOn();
         Debug.Log($"UImanager: UI панель была открыта.");
     }
 
-    public void CloseUI()
+    public void CloseMenu()
     {
         isUiOpen = false;
         menuPanel.SetActive(false);
         Debug.Log($"UImanager: UI панель была закрыта.");
     }
 
-    public void OpenWictoryMenu()
-    {   
-        if (isUiOpen == true) return; //Test new code
 
-        //To do: Добавить ограничение на использование камеры во время UI
+    public void OpenVictoryMenu()
+    {
+        if (isUiOpen == true) return;
+
         isUiOpen = true;
-        victoryMenu.SetActive(true);
-        pauseManager.PauseOn(); //Test new code
-        Debug.Log("Test");
+        endMissionMenu.SetActive(true);
+        missionResultText.color = Color.green; missionResultText.text = "Миссия пройдена";
+        timeText.color = Color.green; if (timerManager.minutes >= 10) timeText.text = $"Затраченное время {timerManager.minutes}:{timerManager.seconds}"; else timeText.text = $"Затраченное время 0{timerManager.minutes}:{timerManager.seconds}";
+        solderInfoText.color = Color.green; solderInfoText.text = $"Пострадавшие бойцы {missionManager.currentPlayers}/{missionManager.maxPlayers}";
+        enemyInfoText.color = Color.green; enemyInfoText.text = $"Убито врагов {missionManager.currentEnemy}/{missionManager.maxEnemy}";
+        pauseManager.PauseOn();//Test new code
+        Debug.Log($"UIManager: Открыта панель победы."); //Rewrite log
     }
 
-    public void OpenLoseMenu()
-    {   
-        if (isUiOpen == true) return; //Test new code
+    public void OpenDefeatMenu()
+    {
+        if (isUiOpen == true) return;
 
-        //To do: Добавить ограничение на использование камеры во время UI
         isUiOpen = true;
-        loseMenu.SetActive(true);
-        pauseManager.PauseOn(); //Test new code
-        Debug.Log("Test2");
+        endMissionMenu.SetActive(true);
+        missionResultText.color = Color.red; missionResultText.text = "Миссия провалена";
+        timeText.color = Color.red; if (timerManager.minutes >= 10) timeText.text = $"Затраченное время {timerManager.minutes}:{timerManager.seconds}"; else timeText.text = $"Затраченное время 0{timerManager.minutes}:{timerManager.seconds}";
+        solderInfoText.color = Color.red; solderInfoText.text = $"Пострадавшие бойцы {missionManager.currentPlayers}/{missionManager.maxPlayers}";
+        enemyInfoText.color = Color.red; enemyInfoText.text = $"Убито врагов {missionManager.currentEnemy}/{missionManager.maxEnemy}";
+        pauseManager.PauseOn();//Test new code
+        Debug.Log($"UIManager: Открыта панель поражения."); //Rewrite log
     }
 }

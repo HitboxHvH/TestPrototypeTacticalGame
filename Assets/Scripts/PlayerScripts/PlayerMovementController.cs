@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine.InputSystem;
 using UnityEngine;
+using NUnit.Framework;
 
 public class PlayerMovementController : MonoBehaviour
 {
@@ -200,6 +201,7 @@ public class PlayerMovementController : MonoBehaviour
             isLocalRotating = true;
         }
 
+        //To do: Есть баг когда во время смерти бойца держать поворот то другие бойцы не реагируют
         //To do: Боец поворачивается во время паузы хотя не должен
         if (isLocalRotating == true)
         {
@@ -295,7 +297,8 @@ public class PlayerMovementController : MonoBehaviour
 
 
     public void ClearPathPoints()
-    {      
+    {
+        //To do: Если один боец умрет во время планирования другого бойца произойдет не большой визуальный баг
         if (pathPoints.Count == 0 && isPathSet == false)
         {
             Debug.Log($"PlayerMovementController: Путь бойца {name} уже пуст, очистка невозможна.");

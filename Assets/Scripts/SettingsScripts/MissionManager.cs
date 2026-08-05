@@ -7,6 +7,13 @@ public class MissionManager : MonoBehaviour
     Менеджер миссий управляет целями миссии условиями победы/поражения одной из сторон
     */
 
+    //Test new unstable code
+    public int maxEnemy;
+    public int currentEnemy;
+    public int maxPlayers;
+    public int currentPlayers;
+    
+
     public static List<GameObject> players = new List<GameObject>();
     public static List<GameObject> enemies = new List<GameObject>();
     private UIManager uiManager;
@@ -20,17 +27,27 @@ public class MissionManager : MonoBehaviour
         uiManager = FindFirstObjectByType<UIManager>();
     }
 
+    void Start()
+    {   
+        currentEnemy = enemies.Count;
+        currentPlayers = players.Count;
+        maxEnemy = enemies.Count;
+        maxPlayers = players.Count;
+    }
 
     void Update()
-    {
+    {   
+        currentEnemy = maxEnemy - enemies.Count;
+        currentPlayers = maxPlayers - players.Count;
+
         if (enemies.Count <= 0)//To do: Оно будет по кд вызывать панель надо сделать чтобы 1 раз вызывало
         {
-            uiManager.OpenWictoryMenu(); //Test
+            uiManager.OpenVictoryMenu();
         }
 
         if (players.Count <= 0)
         {
-            uiManager.OpenLoseMenu(); //Test
+            uiManager.OpenDefeatMenu();
         }
     }
 }

@@ -113,8 +113,6 @@ public class PlayerWeaponSystem : MonoBehaviour
             
             if (weaponRaycast.collider != null && weaponRaycast.collider.CompareTag("Player"))
             {   
-                if (weaponLineRenderer.enabled == false) Debug.Log($"[DEBUG] Луч уперся в: {weaponRaycast.collider.name}, тег: {weaponRaycast.collider.tag}");
-
                 if (weaponLineRenderer.enabled == false) weaponLineRenderer.enabled = true;
                 weaponLineRenderer.SetPosition(0, shotOrigin.position);
                 weaponLineRenderer.SetPosition(1, weaponRaycast.point);
