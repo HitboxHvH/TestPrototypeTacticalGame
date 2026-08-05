@@ -307,6 +307,10 @@ public class PlayerMovementController : MonoBehaviour
 
         isPathSet = false;
         isGlobalDragging = false;
+        //To do: даже учитывая данный фикс при зажатом пкм взаимодействовать с другими бойцами нельзя (В игре рефернсе такой проблемы нету)
+        //To do: Временные затычки для фикса бага (позже надо разобраться в причине и исправить этот участок кода)
+        isLocalRotating = false; //Test unstable code
+        isGlobalRotating = false; //Test unstable code
         legsLineRenderer.positionCount = 0;
         Debug.Log($"PlayerMovementController: Путь бойца {name} очищен. Удалено {pathPoints.Count} точек.");
         pathPoints.Clear(); 
