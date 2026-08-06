@@ -37,8 +37,11 @@ public class MissionManager : MonoBehaviour
 
     void Update()
     {   
+        //currentEnemy = maxEnemy - enemies.Count;
+        //currentPlayers = maxPlayers - players.Count;
+
         currentEnemy = maxEnemy - enemies.Count;
-        currentPlayers = maxPlayers - players.Count;
+        currentPlayers = maxPlayers;
 
         if (enemies.Count <= 0)//To do: Оно будет по кд вызывать панель надо сделать чтобы 1 раз вызывало
         {
