@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine.InputSystem;
 using UnityEngine;
+using NUnit.Framework;
 
 public class PlayerMovementController : MonoBehaviour
 {
@@ -200,6 +201,7 @@ public class PlayerMovementController : MonoBehaviour
             isLocalRotating = true;
         }
 
+        //To do: Есть баг когда во время смерти бойца держать поворот то другие бойцы не реагируют
         //To do: Боец поворачивается во время паузы хотя не должен
         if (isLocalRotating == true)
         {
@@ -295,7 +297,8 @@ public class PlayerMovementController : MonoBehaviour
 
 
     public void ClearPathPoints()
-    {      
+    {
+        //To do: Если один боец умрет во время планирования другого бойца произойдет не большой визуальный баг
         if (pathPoints.Count == 0 && isPathSet == false)
         {
             Debug.Log($"PlayerMovementController: Путь бойца {name} уже пуст, очистка невозможна.");
@@ -304,6 +307,10 @@ public class PlayerMovementController : MonoBehaviour
 
         isPathSet = false;
         isGlobalDragging = false;
+        //To do: даже учитывая данный фикс при зажатом пкм взаимодействовать с другими бойцами нельзя (В игре рефернсе такой проблемы нету)
+        //To do: Временные затычки для фикса бага (позже надо разобраться в причине и исправить этот участок кода)
+        isLocalRotating = false; //Test unstable code
+        isGlobalRotating = false; //Test unstable code
         legsLineRenderer.positionCount = 0;
         Debug.Log($"PlayerMovementController: Путь бойца {name} очищен. Удалено {pathPoints.Count} точек.");
         pathPoints.Clear(); 
@@ -312,6 +319,9 @@ public class PlayerMovementController : MonoBehaviour
 
     void FixedUpdate()
     {   
+        //To do: Сделать приоритет системы прицеливания над системой поворота во время движения
+        //To do: Сделать плавный доворот через RotateTowards вместо мгновенного snap (сейчас может дёргаться при резких углах)
+        //To do: В игре референсе есть ограничитель по длине пути чтобы игрок не мог уранить билд из за перегрузки пути
         if (isPathSet && pathPoints.Count > 0 && currentPointIndex < pathPoints.Count)
         {
             Vector2 currentTarget = pathPoints[currentPointIndex];
@@ -319,7 +329,7 @@ public class PlayerMovementController : MonoBehaviour
             rb2D.linearVelocity = direction * moveSpeed;
 
             Vector2 directionToTarget = currentTarget - rb2D.position;
-            if (directionToTarget != Vector2.zero)
+            if (isLocalRotating == false && directionToTarget != Vector2.zero)
             {
                 float angle = Mathf.Atan2(directionToTarget.y, directionToTarget.x) * Mathf.Rad2Deg;
                 transform.rotation = Quaternion.Euler(0, 0, angle + 90f);

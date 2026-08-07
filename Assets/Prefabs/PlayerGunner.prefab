@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3563996303881783117}
+  - component: {fileID: 816089496928439573}
   m_Layer: 6
   m_Name: ShotOrigin
   m_TagString: Untagged
@@ -31,6 +32,116 @@ Transform:
   m_Children: []
   m_Father: {fileID: 7004333636978463216}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!120 &816089496928439573
+LineRenderer:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7058521723330942}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 0
+  m_LightProbeUsage: 0
+  m_ReflectionProbeUsage: 0
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 10306, guid: 0000000000000000f000000000000000, type: 0}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_Positions:
+  - {x: 0, y: 0, z: 0}
+  - {x: 0, y: 0, z: 0}
+  m_Parameters:
+    serializedVersion: 3
+    widthMultiplier: 0.05
+    widthCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    colorGradient:
+      serializedVersion: 2
+      key0: {r: 1, g: 0, b: 0, a: 1}
+      key1: {r: 1, g: 0, b: 0, a: 1}
+      key2: {r: 0, g: 0, b: 0, a: 0}
+      key3: {r: 0, g: 0, b: 0, a: 0}
+      key4: {r: 0, g: 0, b: 0, a: 0}
+      key5: {r: 0, g: 0, b: 0, a: 0}
+      key6: {r: 0, g: 0, b: 0, a: 0}
+      key7: {r: 0, g: 0, b: 0, a: 0}
+      ctime0: 0
+      ctime1: 65535
+      ctime2: 0
+      ctime3: 0
+      ctime4: 0
+      ctime5: 0
+      ctime6: 0
+      ctime7: 0
+      atime0: 0
+      atime1: 65535
+      atime2: 0
+      atime3: 0
+      atime4: 0
+      atime5: 0
+      atime6: 0
+      atime7: 0
+      m_Mode: 0
+      m_ColorSpace: 0
+      m_NumColorKeys: 2
+      m_NumAlphaKeys: 2
+    numCornerVertices: 0
+    numCapVertices: 0
+    alignment: 0
+    textureMode: 0
+    textureScale: {x: 1, y: 1}
+    shadowBias: 0.5
+    generateLightingData: 0
+  m_UseWorldSpace: 1
+  m_Loop: 0
+  m_ApplyActiveColorSpace: 1
 --- !u!1 &1108649788331556716
 GameObject:
   m_ObjectHideFlags: 0
@@ -42,7 +153,7 @@ GameObject:
   - component: {fileID: 4154239323195613741}
   - component: {fileID: 1821713987833507938}
   - component: {fileID: 6382132604192041791}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Armor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -245,7 +356,7 @@ GameObject:
   - component: {fileID: 3653442105525254125}
   - component: {fileID: 2623331730468193448}
   - component: {fileID: 9051301234339518469}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: FrontArmor
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -563,6 +674,10 @@ MonoBehaviour:
   magazineSize: 12
   fullReloadTime: 3
   tacticalReloadTime: 2.2
+  animationObject: {fileID: 0}
+  animator: {fileID: 0}
+  fullReloadClip: {fileID: 7400000, guid: 93e1af67c00109c49b3d100ba55a8efe, type: 2}
+  tacticalReloadClip: {fileID: 7400000, guid: 7146e946d8513a748a8ed33ae3cba7fa, type: 2}
   bulletPrefab: {fileID: 5368483843708479877, guid: e1ee15246cbd0b6429889b161511836d, type: 3}
   flashShotPrefab: {fileID: 6153963953017786377, guid: 3513f3eac377f2847880c3ad0aaa214c, type: 3}
   dropSpentCasingPrefab: {fileID: 0}
@@ -898,7 +1013,7 @@ GameObject:
   - component: {fileID: 8655192660138116752}
   - component: {fileID: 7155748530541109796}
   - component: {fileID: 2575492175447757789}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BackArmor
   m_TagString: Player
   m_Icon: {fileID: 0}

@@ -3,6 +3,7 @@ using UnityEngine;
 public class TriggerScript : MonoBehaviour
 {   
     /* Hitbox:
+    Временный!!
     Тестовый триггер скрипт пока временно до момента появления нормальной системы видимости как у игры референса
     */
 
@@ -15,6 +16,7 @@ public class TriggerScript : MonoBehaviour
         {   
             targetObject.SetActive(true);
             Debug.Log($"[TriggerLogger] Player entered trigger '{gameObject.name}' at {Time.time:F2}s");
+            Destroy(gameObject); //Test new code
         }
     }
 

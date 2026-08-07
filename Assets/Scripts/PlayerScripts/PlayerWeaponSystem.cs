@@ -52,11 +52,13 @@ public class PlayerWeaponSystem : MonoBehaviour
     [Tooltip("Обьект где играет анимация")]
     [SerializeField] private GameObject animationObject; //ПОтом автополучение добавить через старт
     [Tooltip("Аниматор")]
-    [SerializeField] private Animator animator;
+    [SerializeField] private Animator animator; //To do: Добавить авто определение аниматора для каждого экземпляра
     [Tooltip("Анимация полной перезарядки")]
     [SerializeField] private AnimationClip fullReloadClip;
     [Tooltip("Анимация тактической перезарядки")]
     [SerializeField] private AnimationClip tacticalReloadClip;
+
+    private LineRenderer weaponLineRenderer; //Test new unstable code
 
 
     [Header("Настройки префабов:")]
@@ -85,6 +87,7 @@ public class PlayerWeaponSystem : MonoBehaviour
     {   
         //To do: Потом добавить красный рейкаст который будет показывать что стрельба не возможна(сделать позже на 3 этапе пока не критично)
         if (shotOrigin == null) shotOrigin = transform.Find("ShotOrigin"); if (shotOrigin == null) Debug.LogError($"PlayerWeaponSystem: Обьект {name} компонент 'ShotOrigin' не найден!");
+        weaponLineRenderer = shotOrigin.GetComponent<LineRenderer>(); if (weaponLineRenderer == null) Debug.LogError($"PlayerWeaponSystem: Обьект {name} компонент weaponLineRenderer не найден!"); //Test new code
         playerVisionSystem = GetComponent<PlayerVisionSystem>(); if (playerVisionSystem == null) Debug.LogError($"PlayerWeaponSystem: Обьект {name} компонент 'PlayerVisionSystem' не найден!");
         shotLayer = LayerMask.GetMask("Player", "Enemy", "Wall");
         ammoInMagazine = magazineSize + 1;
@@ -102,12 +105,28 @@ public class PlayerWeaponSystem : MonoBehaviour
         if (PauseManager.paused == true) return;
 
         if (playerVisionSystem.target != null)
-        {
+        {   
+            //To do: Есть момент когда игрок целится а потом если бойца куда то вести он перестает целиться я хз можно считать ли это багом но пусть будет заметка
             directionToTarget = playerVisionSystem.target.position - transform.position;
-            weaponRaycast = Physics2D.Raycast(shotOrigin.position, directionToTarget, maxShotDistance, shotLayer); //To do: потом выделение в гизмос сделать стоит
             transform.up = -directionToTarget;
+            weaponRaycast = Physics2D.Raycast(shotOrigin.position, directionToTarget, maxShotDistance, shotLayer);
+            
+            if (weaponRaycast.collider != null && weaponRaycast.collider.CompareTag("Player"))
+            {   
+                if (weaponLineRenderer.enabled == false) weaponLineRenderer.enabled = true;
+                weaponLineRenderer.SetPosition(0, shotOrigin.position);
+                weaponLineRenderer.SetPosition(1, weaponRaycast.point);
+            }
+            else
+            {
+                if (weaponLineRenderer.enabled == true) weaponLineRenderer.enabled = false; 
+            }
         }
-        else weaponRaycast = default;
+        else
+        {
+            weaponRaycast = default;
+            if (weaponLineRenderer.enabled == true) weaponLineRenderer.enabled = false;
+        }
         
         
         if (ammoInMagazine > 0)
@@ -201,7 +220,7 @@ public class PlayerWeaponSystem : MonoBehaviour
             {
                 reloadType = "тактическую";
                 Debug.Log($"PlayerWeaponSystem: Боец {name} начал {reloadType} перезарядку. Текущий обьем магазина: {ammoInMagazine}/{magazineSize}");
-                animationObject.SetActive(true); animator.SetTrigger(tacticalReloadClip.name); //To do: Осталось добавить только анимацию перезарядки перса
+                animationObject.SetActive(true); animator.Rebind(); animator.Play("TacticalReloadAnimation");//To do: Осталось добавить только анимацию перезарядки перса
                 audioSource.PlayOneShot(tacticalReloadAudio);
                 yield return new WaitForSeconds(tacticalReloadTime);
                 ammoInMagazine = magazineSize + 1;
@@ -210,13 +229,15 @@ public class PlayerWeaponSystem : MonoBehaviour
             {
                 reloadType = "полную";
                 Debug.Log($"PlayerWeaponSystem: Боец {name} начал {reloadType} перезарядку. Текущий обьем магазина: {ammoInMagazine}/{magazineSize}");
-                animationObject.SetActive(true); animator.SetTrigger(fullReloadClip.name); //To do: Осталось добавить только анимацию перезарядки перса
+                animationObject.SetActive(true); animator.Rebind(); animator.Play("FullReloadAnimation");//To do: Осталось добавить только анимацию перезарядки перса
                 audioSource.PlayOneShot(fullReloadAudio);
                 yield return new WaitForSeconds(fullReloadTime);
                 ammoInMagazine = magazineSize;
             }
 
             isReloading = false;
+            animator.Rebind(); //Костыль
+            animationObject.SetActive(false); //Костыль
             Debug.Log($"PlayerWeaponSystem: Боец {name} закончил {reloadType} перезарядку. Текущий обьем магазина: {ammoInMagazine}/{magazineSize}");
         }
     }

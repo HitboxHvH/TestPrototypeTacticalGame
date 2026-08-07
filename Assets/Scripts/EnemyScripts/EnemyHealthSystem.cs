@@ -51,6 +51,8 @@ public class EnemyHealthSystem : MonoBehaviour
     {
         if (isDead == true) return;
 
+        enemyController.GoToIdle(); //Test new code
+
         if (enemyVisionSystem != null && enemyVisionSystem.target == null)
         {
             Vector2 directionToAttacker = attackerPosition - (Vector2)transform.position;
@@ -62,6 +64,12 @@ public class EnemyHealthSystem : MonoBehaviour
         currentHealth -= enterDamage;
         audioSource.PlayOneShot(damageAudio);
         //To do: Позже добавить эффект крови при попадании
+
+        //Test new unstable code
+        if (currentHealth <= 33)
+        {
+            enemyController.GoToCover();
+        }
 
         if (currentHealth <= 0)
         {

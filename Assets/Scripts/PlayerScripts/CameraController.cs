@@ -35,7 +35,13 @@ public class CameraController : MonoBehaviour
 
 
     void Update()
-    {
+    {   
+        if (UIManager.uiOpen == true) //Test new code
+        {
+            if (isDragging == true) isDragging = false;
+            return; 
+        }
+
         if (Mouse.current.middleButton.wasPressedThisFrame)
         {
             isDragging = true;
