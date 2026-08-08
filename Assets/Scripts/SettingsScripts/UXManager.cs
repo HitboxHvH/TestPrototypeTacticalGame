@@ -92,7 +92,9 @@ public class UXManager : MonoBehaviour
         if (playerHealthSystem.dead == true && reloadAnimation.activeSelf == true) reloadAnimation.SetActive(false);
         if (playerHealthSystem.dead == true && isHovered == true) CloseStatsIndicator();
         if (playerHealthSystem.dead == true && isStopped == true) CloseStopIndicator();
-        if (Mouse.current.leftButton.wasPressedThisFrame && isUxOpen == true && (IsPointerOverUI() == false)) CloseAllUX();
+        //To do: При нажатии на esc UX должен закрываться. А пока что будет доп проверка
+        //if (Mouse.current.leftButton.wasPressedThisFrame && isUxOpen == true && (IsPointerOverUI() == false)) CloseAllUX(); //Old stable code
+        if (Mouse.current.leftButton.wasPressedThisFrame && isUxOpen == true && UIManager.uiOpen == false && (IsPointerOverUI() == false)) CloseAllUX();//Temp test code
     }
 
     private void StatsIndicatorUpdate()
