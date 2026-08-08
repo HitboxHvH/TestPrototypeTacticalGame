@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using System;
 
 public class MissionManager : MonoBehaviour
 {   
@@ -13,7 +14,7 @@ public class MissionManager : MonoBehaviour
     public int maxPlayers;
     public int currentPlayers;
     
-
+    //To do: Чтобы избежать бага можно сделать списки не статиками и тогда эта проблема исчезнет а пока так как есть
     public static List<GameObject> players = new List<GameObject>();
     public static List<GameObject> enemies = new List<GameObject>();
     private UIManager uiManager;
@@ -36,12 +37,9 @@ public class MissionManager : MonoBehaviour
     }
 
     void Update()
-    {   
-        //currentEnemy = maxEnemy - enemies.Count;
-        //currentPlayers = maxPlayers - players.Count;
-
-        currentEnemy = maxEnemy - enemies.Count;
-        currentPlayers = maxPlayers;
+    {
+        currentEnemy = Math.Max(0, maxEnemy - enemies.Count);
+        currentPlayers = Math.Max(0, maxPlayers - players.Count);
 
         if (enemies.Count <= 0)//To do: Оно будет по кд вызывать панель надо сделать чтобы 1 раз вызывало
         {

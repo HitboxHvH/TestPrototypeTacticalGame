@@ -34,19 +34,17 @@ public class PlayerHealthSystem : MonoBehaviour
     private AudioSource audioSource;
 
 
-
     void Start()
-    {   
+    {
         currentHealth = maxHealth;
-        MissionManager.players.Add(this.gameObject); //Test new code
+        MissionManager.players.Add(this.gameObject);
         animator = GetComponent<Animator>();
-        bodyLineRenderer = GetComponent<LineRenderer>(); //Пока временно так потом надо будет очищать
+        bodyLineRenderer = GetComponent<LineRenderer>();
         playerWeaponSystem = GetComponent<PlayerWeaponSystem>();
         playerVisionSystem = GetComponent<PlayerVisionSystem>();
         playerMovementController = GetComponent<PlayerMovementController>();
         audioSource = GetComponent<AudioSource>();
     }
-
 
     public void HealUpdate() //To do: Потом можно чуть переименовать
     {
@@ -89,7 +87,6 @@ public class PlayerHealthSystem : MonoBehaviour
         playerWeaponSystem.StopAllCoroutines();
         playerWeaponSystem.enabled = false;
         playerVisionSystem.enabled = false;
-        //To do: Добавить выключение панели
         playerMovementController.enabled = false;
         GetComponent<SpriteRenderer>().sortingOrder = 1;
         bodyLineRenderer.enabled = false; //To do Пока просто компонент отрубаем но в будующем надо будет именно очищать

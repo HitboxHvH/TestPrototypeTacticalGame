@@ -89,7 +89,7 @@ public class UXManager : MonoBehaviour
         transform.position = new Vector3(playerTransform.position.x, playerTransform.position.y, transform.position.z);
         StatsIndicatorUpdate();
         UpdateButtonsState();
-        if (playerHealthSystem.dead == true && reloadAnimation.activeSelf == true) reloadAnimation.SetActive(false); //Test new unstable code 
+        if (playerHealthSystem.dead == true && reloadAnimation.activeSelf == true) reloadAnimation.SetActive(false);
         if (playerHealthSystem.dead == true && isHovered == true) CloseStatsIndicator();
         if (playerHealthSystem.dead == true && isStopped == true) CloseStopIndicator();
         if (Mouse.current.leftButton.wasPressedThisFrame && isUxOpen == true && (IsPointerOverUI() == false)) CloseAllUX();
