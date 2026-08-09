@@ -85,7 +85,7 @@ public class UIManager : MonoBehaviour
         solderInfoText.color = Color.green; solderInfoText.text = $"Пострадавшие бойцы {missionManager.currentPlayers}/{missionManager.maxPlayers}";
         enemyInfoText.color = Color.green; enemyInfoText.text = $"Убито врагов {missionManager.currentEnemy}/{missionManager.maxEnemy}";
         pauseManager.PauseOn();//Test new code
-        Debug.Log($"UIManager: Открыта панель победы."); //Rewrite log
+        Debug.Log($"UIManager: Открыта панель победы."); //Rewrite log 
     }
 
     public void OpenDefeatMenu()

@@ -218,8 +218,8 @@ MonoBehaviour:
     y: 0
     width: 790.39996
     height: 442.4
-  m_MinSize: {x: 202, y: 226}
-  m_MaxSize: {x: 4002, y: 4026}
+  m_MinSize: {x: 200, y: 200}
+  m_MaxSize: {x: 4000, y: 4000}
   m_ActualView: {fileID: 17}
   m_Panes:
   - {fileID: 17}
@@ -333,8 +333,8 @@ MonoBehaviour:
     y: 668.8
     width: 492.80005
     height: 56
-  m_MinSize: {x: 550, y: 200}
-  m_MaxSize: {x: 4000, y: 4000}
+  m_MinSize: {x: 551, y: 226}
+  m_MaxSize: {x: 4001, y: 4026}
   m_ActualView: {fileID: 30}
   m_Panes:
   - {fileID: 30}
@@ -749,7 +749,7 @@ MonoBehaviour:
     m_DynamicPanelBehavior: 0
   m_SceneHierarchy:
     m_TreeViewState:
-      scrollPos: {x: 0, y: 0}
+      scrollPos: {x: 0, y: 20.600006}
       m_SelectedIDs: []
       m_LastClickedID:
         m_Data: 0
@@ -1417,9 +1417,9 @@ MonoBehaviour:
   m_AudioPlay: 0
   m_DebugDrawModesUseInteractiveLightBakingData: 0
   m_Position:
-    m_Target: {x: -1.7772778, y: 0.008502355, z: -0.0032040623}
+    m_Target: {x: -1.3284613, y: 0.16484293, z: -0.0085264575}
     speed: 2
-    m_Value: {x: -1.7772778, y: 0.008502355, z: -0.0032040623}
+    m_Value: {x: -1.3284613, y: 0.16484293, z: -0.0085264575}
   m_RenderMode: 0
   m_CameraMode:
     drawMode: 0
@@ -1469,9 +1469,9 @@ MonoBehaviour:
     speed: 2
     m_Value: {x: 0, y: 0, z: 0, w: 1}
   m_Size:
-    m_Target: 3.7703137
+    m_Target: 4.302554
     speed: 2
-    m_Value: 3.7703137
+    m_Value: 4.302554
   m_Ortho:
     m_Target: 1
     speed: 2
@@ -1691,7 +1691,7 @@ MonoBehaviour:
   m_ListAreaState:
     m_SelectedInstanceIDs: []
     m_LastClickedInstanceID: 0
-    m_HadKeyboardFocusLastEvent: 0
+    m_HadKeyboardFocusLastEvent: 1
     m_ExpandedInstanceIDs:
     - m_Data: 54008
     - m_Data: 50412
@@ -2565,8 +2565,8 @@ MonoBehaviour:
     m_DynamicPanelBehavior: 0
   m_ShowAlpha: 0
   m_MipLevel: 0
-  m_Zoom: 1
+  m_Zoom: -0.08999997
   m_ScrollPosition: {x: -2.880005, y: 0}
   m_SelectedObject: {fileID: 0}
-  m_SelectedSpriteRectGUID: 00000000000000000000000000000000
+  m_SelectedSpriteRectGUID: 5e97eb03825dee720800000000000000
   m_LastUsedModuleTypeName: UnityEditor.U2D.Sprites.SpriteFrameModule
