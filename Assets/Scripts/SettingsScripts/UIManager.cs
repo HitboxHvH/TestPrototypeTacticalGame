@@ -25,6 +25,9 @@ public class UIManager : MonoBehaviour
     public static bool uiOpen => isUiOpen;
 
 
+    private static bool wasPausedBeforeOpen; //
+
+
 
     void Start()
     {
@@ -58,16 +61,17 @@ public class UIManager : MonoBehaviour
 
 
     public void OpenMenu()
-    {
+    {   
+        wasPausedBeforeOpen = PauseManager.paused;
+        if (wasPausedBeforeOpen == false) pauseManager.PauseOn();
         isUiOpen = true;
         menuPanel.SetActive(true);
-        //To do: тут такая же система как и в UX с сохранением состояния паузы(с каким режимом паузы зашел в UI с таким и вышел)
-        pauseManager.PauseOn();
         Debug.Log($"UImanager: UI панель была открыта.");
     }
 
     public void CloseMenu()
-    {
+    {   
+        if (wasPausedBeforeOpen == false) pauseManager.PauseOff();
         isUiOpen = false;
         menuPanel.SetActive(false);
         Debug.Log($"UImanager: UI панель была закрыта.");
