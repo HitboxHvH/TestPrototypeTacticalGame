@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine.InputSystem;
 using UnityEngine;
-using NUnit.Framework;
 
 public class PlayerMovementController : MonoBehaviour
 {
@@ -22,7 +21,7 @@ public class PlayerMovementController : MonoBehaviour
 
     [Header("Настройки передвижения:")]
     [Tooltip("Скорость передвижения")]
-    [SerializeField] private float moveSpeed = 1f; //Сделать 2 скорости 1 скорость ходьбы и скорость бега
+    [SerializeField] private float moveSpeed = 1f; //Сделать 2 разные скорости. Одну для ходьбы другую для бега
     private Rigidbody2D rb2D;
 
 
