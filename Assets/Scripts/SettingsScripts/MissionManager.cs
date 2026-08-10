@@ -20,6 +20,9 @@ public class MissionManager : MonoBehaviour
     public static List<GameObject> enemies = new List<GameObject>();
     private UIManager uiManager;
 
+    private bool isMissionEnd = false; //Test
+    public bool missionEnd => isMissionEnd; //Test
+
 
 
     void Awake()
@@ -42,14 +45,15 @@ public class MissionManager : MonoBehaviour
         currentEnemy = Math.Max(0, maxEnemy - enemies.Count);
         currentPlayers = Math.Max(0, maxPlayers - players.Count);
 
-        if (enemies.Count <= 0)//To do: Оно будет по кд вызывать панель надо сделать чтобы 1 раз вызывало
+        if (players.Count <= 0 && isMissionEnd == false)
         {
-            uiManager.OpenVictoryMenu();
-        }
-
-        if (players.Count <= 0)
-        {
+            isMissionEnd = true;
             uiManager.OpenDefeatMenu();
+        }
+        else if (enemies.Count <= 0 && isMissionEnd == false)
+        {
+            isMissionEnd = true;
+            uiManager.OpenVictoryMenu();
         }
     }
 }

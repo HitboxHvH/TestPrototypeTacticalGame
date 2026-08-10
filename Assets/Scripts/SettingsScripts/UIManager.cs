@@ -62,6 +62,8 @@ public class UIManager : MonoBehaviour
 
     public void OpenMenu()
     {   
+        if (missionManager.missionEnd == true) return; //Test
+
         wasPausedBeforeOpen = PauseManager.paused;
         if (wasPausedBeforeOpen == false) pauseManager.PauseOn();
         isUiOpen = true;
@@ -71,6 +73,8 @@ public class UIManager : MonoBehaviour
 
     public void CloseMenu()
     {   
+        if (missionManager.missionEnd == true) return; //Test
+
         if (wasPausedBeforeOpen == false) pauseManager.PauseOff();
         isUiOpen = false;
         menuPanel.SetActive(false);
