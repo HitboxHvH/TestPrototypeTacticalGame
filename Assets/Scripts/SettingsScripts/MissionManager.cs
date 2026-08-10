@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using System;
 
+[DefaultExecutionOrder(100)]  //Test
 public class MissionManager : MonoBehaviour
 {   
     /* Hitbox:
