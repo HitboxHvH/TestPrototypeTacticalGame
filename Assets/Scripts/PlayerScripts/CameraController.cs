@@ -36,7 +36,8 @@ public class CameraController : MonoBehaviour
 
     void Update()
     {   
-        if (UIManager.uiOpen == true) //Test new code
+        //To do: сделать во время открытого UX не возможность управлять
+        if (UIManager.uiOpen == true || UXManager.uxOpen == true) //Test new code
         {
             if (isDragging == true) isDragging = false;
             return; 
