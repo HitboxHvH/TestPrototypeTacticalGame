@@ -21,7 +21,8 @@ public class PlayerMovementController : MonoBehaviour
 
     [Header("Настройки передвижения:")]
     [Tooltip("Скорость передвижения")]
-    [SerializeField] private float moveSpeed = 1f; //Сделать 2 разные скорости. Одну для ходьбы другую для бега
+    //To do: Сделать две разные скорости одна для ходьбы а другая для бега (не срочно)
+    [SerializeField] private float moveSpeed = 1f;
     private Rigidbody2D rb2D;
 
 
@@ -32,12 +33,12 @@ public class PlayerMovementController : MonoBehaviour
     [SerializeField] private float minWallDistance = 0.125f;
     [Tooltip("Минимальная дистанция между точками")]
     [SerializeField] private float minPointDistance = 0.05f;
-    [Tooltip("Максимальное кол-во точек пути")] //Test new unstable code
-    [SerializeField] private int maxPathPoints = 500; //Test new unstable code
+    [Tooltip("Максимальное кол-во точек пути")]
+    [SerializeField] private int maxPathPoints = 500;
     //To do: Есть идея по улучшению оптимизации сделать скрипт или единый рейкаст на который будут ссылаться все экземпляры класса PlayerMovementController
     private Camera cam;
     private Vector2 mousePosition;
-    private LayerMask selectableMask; //Test new code(потом SerializeField добавить для отображения в инспекторе)
+    private LayerMask selectableMask;
     private RaycastHit2D playerHit;
     private Vector2 leftClickPressPosition;
     private Vector2 rightClickPressPosition;
@@ -45,6 +46,8 @@ public class PlayerMovementController : MonoBehaviour
     private static bool isGlobalDragging = false;
     private bool isLocalRotating = false;
     private static bool isGlobalRotating = false;
+    private bool isLocalHovered = false;
+    private static bool isGlobalHovered = false;
     private List<Vector2> pathPoints = new List<Vector2>();
     private int currentPointIndex = 0;
     private LayerMask pathBlockLayer;
@@ -52,19 +55,11 @@ public class PlayerMovementController : MonoBehaviour
     public bool hasPath => isPathSet;
 
 
-    //Test new unstable code
-    private bool isLocalHovered = false;
-    private static bool isGlobalHovered = false;
-    //public bool isHovered => isLocalHovered; //Test new unstable code
-
-
-
-
     [Header("Настройки отображения:")]
     [Tooltip("UX панель")]
     [SerializeField] private GameObject uxPanel;
     private UXManager uxManager;
-    private SpriteRenderer indicatorSpriteRenderer;//To do: Можно добавить потом приписку Hover
+    private SpriteRenderer hoverIndicatorSprRend;
     private LineRenderer bodyLineRenderer;
     private LineRenderer legsLineRenderer;
     private Animator legsAnimator;
@@ -73,6 +68,7 @@ public class PlayerMovementController : MonoBehaviour
     [Header("Настройки звука:")]
     [Tooltip("Звук ходьбы")]
     [SerializeField] private AudioClip walkAudio;
+    //To do: Добавить позже звук бега
     private AudioSource legsAudioSource;
 
 
@@ -80,14 +76,14 @@ public class PlayerMovementController : MonoBehaviour
     void Start()
     {       
         //To do: Потом когда систему гранат вынесу отдельно надо сделать будет изменение пути из любой точки +когда добавляешь гранату на N точке чтобы боец подходя к ней останавливался и кидал гранату а потом как кинул продолжал путь
-        if (isGlobalDragging == true) isGlobalDragging = false; //To do: Если потом будет механика спавна бойцов она может поломать логику
-        if (isGlobalRotating == true) isGlobalRotating = false; //To do: Если потом будет механика спавна бойцов она может поломать логику
+        if (isGlobalDragging == true) isGlobalDragging = false;
+        if (isGlobalRotating == true) isGlobalRotating = false;
         rb2D = GetComponent<Rigidbody2D>(); if (rb2D == null) Debug.LogError($"PlayerMovementController: Обьект {name} компонент Rigidbody2D не найден!");
         cam = Camera.main; if (cam == null) Debug.LogError($"PlayerMovementController: Обьект {name} компонент Camera не найден!");
         selectableMask = LayerMask.GetMask("Player");
         pathBlockLayer = LayerMask.GetMask("Wall", "Obstacle");
         uxManager = uxPanel.GetComponent<UXManager>(); if (uxManager == null) Debug.LogError($"PlayerMovementController: Обьект {name} компонент UXManager не найден!");
-        indicatorSpriteRenderer = transform.Find("HoverIndicator").GetComponent<SpriteRenderer>(); if (indicatorSpriteRenderer == null) Debug.LogError($"PlayerController: Обьект {name} компонент SpriteRenderer на обьекте HoverIndicator не найден!");
+        hoverIndicatorSprRend = transform.Find("HoverIndicator").GetComponent<SpriteRenderer>(); if (hoverIndicatorSprRend == null) Debug.LogError($"PlayerController: Обьект {name} компонент SpriteRenderer на обьекте HoverIndicator не найден!");
         bodyLineRenderer = GetComponent<LineRenderer>(); if (bodyLineRenderer == null) Debug.LogError($"PlayerMovementController: Обьект {name} компонент bodyLineRederer не найден!");
         legsLineRenderer = transform.Find("Legs").GetComponent<LineRenderer>(); if (legsLineRenderer == null) Debug.LogError($"PlayerMovementController: Обьект {name} компонент legsLineRederer не найден!");
         legsAnimator = transform.Find("Legs").GetComponent<Animator>(); if (legsAnimator == null) Debug.LogError($"PlayerMovementController: Обьект {name} компонент legsAnimator не найден!");
@@ -146,26 +142,16 @@ public class PlayerMovementController : MonoBehaviour
                     RaycastHit2D wallBetween = Physics2D.Raycast(lastPoint, directionToMouse, distanceToMouse, pathBlockLayer);
                     Collider2D nearWall = Physics2D.OverlapCircle(mousePosition, minWallDistance, pathBlockLayer);
  
-                    if (wallBetween.collider == null && nearWall == null)
+                    if (wallBetween.collider == null && nearWall == null && pathPoints.Count < maxPathPoints)
                     {
-                        //To do: Потом стоит сделать так чтобы лог 1 раз воспроизвелся и все чтобы не было спама
-                        if (pathPoints.Count >= maxPathPoints)
-                        {
-                            Debug.Log($"PlayerMovementController: Боец {name} достиг лимита точек пути ({maxPathPoints}), точка не добавлена.");
-                        }
-                        else if (legsLineRenderer.positionCount == 0 || Vector2.Distance(legsLineRenderer.GetPosition(legsLineRenderer.positionCount - 1), mousePosition) > minPointDistance)
+                        if (legsLineRenderer.positionCount == 0 || Vector2.Distance(legsLineRenderer.GetPosition(legsLineRenderer.positionCount - 1), mousePosition) > minPointDistance)
                         {   
                             isPathSet = true;
                             pathPoints.Add(mousePosition);
                             legsLineRenderer.positionCount++;
-                            legsLineRenderer.SetPosition(legsLineRenderer.positionCount - 1, mousePosition);
-                            //Тут лога не хватает надо дополнить   
+                            legsLineRenderer.SetPosition(legsLineRenderer.positionCount - 1, mousePosition); 
                         }
                     }
-                }
-                else
-                { 
-                    Debug.Log("PlayerMovementController: Курсор на стене, точка не добавлена."); 
                 }
             }
         }
@@ -262,12 +248,12 @@ public class PlayerMovementController : MonoBehaviour
         {
             if (isLocalHovered == true) uxManager.OpenStatsIndicator();
             else uxManager.CloseStatsIndicator(); //To do: Костыльное решение потом заменить при рефакторинге
-            indicatorSpriteRenderer.enabled = true;
+            hoverIndicatorSprRend.enabled = true;
         }
         else if (isLocalHovered == false && isGlobalDragging == false && isGlobalRotating == false)
         {
             uxManager.CloseStatsIndicator();
-            indicatorSpriteRenderer.enabled = false;
+            hoverIndicatorSprRend.enabled = false;
         }
     }
 
@@ -311,8 +297,13 @@ public class PlayerMovementController : MonoBehaviour
             return;
         }
 
-        isPathSet = false;
-        isGlobalDragging = false;
+        /*To do: 
+        В игре референсе клавиша просто отжимается после смерти бойца а сброс драга не нужен. 
+        Все больше кажется что в игре референсе инпут для бойцов в 1 месте расчитывается 
+        */
+
+        //isPathSet = false; //Old stable code
+        //isGlobalDragging = false; //Old stable code
         //To do: даже учитывая данный фикс при зажатом пкм взаимодействовать с другими бойцами нельзя (В игре рефернсе такой проблемы нету)
         //To do: Временные затычки для фикса бага (позже надо разобраться в причине и исправить этот участок кода)
         isLocalRotating = false; //Test unstable code
