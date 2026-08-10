@@ -281,7 +281,7 @@ MonoBehaviour:
   m_MinSize: {x: 100, y: 112}
   m_MaxSize: {x: 8096, y: 16192}
   vertical: 1
-  controlID: 115
+  controlID: 117
   draggingID: 0
 --- !u!114 &12
 MonoBehaviour:
@@ -302,8 +302,8 @@ MonoBehaviour:
     y: 0
     width: 492.80005
     height: 668.8
-  m_MinSize: {x: 275, y: 50}
-  m_MaxSize: {x: 4000, y: 4000}
+  m_MinSize: {x: 276, y: 76}
+  m_MaxSize: {x: 4001, y: 4026}
   m_ActualView: {fileID: 24}
   m_Panes:
   - {fileID: 24}
@@ -749,12 +749,12 @@ MonoBehaviour:
     m_DynamicPanelBehavior: 0
   m_SceneHierarchy:
     m_TreeViewState:
-      scrollPos: {x: 0, y: 36.600006}
+      scrollPos: {x: 0, y: 0}
       m_SelectedIDs: []
       m_LastClickedID:
         m_Data: 0
       m_ExpandedIDs:
-      - m_Data: -1368
+      - m_Data: -1360
       m_RenameOverlay:
         m_UserAcceptedRename: 0
         m_Name: 
@@ -1417,9 +1417,9 @@ MonoBehaviour:
   m_AudioPlay: 0
   m_DebugDrawModesUseInteractiveLightBakingData: 0
   m_Position:
-    m_Target: {x: 0.013708638, y: -0.0024360493, z: -0.006070177}
+    m_Target: {x: -2.3971636, y: 0.08069717, z: -0.006070177}
     speed: 2
-    m_Value: {x: 0.013708638, y: -0.0024360493, z: -0.006070177}
+    m_Value: {x: -2.3971636, y: 0.08069717, z: -0.006070177}
   m_RenderMode: 0
   m_CameraMode:
     drawMode: 0
@@ -1611,18 +1611,18 @@ MonoBehaviour:
   m_FolderTreeState:
     scrollPos: {x: 0, y: 19.600006}
     m_SelectedIDs:
-    - m_Data: 52282
+    - m_Data: 52302
     m_LastClickedID:
-      m_Data: 52282
+      m_Data: 52302
     m_ExpandedIDs:
     - m_Data: 0
-    - m_Data: 52282
-    - m_Data: 52284
-    - m_Data: 52286
-    - m_Data: 52288
-    - m_Data: 52290
-    - m_Data: 52292
-    - m_Data: 52294
+    - m_Data: 52302
+    - m_Data: 52304
+    - m_Data: 52306
+    - m_Data: 52308
+    - m_Data: 52310
+    - m_Data: 52312
+    - m_Data: 52314
     - m_Data: 1000000000
     m_RenameOverlay:
       m_UserAcceptedRename: 0
@@ -1656,13 +1656,13 @@ MonoBehaviour:
       m_Data: 0
     m_ExpandedIDs:
     - m_Data: 0
-    - m_Data: 52282
-    - m_Data: 52284
-    - m_Data: 52286
-    - m_Data: 52288
-    - m_Data: 52290
-    - m_Data: 52292
-    - m_Data: 52294
+    - m_Data: 52302
+    - m_Data: 52304
+    - m_Data: 52306
+    - m_Data: 52308
+    - m_Data: 52310
+    - m_Data: 52312
+    - m_Data: 52314
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -1691,7 +1691,7 @@ MonoBehaviour:
   m_ListAreaState:
     m_SelectedInstanceIDs: []
     m_LastClickedInstanceID: 0
-    m_HadKeyboardFocusLastEvent: 1
+    m_HadKeyboardFocusLastEvent: 0
     m_ExpandedInstanceIDs:
     - m_Data: 54008
     - m_Data: 50412
@@ -2565,8 +2565,8 @@ MonoBehaviour:
     m_DynamicPanelBehavior: 0
   m_ShowAlpha: 0
   m_MipLevel: 0
-  m_Zoom: -0.044999983
+  m_Zoom: 1
   m_ScrollPosition: {x: -2.880005, y: 0}
   m_SelectedObject: {fileID: 0}
-  m_SelectedSpriteRectGUID: 05d6fe445ab65dc90800000000000000
+  m_SelectedSpriteRectGUID: 00000000000000000000000000000000
   m_LastUsedModuleTypeName: UnityEditor.U2D.Sprites.SpriteFrameModule

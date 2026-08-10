@@ -32,6 +32,8 @@ public class PlayerMovementController : MonoBehaviour
     [SerializeField] private float minWallDistance = 0.125f;
     [Tooltip("Минимальная дистанция между точками")]
     [SerializeField] private float minPointDistance = 0.05f;
+    [Tooltip("Максимальное кол-во точек пути")] //Test new unstable code
+    [SerializeField] private int maxPathPoints = 500; //Test new unstable code
     //To do: Есть идея по улучшению оптимизации сделать скрипт или единый рейкаст на который будут ссылаться все экземпляры класса PlayerMovementController
     private Camera cam;
     private Vector2 mousePosition;
@@ -146,7 +148,12 @@ public class PlayerMovementController : MonoBehaviour
  
                     if (wallBetween.collider == null && nearWall == null)
                     {
-                        if (legsLineRenderer.positionCount == 0 || Vector2.Distance(legsLineRenderer.GetPosition(legsLineRenderer.positionCount - 1), mousePosition) > minPointDistance)
+                        //To do: Потом стоит сделать так чтобы лог 1 раз воспроизвелся и все чтобы не было спама
+                        if (pathPoints.Count >= maxPathPoints)
+                        {
+                            Debug.Log($"PlayerMovementController: Боец {name} достиг лимита точек пути ({maxPathPoints}), точка не добавлена.");
+                        }
+                        else if (legsLineRenderer.positionCount == 0 || Vector2.Distance(legsLineRenderer.GetPosition(legsLineRenderer.positionCount - 1), mousePosition) > minPointDistance)
                         {   
                             isPathSet = true;
                             pathPoints.Add(mousePosition);
@@ -320,7 +327,6 @@ public class PlayerMovementController : MonoBehaviour
     {   
         //To do: Сделать приоритет системы прицеливания над системой поворота во время движения
         //To do: Сделать плавный доворот через RotateTowards вместо мгновенного snap (сейчас может дёргаться при резких углах)
-        //To do: В игре референсе есть ограничитель по длине пути чтобы игрок не мог уранить билд из за перегрузки пути
         if (isPathSet && pathPoints.Count > 0 && currentPointIndex < pathPoints.Count)
         {
             Vector2 currentTarget = pathPoints[currentPointIndex];
