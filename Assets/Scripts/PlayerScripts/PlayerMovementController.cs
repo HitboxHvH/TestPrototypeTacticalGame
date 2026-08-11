@@ -226,12 +226,14 @@ public class PlayerMovementController : MonoBehaviour
             }
             else
             {
+                //To do: Сделать через EventSystem а не прямым вызовом
                 uxManager.OpenUX();
             }
         }
     }
 
 
+    //Временный код
     private void UpdateUXIndicators()
     {   
         //To do: в игре референсе при зажатии пкм автоматом закрывается StatsIndicator
@@ -293,7 +295,7 @@ public class PlayerMovementController : MonoBehaviour
         Debug.Log($"PlayerMovementController: Боец {name} движение остановлено.");
     }
 
-    private void ResumeMovement()
+    private void ResumeMovement() 
     {
         isStopped = false;
         isPathSet = pathPoints.Count > 0;
@@ -304,14 +306,14 @@ public class PlayerMovementController : MonoBehaviour
     public void ClearPathPoints()
     {
         //To do: После переработки гранат их надо будет удалять из пути в этом методе
-        if (pathPoints.Count == 0 && isPathSet == false)
+        if (pathPoints.Count == 0 && isPathSet == false && isStopped == false)
         {
-            Debug.Log($"PlayerMovementController: Путь бойца {name} уже пуст, очистка невозможна.");
+            Debug.Log($"PlayerMovementController: Путь бойца {name} уже пуст, очистка невозможна."); //Rewrite log
             return;
         }
         
+        isStopped = false;
         isPathSet = false;
-        legsLineRenderer.positionCount = 0;
 
         if (isLocalDragging == true && isGlobalDragging == true)
         {
@@ -324,8 +326,9 @@ public class PlayerMovementController : MonoBehaviour
             isLocalRotating = false;
             isGlobalRotating = false;
         }
-        
-        Debug.Log($"PlayerMovementController: Путь бойца {name} очищен. Удалено {pathPoints.Count} точек.");
+
+        legsLineRenderer.positionCount = 0;
+        Debug.Log($"PlayerMovementController: Путь бойца {name} очищен. Удалено {pathPoints.Count} точек."); //Rewrite log
         pathPoints.Clear();
     }
 

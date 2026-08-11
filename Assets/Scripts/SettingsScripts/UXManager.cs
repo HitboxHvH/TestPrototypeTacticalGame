@@ -132,7 +132,7 @@ public class UXManager : MonoBehaviour
         //To do: тут будет кнопка лечения
 
         //To do: Кнопка очистки пути не работает
-        if (clearButton != null) clearButton.interactable = playerMovementController.hasPath == true; 
+        if (clearButton != null) clearButton.interactable = playerMovementController.hasPath == true || playerMovementController.stopped == true; 
     }
 
 
@@ -163,12 +163,68 @@ public class UXManager : MonoBehaviour
     //Test new outunstable code
     private void StopIndicatorUpdate()
     {
-        if (stopIndicator.activeSelf != playerMovementController.stopped)
+        if (playerHealthSystem.dead == true && stopIndicator.activeSelf == true) CloseStopIndicator();
+
+        if (playerMovementController.stopped == true && playerHealthSystem.dead == false)
         {
-            stopIndicator.SetActive(playerMovementController.stopped);
-            //To do: Можно теор методы сделать OpenStopIndicator и CloseStopIndicator
+            if (stopIndicator.activeSelf != true) OpenStopIndicator();
         }
+        else if (playerMovementController.stopped == false && playerHealthSystem.dead == false) // || playerHealthSystem.dead
+        {
+            if (stopIndicator.activeSelf != false) CloseStopIndicator();
+        }
+
+
+
+        //if (playerHealthSystem.dead == false && playerMovementController.stopped == true)
+        //{   
+        //    if (stopIndicator.activeSelf != true) OpenStopIndicator();
+        //}
+        //else if (playerHealthSystem.dead == true && playerMovementController.stopped == true)
+        //{
+        //    CloseStopIndicator();
+        //}
+
+
+
+        //Bad code
+        //if (stopIndicator.activeSelf != playerMovementController.stopped)
+        //{
+        //    if (playerMovementController.stopped == true)
+        //    {
+        //        stopIndicator.SetActive(true);
+        //        Debug.Log($"StopIndicator бойца {playerTransform.name} активирован.");
+        //    }
+        //    else
+        //    {
+        //        // Если боец мёртв, индикатор в любом случае гасим
+        //        stopIndicator.SetActive(false);
+        //        Debug.Log($"StopIndicator бойца {playerTransform.name} деактивирован.");
+        //    }
+        //}
+
+
+        ////TTTEE
+        //if (stopIndicator.activeSelf != playerMovementController.stopped)
+        //{
+        //    stopIndicator.SetActive(playerMovementController.stopped);
+        //    //To do: Можно теор методы сделать OpenStopIndicator и CloseStopIndicator
+        //}
     }
+
+    private void OpenStopIndicator()
+    {
+        stopIndicator.SetActive(true);
+        Debug.Log($"UXManager: StopIndicator бойца {playerTransform.name} активирован.");
+    }
+
+    private void CloseStopIndicator()
+    {
+        stopIndicator.SetActive(false);
+        Debug.Log($"UXManager: StopIndicator бойца {playerTransform.name} деактивирован.");
+    }
+
+
 
     //Old stable code
     //public void OpenStopIndicator() 
