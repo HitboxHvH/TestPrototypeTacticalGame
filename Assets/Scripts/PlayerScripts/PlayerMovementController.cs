@@ -20,9 +20,10 @@ public class PlayerMovementController : MonoBehaviour
     */
 
     [Header("Настройки передвижения:")]
-    [Tooltip("Скорость передвижения")]
-    //To do: Сделать две разные скорости одна для ходьбы а другая для бега (не срочно)
-    [SerializeField] private float moveSpeed = 1f;
+    [Tooltip("Скорость бега")]
+    [SerializeField] private float runningSpeed = 1.5f; //To do: Пока не используется но чуть позже будет зайдествована
+    [Tooltip("Скорость ходьбы")]
+    [SerializeField] private float walkingSpeed = 1f;
     private Rigidbody2D rb2D;
 
 
@@ -52,7 +53,9 @@ public class PlayerMovementController : MonoBehaviour
     private int currentPointIndex = 0;
     private LayerMask pathBlockLayer;
     private bool isPathSet = false;
+    private bool isStopped = false;
     public bool hasPath => isPathSet;
+    public bool stopped => isStopped;
 
 
     [Header("Настройки отображения:")]
@@ -68,7 +71,7 @@ public class PlayerMovementController : MonoBehaviour
     [Header("Настройки звука:")]
     [Tooltip("Звук ходьбы")]
     [SerializeField] private AudioClip walkAudio;
-    //To do: Добавить позже звук бега
+    //To do: Добавить позже звук бега (walkingSound/runningSound)
     private AudioSource legsAudioSource;
 
 
@@ -123,7 +126,7 @@ public class PlayerMovementController : MonoBehaviour
                 isGlobalDragging = true;
                 pathPoints.Clear();
                 currentPointIndex = 0;
-                uxManager.CloseStopIndicator();
+                ResumeMovement();
                 legsLineRenderer.positionCount = 1;
                 legsLineRenderer.SetPosition(0, transform.position);
                 Debug.Log($"PlayerMovementController: Боец {name} начал строить путь.");
@@ -167,19 +170,14 @@ public class PlayerMovementController : MonoBehaviour
                 Debug.Log($"PlayerMovementController: Боец {name} идёт по пути из {pathPoints.Count} точек.");
             }
             else
-            {   
-                if (uxManager.stopped == false)
-                {   
-                    rb2D.linearVelocity = Vector2.zero;
-                    isPathSet = false;
-                    uxManager.OpenStopIndicator();
-                    Debug.Log($"PlayerMovementController: Боец {name} остановлен.");
+            {
+                if (isStopped == false)
+                {
+                    StopMovement();
                 }
                 else
                 {
-                    isPathSet = pathPoints.Count > 0;
-                    uxManager.CloseStopIndicator();
-                    Debug.Log($"PlayerMovementController: Боец {name} продолжает путь.");
+                    ResumeMovement();
                 }
             }
         }
@@ -193,7 +191,6 @@ public class PlayerMovementController : MonoBehaviour
             isLocalRotating = true;
         }
 
-        //To do: Есть баг когда во время смерти бойца держать поворот то другие бойцы не реагируют
         //To do: Боец поворачивается во время паузы хотя не должен
         if (isLocalRotating == true)
         {
@@ -288,29 +285,48 @@ public class PlayerMovementController : MonoBehaviour
     }
 
 
+    private void StopMovement()
+    {
+        isStopped = true;
+        isPathSet = false;
+        rb2D.linearVelocity = Vector2.zero;
+        Debug.Log($"PlayerMovementController: Боец {name} движение остановлено.");
+    }
+
+    private void ResumeMovement()
+    {
+        isStopped = false;
+        isPathSet = pathPoints.Count > 0;
+        Debug.Log($"PlayerMovementController: Боец {name} движение возобновлено.");
+    }
+
+
     public void ClearPathPoints()
     {
-        //To do: Если один боец умрет во время планирования другого бойца произойдет не большой визуальный баг
+        //To do: После переработки гранат их надо будет удалять из пути в этом методе
         if (pathPoints.Count == 0 && isPathSet == false)
         {
             Debug.Log($"PlayerMovementController: Путь бойца {name} уже пуст, очистка невозможна.");
             return;
         }
-
-        /*To do: 
-        В игре референсе клавиша просто отжимается после смерти бойца а сброс драга не нужен. 
-        Все больше кажется что в игре референсе инпут для бойцов в 1 месте расчитывается 
-        */
-
-        //isPathSet = false; //Old stable code
-        //isGlobalDragging = false; //Old stable code
-        //To do: даже учитывая данный фикс при зажатом пкм взаимодействовать с другими бойцами нельзя (В игре рефернсе такой проблемы нету)
-        //To do: Временные затычки для фикса бага (позже надо разобраться в причине и исправить этот участок кода)
-        isLocalRotating = false; //Test unstable code
-        isGlobalRotating = false; //Test unstable code
+        
+        isPathSet = false;
         legsLineRenderer.positionCount = 0;
+
+        if (isLocalDragging == true && isGlobalDragging == true)
+        {
+            isLocalDragging = false;
+            isGlobalDragging = false;
+        }
+
+        if (isLocalRotating == true && isGlobalRotating == true)
+        {
+            isLocalRotating = false;
+            isGlobalRotating = false;
+        }
+        
         Debug.Log($"PlayerMovementController: Путь бойца {name} очищен. Удалено {pathPoints.Count} точек.");
-        pathPoints.Clear(); 
+        pathPoints.Clear();
     }
 
 
@@ -322,7 +338,7 @@ public class PlayerMovementController : MonoBehaviour
         {
             Vector2 currentTarget = pathPoints[currentPointIndex];
             Vector2 direction = (currentTarget - rb2D.position).normalized;
-            rb2D.linearVelocity = direction * moveSpeed;
+            rb2D.linearVelocity = direction * walkingSpeed;
 
             Vector2 directionToTarget = currentTarget - rb2D.position;
             if (isLocalRotating == false && directionToTarget != Vector2.zero)
@@ -336,8 +352,9 @@ public class PlayerMovementController : MonoBehaviour
                 currentPointIndex++;
                 if (currentPointIndex >= pathPoints.Count)
                 {   
-                    rb2D.linearVelocity = Vector2.zero; 
                     isPathSet = false;
+                    rb2D.linearVelocity = Vector2.zero;
+                    legsLineRenderer.positionCount = 0;
                     Debug.Log($"PlayerMovementController: Боец {name} дошёл до конца пути. Удалено {pathPoints.Count} точек.");
                     pathPoints.Clear();
                     currentPointIndex = 0;

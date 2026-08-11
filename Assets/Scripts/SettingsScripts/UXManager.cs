@@ -28,7 +28,6 @@ public class UXManager : MonoBehaviour
     [Tooltip("Трансформ игрока")]
     [SerializeField] private Transform playerTransform;
     private Camera cam; //To do: Потом подтягивать значения мыши из 1 централизованного скрипта
-    private Vector2 mousePosition;
     private EventSystem eventSystem;
     private bool isHovered = false; //To do: Можно будет потом теоретически ссылаться на булевую переменную isHovered из PlayerMovementController
     private bool isStopped = false;
@@ -91,9 +90,11 @@ public class UXManager : MonoBehaviour
         UpdateButtonsState();
         if (playerHealthSystem.dead == true && reloadAnimation.activeSelf == true) reloadAnimation.SetActive(false);
         if (playerHealthSystem.dead == true && isHovered == true) CloseStatsIndicator();
-        if (playerHealthSystem.dead == true && isStopped == true) CloseStopIndicator();
-        //To do: При нажатии на esc UX должен закрываться. А пока что будет доп проверка
-        //if (Mouse.current.leftButton.wasPressedThisFrame && isUxOpen == true && (IsPointerOverUI() == false)) CloseAllUX(); //Old stable code
+        StopIndicatorUpdate(); //Test new code
+        //To do: строку ниже можно теоретически вынести в StopIndicatorUpdate
+        //if (playerHealthSystem.dead == true && isStopped == true) CloseStopIndicator(); //Old stable code 
+
+        //To do: При нажатии на esc UX должен закрываться. А пока что будет доп проверка. Также есть момент что UX не закрывается при наведении на стены и другие обьекты
         if (Mouse.current.leftButton.wasPressedThisFrame && isUxOpen == true && UIManager.uiOpen == false && (IsPointerOverUI() == false)) CloseAllUX();//Temp test code
     }
 
@@ -129,7 +130,9 @@ public class UXManager : MonoBehaviour
         if (reloadButton != null) reloadButton.interactable = playerWeaponSystem.currentAmmo < playerWeaponSystem.maxAmmo + 1;
         if (grenadeButton != null) grenadeButton.interactable = playerGrenadePlanning.grenades > 0;
         //To do: тут будет кнопка лечения
-        if (clearButton != null) clearButton.interactable = playerMovementController.hasPath == true;
+
+        //To do: Кнопка очистки пути не работает
+        if (clearButton != null) clearButton.interactable = playerMovementController.hasPath == true; 
     }
 
 
@@ -157,21 +160,34 @@ public class UXManager : MonoBehaviour
     }
 
     
-    public void OpenStopIndicator()
-    {   
-        if (isStopped == true) return;
-        isStopped = true;
-        stopIndicator.SetActive(true);
-        Debug.Log($"UXManager: StopIndicator бойца {playerTransform.name} активирован.");
+    //Test new outunstable code
+    private void StopIndicatorUpdate()
+    {
+        if (stopIndicator.activeSelf != playerMovementController.stopped)
+        {
+            stopIndicator.SetActive(playerMovementController.stopped);
+            //To do: Можно теор методы сделать OpenStopIndicator и CloseStopIndicator
+        }
     }
 
-    public void CloseStopIndicator()
-    {
-        if (isStopped == false) return;
-        isStopped = false;
-        stopIndicator.SetActive(false);
-        Debug.Log($"UXManager: StopIndicator бойца {playerTransform.name} деактивирован.");
-    }
+    //Old stable code
+    //public void OpenStopIndicator() 
+    //{   
+    //    if (isStopped == true) return;
+    //    isStopped = true;
+    //    stopIndicator.SetActive(true);
+    //    Debug.Log($"UXManager: StopIndicator бойца {playerTransform.name} активирован.");
+    //}
+
+    //Old stable code
+    //public void CloseStopIndicator()
+    //{
+    //    if (isStopped == false) return;
+    //    isStopped = false;
+    //    stopIndicator.SetActive(false);
+    //    Debug.Log($"UXManager: StopIndicator бойца {playerTransform.name} деактивирован.");
+    //}
+    
 
 
     public void OpenUX()

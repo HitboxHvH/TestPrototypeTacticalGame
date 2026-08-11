@@ -21529,6 +21529,14 @@ PrefabInstance:
       propertyPath: uxPanel
       value: 
       objectReference: {fileID: 140459469}
+    - target: {fileID: 3034788345095428302, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
+      propertyPath: walkingSpeed
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3034788345095428302, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
+      propertyPath: minPointDistance
+      value: 0.05
+      objectReference: {fileID: 0}
     - target: {fileID: 5544819621241829263, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
       propertyPath: m_Name
       value: Solder
