@@ -231,7 +231,6 @@ public class PlayerMovementController : MonoBehaviour
             }
             else
             {
-                //To do: Сделать через EventSystem а не прямым вызовом
                 uxManager.OpenUX();
             }
         }
