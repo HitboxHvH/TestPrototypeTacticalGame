@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class EnemyController : MonoBehaviour
 {   
+    //To do: Можно будет потом ренеймнуть на EnemyMovementController
+
     private enum State { Idle, Patrol, TakeCover }
 
     [Header("Стартовое состояние")]
@@ -17,6 +19,8 @@ public class EnemyController : MonoBehaviour
     [SerializeField] private float moveSpeed = 1f;
     [SerializeField] private float waypointDistance = 0.2f;
 
+    private Rigidbody2D rb2D; //Test
+
     
     private State currentState;
     private int currentPatrolIndex;
@@ -24,7 +28,8 @@ public class EnemyController : MonoBehaviour
 
 
     void Start()
-    {
+    {   
+        rb2D = GetComponent<Rigidbody2D>();//Test
         currentState = startState; //To do: в инспекторе добавить возможность менять стартовое состояние
 
         if (patrolPoints == null || patrolPoints.Length == 0)
@@ -35,7 +40,7 @@ public class EnemyController : MonoBehaviour
     }
 
 
-    void Update()
+    void FixedUpdate() //Лучше вынести движение в FixedUpdate а Update оставить
     {
         switch (currentState)
         {
@@ -67,7 +72,8 @@ public class EnemyController : MonoBehaviour
     {
         Transform point = patrolPoints[currentPatrolIndex];
         Vector3 direction = (point.position - transform.position).normalized;
-        transform.position += direction * moveSpeed * Time.deltaTime;
+        //transform.position += direction * moveSpeed * Time.deltaTime;
+        rb2D.MovePosition(transform.position + direction * moveSpeed * Time.deltaTime);
 
         if (Vector3.Distance(transform.position, point.position) < waypointDistance)
         {
@@ -98,7 +104,7 @@ public class EnemyController : MonoBehaviour
 
         Transform point = coverPoints[currentCoverIndex];
         Vector3 direction = (point.position - transform.position).normalized;
-        transform.position += direction * moveSpeed * Time.deltaTime;
+        rb2D.MovePosition(transform.position + direction * moveSpeed * Time.deltaTime);
 
         if (Vector3.Distance(transform.position, point.position) < waypointDistance)
         {

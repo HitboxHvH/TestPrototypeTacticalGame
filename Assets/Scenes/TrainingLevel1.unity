@@ -9779,6 +9779,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UXManager
   reloadButton: {fileID: 1888965232}
   grenadeButton: {fileID: 755096341}
+  healButton: {fileID: 0}
   clearButton: {fileID: 907111726}
   playerTransform: {fileID: 567588611}
 --- !u!1 &165697869
@@ -11164,7 +11165,7 @@ Transform:
   m_GameObject: {fileID: 361874274}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.069, y: 2.301, z: 0}
+  m_LocalPosition: {x: -3.04, y: 2.37, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -11256,6 +11257,18 @@ PrefabInstance:
     - target: {fileID: 6407867842017934101, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 183.944
+      objectReference: {fileID: 0}
+    - target: {fileID: 7312479661065590936, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
+      propertyPath: m_BodyType
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7312479661065590936, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
+      propertyPath: m_Constraints
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 7312479661065590936, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
+      propertyPath: m_CollisionDetection
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -11579,6 +11592,18 @@ PrefabInstance:
     - target: {fileID: 6407867842017934101, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 89.074
+      objectReference: {fileID: 0}
+    - target: {fileID: 7312479661065590936, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
+      propertyPath: m_BodyType
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7312479661065590936, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
+      propertyPath: m_Constraints
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 7312479661065590936, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
+      propertyPath: m_CollisionDetection
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -12316,7 +12341,7 @@ Transform:
   m_GameObject: {fileID: 540303748}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -4.3, y: 2.32, z: 0}
+  m_LocalPosition: {x: -4.3, y: 2.45, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -12497,6 +12522,10 @@ PrefabInstance:
       propertyPath: tacticalReloadClip
       value: 
       objectReference: {fileID: 7400000, guid: 7146e946d8513a748a8ed33ae3cba7fa, type: 2}
+    - target: {fileID: 2892558222905367344, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
+      propertyPath: m_CollisionDetection
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3034788345095428302, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
       propertyPath: uxPanel
       value: 
@@ -14238,6 +14267,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UXManager
   reloadButton: {fileID: 482339570}
   grenadeButton: {fileID: 138090833}
+  healButton: {fileID: 0}
   clearButton: {fileID: 1003796255}
   playerTransform: {fileID: 910399115}
 --- !u!1 &802260542
@@ -19251,6 +19281,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -76.218
       objectReference: {fileID: 0}
+    - target: {fileID: 7312479661065590936, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
+      propertyPath: m_BodyType
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7312479661065590936, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
+      propertyPath: m_Constraints
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 7312479661065590936, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
+      propertyPath: m_CollisionDetection
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7393007873678453564, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
       propertyPath: startState
       value: 1
@@ -19510,6 +19552,18 @@ PrefabInstance:
     - target: {fileID: 6407867842017934101, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 89.547
+      objectReference: {fileID: 0}
+    - target: {fileID: 7312479661065590936, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
+      propertyPath: m_BodyType
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7312479661065590936, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
+      propertyPath: m_Constraints
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 7312479661065590936, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
+      propertyPath: m_CollisionDetection
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7393007873678453564, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
       propertyPath: moveSpeed
@@ -19863,6 +19917,18 @@ PrefabInstance:
     - target: {fileID: 6407867842017934101, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: -77.398
+      objectReference: {fileID: 0}
+    - target: {fileID: 7312479661065590936, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
+      propertyPath: m_BodyType
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7312479661065590936, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
+      propertyPath: m_Constraints
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 7312479661065590936, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
+      propertyPath: m_CollisionDetection
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -21576,6 +21642,10 @@ PrefabInstance:
       propertyPath: animationObject
       value: 
       objectReference: {fileID: 257498314}
+    - target: {fileID: 2892558222905367344, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
+      propertyPath: m_CollisionDetection
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3034788345095428302, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
       propertyPath: uxPanel
       value: 

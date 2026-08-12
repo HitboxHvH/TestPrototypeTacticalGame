@@ -81,7 +81,7 @@ public class PlayerHealthSystem : MonoBehaviour
     {   
         isDead = true;
         currentHealth = 0;
-        MissionManager.players.Remove(this.gameObject);//Test new code
+        MissionManager.players.Remove(this.gameObject);
         GetComponent<Collider2D>().enabled = false;
         GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
         playerMovementController.ClearPathPoints();
