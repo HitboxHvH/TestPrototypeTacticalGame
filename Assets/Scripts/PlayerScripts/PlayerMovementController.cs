@@ -17,11 +17,13 @@ public class PlayerMovementController : MonoBehaviour
     To do: Сделать механику построения пути через объект, который идет за мышью во время планирования (так можно будет избежать баг с некорректным исчезновением пути)
     To do: Потом сделать так чтобы во время движению по пути он останавливался и перезаряжался. Но если он будет в режиме перебежки он будет делать это на ходу.
     To do: Сделать комбинацию клавиш для перебежки shift + drag(пути) по аналогии с ctrl + drag(поворота) из дор кикерса. Комбинация очень удачная должна быть удобной
+    
+    //Идея: можно будет позже реализовать механику многоуровневости позициионирования: то есть один боец может сидеть и друго за ним стоять что позволит обоим стрелять и не блокировать обзор
     */
 
     [Header("Настройки передвижения:")]
     [Tooltip("Скорость бега")]
-    [SerializeField] private float runningSpeed = 1.5f; //To do: Пока не используется но чуть позже будет зайдествована
+    [SerializeField] private float runningSpeed = 1.5f; //To do: Пока не используется, будет задействоваться позже
     [Tooltip("Скорость ходьбы")]
     [SerializeField] private float walkingSpeed = 1f;
     private Rigidbody2D rb2D;
@@ -54,6 +56,8 @@ public class PlayerMovementController : MonoBehaviour
     private LayerMask pathBlockLayer;
     private bool isPathSet = false;
     private bool isStopped = false;
+    //To do: Есть предположение что нужно сделать статик глобал ховер && Позже может понадобится property isGlobalHovered
+    public bool hovered => isLocalHovered;
     public bool hasPath => isPathSet;
     public bool stopped => isStopped;
 
@@ -62,16 +66,17 @@ public class PlayerMovementController : MonoBehaviour
     [Tooltip("UX панель")]
     [SerializeField] private GameObject uxPanel;
     private UXManager uxManager;
-    private SpriteRenderer hoverIndicatorSprRend;
+    private SpriteRenderer hoverIndicatorSprRend;//
     private LineRenderer bodyLineRenderer;
     private LineRenderer legsLineRenderer;
     private Animator legsAnimator;
 
 
     [Header("Настройки звука:")]
+    [Tooltip("Звук бега")]
+    [SerializeField] private AudioClip runningSound; //To do: Пока не используется, будет задействоваться позже
     [Tooltip("Звук ходьбы")]
-    [SerializeField] private AudioClip walkAudio;
-    //To do: Добавить позже звук бега (walkingSound/runningSound)
+    [SerializeField] private AudioClip walkingSound;
     private AudioSource legsAudioSource;
 
 
@@ -91,7 +96,7 @@ public class PlayerMovementController : MonoBehaviour
         legsLineRenderer = transform.Find("Legs").GetComponent<LineRenderer>(); if (legsLineRenderer == null) Debug.LogError($"PlayerMovementController: Обьект {name} компонент legsLineRederer не найден!");
         legsAnimator = transform.Find("Legs").GetComponent<Animator>(); if (legsAnimator == null) Debug.LogError($"PlayerMovementController: Обьект {name} компонент legsAnimator не найден!");
         legsAudioSource = transform.Find("Legs").GetComponent<AudioSource>(); if (legsAudioSource == null) Debug.LogError($"PlayerMovementController: Обьект {name} компонент legsAudioSource не найден!");
-        legsAudioSource.clip = walkAudio; if (legsAudioSource.clip == null) Debug.Log($"PlayerMovementController: Обьект {name} legsAudioSource.clip не назначен!");
+        legsAudioSource.clip = walkingSound; if (legsAudioSource.clip == null) Debug.Log($"PlayerMovementController: Обьект {name} legsAudioSource.clip не назначен!");
     }
 
 
@@ -233,25 +238,26 @@ public class PlayerMovementController : MonoBehaviour
     }
 
 
-    //Временный код
-    private void UpdateUXIndicators()
+    private void UpdateUXIndicators() //Временный код
     {   
-        //To do: в игре референсе при зажатии пкм автоматом закрывается StatsIndicator
-        //To do (low): Требуется полностью вынести всю логику UX из этого скрипта в скрипт UX manager 
-        //To do: Есть баг когда индикатор поворачивается за бойцом
+        /* To do:
+        Исправить баг поворота индикатора за бойцом выносом в ввиде UX элемента в Canvas. 
+        В игре референсе при зажатии пкм автоматом закрывается StatsIndicator. 
+        Также требуется полностью вынести всю логику UX из этого скрипта в скрипт UX manager я уже пытался это сделать 
+        но это привело к еще большим багам решено пока отложить но препдположительно вина в том что ховер не UX элемент а дочерний gameObject обьект бойца 
+        */
+
+        //To do: Позже переработать формулу расчета чтобы не выносить проперти драга и поворота
         isGlobalHovered = isLocalDragging && isGlobalDragging == true || isLocalRotating && isGlobalRotating == true;
         isLocalHovered = isGlobalDragging == false && isGlobalRotating == false && PlayerGrenadePlanning.grenadePlanning == false && playerHit.collider != null && playerHit.collider.gameObject == gameObject;
-        
-        //Old stable code
+
+        //To do: Попробовать сделать еще несколько похожих исполнений и попробовать одно из них вынести в UXManager
         if (isGlobalHovered == true || isLocalHovered == true)
         {
-            if (isLocalHovered == true) uxManager.OpenStatsIndicator();
-            else uxManager.CloseStatsIndicator(); //To do: Костыльное решение потом заменить при рефакторинге
             hoverIndicatorSprRend.enabled = true;
         }
         else if (isLocalHovered == false && isGlobalDragging == false && isGlobalRotating == false)
         {
-            uxManager.CloseStatsIndicator();
             hoverIndicatorSprRend.enabled = false;
         }
     }
@@ -308,7 +314,7 @@ public class PlayerMovementController : MonoBehaviour
         //To do: После переработки гранат их надо будет удалять из пути в этом методе
         if (pathPoints.Count == 0 && isPathSet == false && isStopped == false)
         {
-            Debug.Log($"PlayerMovementController: Путь бойца {name} уже пуст, очистка невозможна."); //Rewrite log
+            Debug.Log($"PlayerMovementController: Путь бойца {name} уже пуст, очистка невозможна.");
             return;
         }
         
@@ -328,7 +334,7 @@ public class PlayerMovementController : MonoBehaviour
         }
 
         legsLineRenderer.positionCount = 0;
-        Debug.Log($"PlayerMovementController: Путь бойца {name} очищен. Удалено {pathPoints.Count} точек."); //Rewrite log
+        Debug.Log($"PlayerMovementController: Путь бойца {name} очищен. Удалено {pathPoints.Count} точек.");
         pathPoints.Clear();
     }
 

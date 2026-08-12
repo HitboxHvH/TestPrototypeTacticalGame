@@ -12501,6 +12501,10 @@ PrefabInstance:
       propertyPath: uxPanel
       value: 
       objectReference: {fileID: 800132017}
+    - target: {fileID: 3034788345095428302, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
+      propertyPath: walkingSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 0739351ae01f2fb4a8a24341475a111a, type: 3}
     - target: {fileID: 5144973387855435943, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
       propertyPath: m_Layer
       value: 6
@@ -18517,6 +18521,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1396903072}
   - component: {fileID: 1396903071}
+  - component: {fileID: 1396903073}
   m_Layer: 3
   m_Name: BTR_Base_0
   m_TagString: Untagged
@@ -18599,6 +18604,52 @@ Transform:
   - {fileID: 1945084053}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!61 &1396903073
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1396903070}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 0.84375, y: 1.5}
+    newSize: {x: 0.84375, y: 1.5}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 0.84375, y: 1.5}
+  m_EdgeRadius: 0
 --- !u!1 &1422276951
 GameObject:
   m_ObjectHideFlags: 0
@@ -21529,6 +21580,10 @@ PrefabInstance:
       propertyPath: uxPanel
       value: 
       objectReference: {fileID: 140459469}
+    - target: {fileID: 3034788345095428302, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
+      propertyPath: walkingSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 0739351ae01f2fb4a8a24341475a111a, type: 3}
     - target: {fileID: 3034788345095428302, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
       propertyPath: walkingSpeed
       value: 1

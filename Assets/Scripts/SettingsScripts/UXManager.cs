@@ -22,24 +22,28 @@ public class UXManager : MonoBehaviour
     [SerializeField] private Button reloadButton;
     [Tooltip("Кнопка гранаты")]
     [SerializeField] private Button grenadeButton;
-    //Тут кнопка лечения будет
+    [Tooltip("Кнопка лечения")]
+    [SerializeField] private Button healButton; //To do: Пока не используется, будет задействоваться позже
     [Tooltip("Кнопка очистки")]
     [SerializeField] private Button clearButton;
     [Tooltip("Трансформ игрока")]
     [SerializeField] private Transform playerTransform;
-    private Camera cam; //To do: Потом подтягивать значения мыши из 1 централизованного скрипта
+    //To do: Позже сделать подтягивание значений инпута из 1 централизованного сервиса InputService
+    private Camera cam;
     private EventSystem eventSystem;
-    private bool isHovered = false; //To do: Можно будет потом теоретически ссылаться на булевую переменную isHovered из PlayerMovementController
-    private bool isStopped = false;
     private static bool wasPausedBeforeOpen;
     private static bool isUxOpen = false;
-    public bool stopped => isStopped;
     public static bool uxOpen => isUxOpen;
+
+
+    // Test new outunstable code
+    private SpriteRenderer hoverIndicatorSprRend; //To do: Потом вынести именно обьектом в канвас а не геймобжектом который является дочеркой бойца
+
 
 
     private PlayerWeaponSystem playerWeaponSystem;
     private PlayerGrenadePlanning playerGrenadePlanning;
-    private PlayerHealthSystem playerHealthSystem; //To do: Необходимо позже добавить метод лечения
+    private PlayerHealthSystem playerHealthSystem;
     private PlayerMovementController playerMovementController;
     private PauseManager pauseManager;
 
@@ -79,59 +83,33 @@ public class UXManager : MonoBehaviour
         ammoText = statsIndicator.transform.Find("AmmoText").GetComponent<TextMeshProUGUI>(); if (ammoText == null) Debug.LogError($"UXManager: Обьект {name} компонент AmmoText не найден!");
         grenadeText = statsIndicator.transform.Find("GrenadeText").GetComponent<TextMeshProUGUI>(); if (grenadeText == null) Debug.LogError($"UXManager: Обьект {name} компонент GrenadeText не найден!");
         healthInfoText = healthInfo.GetComponentInChildren<TextMeshProUGUI>(); if (healthInfoText == null) Debug.LogError($"UXManager: Обьект {name} компонент HealthInfoText не найден!");   
+        hoverIndicatorSprRend = playerTransform.Find("HoverIndicator").GetComponent<SpriteRenderer>(); if (hoverIndicatorSprRend == null) Debug.LogError($"UXManager: Обьект {name} компонент HoverIndicator не найден!");
     }
 
 
     void Update()
     {
-        //if (isUxOpen == false && isStopped == false && isHovered == false) return;
         transform.position = new Vector3(playerTransform.position.x, playerTransform.position.y, transform.position.z);
         StatsIndicatorUpdate();
-        UpdateButtonsState();
+        StopIndicatorUpdate();
+        ButtonsStateUpdate();
+        
+        //To do: После переноса HoverIndicator сделать отдельный метод отвечающй за обновление этих элементов
         if (playerHealthSystem.dead == true && reloadAnimation.activeSelf == true) reloadAnimation.SetActive(false);
-        if (playerHealthSystem.dead == true && isHovered == true) CloseStatsIndicator();
-        StopIndicatorUpdate(); //Test new code
-        //To do: строку ниже можно теоретически вынести в StopIndicatorUpdate
-        //if (playerHealthSystem.dead == true && isStopped == true) CloseStopIndicator(); //Old stable code 
 
-        //To do: При нажатии на esc UX должен закрываться. А пока что будет доп проверка. Также есть момент что UX не закрывается при наведении на стены и другие обьекты
+        /* To do:
+        При нажатии на esc UX должен закрываться, а пока что будет доп проверка "UIManager.uiOpen == false". 
+        Также есть момент что UX не закрывается при наведении на стены и другие обьекты
+        */
         if (Mouse.current.leftButton.wasPressedThisFrame && isUxOpen == true && UIManager.uiOpen == false && (IsPointerOverUI() == false)) CloseAllUX();//Temp test code
     }
+    
 
-    private void StatsIndicatorUpdate()
-    {   
-        //To do (low): Rewrite new unstable code 
-        if (isHovered == false) return; //Old stable code
-
-        nameText.text = $"{playerTransform.name}";
-        ammoText.text = $"{playerWeaponSystem.currentAmmo}/{playerWeaponSystem.maxAmmo}";
-        grenadeText.text = $"{playerGrenadePlanning.grenades}";
-        
-        if (playerHealthSystem.health >= 85f) //Пока нормально но чуть позже не много подкорректировать
-        {
-            healthInfo.SetActive(false);
-        }
-        else if (playerHealthSystem.health >= 60f && playerHealthSystem.health < 85f)
-        {
-            healthInfo.SetActive(true);
-            healtInfoImage.color = new Color(1f, 0.5f, 0f);
-            healthInfoText.color = new Color(0.5f, 0.2f, 0f);
-        }
-        else
-        {
-            healthInfo.SetActive(true);
-            healtInfoImage.color = Color.red;
-            healthInfoText.color = new Color(0.4f, 0f, 0f);
-        }
-    }
-
-    private void UpdateButtonsState()
+    private void ButtonsStateUpdate()
     {
         if (reloadButton != null) reloadButton.interactable = playerWeaponSystem.currentAmmo < playerWeaponSystem.maxAmmo + 1;
         if (grenadeButton != null) grenadeButton.interactable = playerGrenadePlanning.grenades > 0;
-        //To do: тут будет кнопка лечения
-
-        //To do: Кнопка очистки пути не работает
+        //To do: Добавить кнопку лечения
         if (clearButton != null) clearButton.interactable = playerMovementController.hasPath == true || playerMovementController.stopped == true; 
     }
 
@@ -141,109 +119,62 @@ public class UXManager : MonoBehaviour
         return eventSystem != null && eventSystem.IsPointerOverGameObject();
     }
 
-    public void OpenStatsIndicator()
-    {   
-        if (isHovered == true) return;
 
-        isHovered = true;
-        statsIndicator.SetActive(true);
-        Debug.Log($"UXManager: StatsIndicator бойца {playerTransform.name} активирован.");
-    }
+    private void StatsIndicatorUpdate()
+    {
+        if (playerMovementController.hovered == true && playerHealthSystem.dead == false)
+        {
+            nameText.text = $"{playerTransform.name}";
+            ammoText.text = $"{playerWeaponSystem.currentAmmo}/{playerWeaponSystem.maxAmmo}";
+            grenadeText.text = $"{playerGrenadePlanning.grenades}";
 
-    public void CloseStatsIndicator()
-    {   
-        if (isHovered == false) return;
+            //To do: Дизайн индикатора хп временный позже свериться с игрой рефернсом и переработать дизайн
+            if (playerHealthSystem.health >= 85f)
+            {
+                healthInfo.SetActive(false);
+            }
+            else if (playerHealthSystem.health >= 60f && playerHealthSystem.health < 85f)
+            {
+                healthInfo.SetActive(true);
+                healtInfoImage.color = new Color(1f, 0.5f, 0f);
+                healthInfoText.color = new Color(0.5f, 0.2f, 0f);
+            }
+            else
+            {
+                healthInfo.SetActive(true);
+                healtInfoImage.color = Color.red;
+                healthInfoText.color = new Color(0.4f, 0f, 0f);
+            }
 
-        isHovered = false;
-        statsIndicator.SetActive(false);
-        Debug.Log($"UXManager: StatsIndicator бойца {playerTransform.name} деактивирован.");
+
+            if (statsIndicator.activeSelf == true) return;
+            statsIndicator.SetActive(true);
+            Debug.Log($"UXManager: StatsIndicator бойца {playerTransform.name} активирован.");
+        }
+        else if (playerMovementController.hovered == false && playerHealthSystem.dead == false || playerHealthSystem.dead == true) 
+        {
+            if (statsIndicator.activeSelf == false) return;
+            statsIndicator.SetActive(false);
+            Debug.Log($"UXManager: StatsIndicator бойца {playerTransform.name} деактивирован.");
+        }
     }
 
     
-    //Test new outunstable code
     private void StopIndicatorUpdate()
     {
-        if (playerHealthSystem.dead == true && stopIndicator.activeSelf == true) CloseStopIndicator();
-
         if (playerMovementController.stopped == true && playerHealthSystem.dead == false)
         {
-            if (stopIndicator.activeSelf != true) OpenStopIndicator();
+            if (stopIndicator.activeSelf == true) return;
+            stopIndicator.SetActive(true);
+            Debug.Log($"UXManager: StopIndicator бойца {playerTransform.name} активирован.");
         }
-        else if (playerMovementController.stopped == false && playerHealthSystem.dead == false) // || playerHealthSystem.dead
+        else if (playerMovementController.stopped == false && playerHealthSystem.dead == false || playerHealthSystem.dead == true)
         {
-            if (stopIndicator.activeSelf != false) CloseStopIndicator();
+            if (stopIndicator.activeSelf == false) return;
+            stopIndicator.SetActive(false);
+            Debug.Log($"UXManager: StopIndicator бойца {playerTransform.name} деактивирован.");
         }
-
-
-
-        //if (playerHealthSystem.dead == false && playerMovementController.stopped == true)
-        //{   
-        //    if (stopIndicator.activeSelf != true) OpenStopIndicator();
-        //}
-        //else if (playerHealthSystem.dead == true && playerMovementController.stopped == true)
-        //{
-        //    CloseStopIndicator();
-        //}
-
-
-
-        //Bad code
-        //if (stopIndicator.activeSelf != playerMovementController.stopped)
-        //{
-        //    if (playerMovementController.stopped == true)
-        //    {
-        //        stopIndicator.SetActive(true);
-        //        Debug.Log($"StopIndicator бойца {playerTransform.name} активирован.");
-        //    }
-        //    else
-        //    {
-        //        // Если боец мёртв, индикатор в любом случае гасим
-        //        stopIndicator.SetActive(false);
-        //        Debug.Log($"StopIndicator бойца {playerTransform.name} деактивирован.");
-        //    }
-        //}
-
-
-        ////TTTEE
-        //if (stopIndicator.activeSelf != playerMovementController.stopped)
-        //{
-        //    stopIndicator.SetActive(playerMovementController.stopped);
-        //    //To do: Можно теор методы сделать OpenStopIndicator и CloseStopIndicator
-        //}
     }
-
-    private void OpenStopIndicator()
-    {
-        stopIndicator.SetActive(true);
-        Debug.Log($"UXManager: StopIndicator бойца {playerTransform.name} активирован.");
-    }
-
-    private void CloseStopIndicator()
-    {
-        stopIndicator.SetActive(false);
-        Debug.Log($"UXManager: StopIndicator бойца {playerTransform.name} деактивирован.");
-    }
-
-
-
-    //Old stable code
-    //public void OpenStopIndicator() 
-    //{   
-    //    if (isStopped == true) return;
-    //    isStopped = true;
-    //    stopIndicator.SetActive(true);
-    //    Debug.Log($"UXManager: StopIndicator бойца {playerTransform.name} активирован.");
-    //}
-
-    //Old stable code
-    //public void CloseStopIndicator()
-    //{
-    //    if (isStopped == false) return;
-    //    isStopped = false;
-    //    stopIndicator.SetActive(false);
-    //    Debug.Log($"UXManager: StopIndicator бойца {playerTransform.name} деактивирован.");
-    //}
-    
 
 
     public void OpenUX()
@@ -283,7 +214,7 @@ public class UXManager : MonoBehaviour
         CloseUX();
     }
 
-    //To do: Тут потом будет метод лечения
+    //To do: Добавить метод лечения
 
     public void ClearPathPoints()
     {   
