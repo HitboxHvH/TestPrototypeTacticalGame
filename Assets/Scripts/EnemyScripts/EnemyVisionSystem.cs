@@ -15,6 +15,8 @@ public class EnemyVisionSystem : MonoBehaviour
     private Collider2D[] overlapBuffer = new Collider2D[30];
     private ContactFilter2D playerFilter;
 
+    public float DistanceToTarget;//Test
+
     private float scanTimer = 0f;
     private float scanInterval = 0.2f;
     private Transform bestTargetCache;
@@ -58,6 +60,7 @@ public class EnemyVisionSystem : MonoBehaviour
             currentTarget = null;
         }
 
+        DistanceToTarget = currentTarget != null ? Vector2.Distance(transform.position, currentTarget.position) : Mathf.Infinity; //Test new outUnstable code
         nearestTarget = currentTarget;
     }
 

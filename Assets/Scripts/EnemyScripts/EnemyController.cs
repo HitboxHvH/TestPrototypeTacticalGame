@@ -2,64 +2,109 @@ using UnityEngine;
 
 public class EnemyController : MonoBehaviour
 {   
-    //To do: Можно будет потом ренеймнуть на EnemyMovementController
+    /* Hitbox:
+    Скрипт отвечающий за поведение и мувмент противника пока назван EnemyMovementController в нем будет стейт машина и управление мувментом
+    позже можно будет разделить на EnemyMovementController + AIStateMachine
+    */
 
-    private enum State { Idle, Patrol, TakeCover }
+    [Header("Настройки передвижения:")]
+    [Tooltip("Скорость бега")]
+    [SerializeField] private float runningSpeed = 1.5f; //To do: Пока не используется, будет задействоваться позже
+    [Tooltip("Скорость ходьбы")]
+    [SerializeField] private float walkingSpeed = 1f;
+    private Rigidbody2D rb2D;
 
-    [Header("Стартовое состояние")]
+    private Animator legsAnimator;
+    private EnemyVisionSystem enemyVisionSystem;//Test
+
+
+    [Header("Настройки (AI)StateMachine:")]
+    [Tooltip("Стартовое состояние")]
     [SerializeField] private State startState = State.Idle;
+    private State currentState; //To do: Сделать проперти для чтения
+    private enum State {Idle, Patrol, TakeCover, Engage}
 
-    [Header("Точки патруля")]
-    [SerializeField] private Transform[] patrolPoints;
-
-    [Header("Точки отступления")]
-    [SerializeField] private Transform[] coverPoints;
-
-    [Header("Настройки")]
-    [SerializeField] private float moveSpeed = 1f;
+    [Tooltip("дистанция до путевой точки")] //
     [SerializeField] private float waypointDistance = 0.2f;
-
-    private Rigidbody2D rb2D; //Test
-
-    
-    private State currentState;
+    [Tooltip("Точки патруля")]
+    [SerializeField] private Transform[] patrolPoints;
     private int currentPatrolIndex;
+    [Tooltip("Точки отступления")]
+    [SerializeField] private Transform[] coverPoints;
     private int currentCoverIndex;
+
+
+    [Header("Настройки Engage:")]
+    [Tooltip("Предпочитаемая дистанция стрельбы")]
+    [SerializeField] private float preferredRange = 1f;
+    [Tooltip("Зазор вокруг preferredRange, чтобы враг не дёргался туда-сюда")]
+    [SerializeField] private float rangeTolerance = 1f;
+
+    [Header("Настройки Idle-скана:")]
+    [Tooltip("Максимальный угол поворота в каждую сторону")]
+    [SerializeField] private float scanAngle = 45f;
+    [Tooltip("Скорость покачивания (чем больше — тем быстрее)")]
+    [SerializeField] private float scanSpeed = 1f;
+
+    private float baseAngle; // угол, от которого качаемся
+    private bool idleInitialized;
+
 
 
     void Start()
     {   
-        rb2D = GetComponent<Rigidbody2D>();//Test
-        currentState = startState; //To do: в инспекторе добавить возможность менять стартовое состояние
-
-        if (patrolPoints == null || patrolPoints.Length == 0)
-            Debug.LogWarning($"EnemyController на {gameObject.name}: не назначены точки патруля!");
-
-        if (coverPoints == null || coverPoints.Length == 0)
-            Debug.LogWarning($"EnemyController на {gameObject.name}: не назначены точки отступления!");
+        enemyVisionSystem = GetComponent<EnemyVisionSystem>(); //Test new unstable code. To do: add null guard
+        legsAnimator = transform.Find("Legs").GetComponent<Animator>(); if (legsAnimator == null) Debug.LogError($"EnemyMovementController: Обьект {name} компонент LegsAnimator не найден!");
+        rb2D = GetComponent<Rigidbody2D>(); if (rb2D == null) Debug.LogError($"EnemyMovementController: Обьект {name} компонент Rigidbody2D не найден!");
+        currentState = startState;
     }
 
+    void Update()
+    {   
+        UpdateMovementAnimation(); //Test new code
+        CheckEngageTrigger(); // новое
+    }
 
-    void FixedUpdate() //Лучше вынести движение в FixedUpdate а Update оставить
+    private void CheckEngageTrigger()
     {
-        switch (currentState)
+        bool canSeeTarget = enemyVisionSystem.target != null;
+
+        if (canSeeTarget && currentState != State.Engage && currentState != State.TakeCover)
         {
+            GoToEngage();
+        }
+        else if (!canSeeTarget && currentState == State.Engage)
+        {
+            EnterIdle(); // потеряли цель — выходим из Engage
+        }
+    }
+
+    private void UpdateMovementAnimation()
+    {
+        bool isMoving = rb2D.linearVelocity.magnitude > 0.1f && PauseManager.paused == false;
+        legsAnimator.SetBool("IsWalking", isMoving);
+    }
+
+    void FixedUpdate() //Лучше вынести движение в FixedUpdate а в Update оставить обновление состояний
+    {
+        //To do: Узнать хот кей для комментирования массивного кода
+        switch (currentState)
+        {   
+            case State.Idle:
+                IdleUpdate();
+                break;
             case State.Patrol:
                 PatrolUpdate();
                 break;
             case State.TakeCover:
                 TakeCoverUpdate();
                 break;
+            case State.Engage:
+                EngageUpdate();
+                break;
         }
     }
 
-    public void GoToIdle()
-    {
-        if (currentState != State.Idle) currentState = State.Idle;
-    }
-
-
-    // --- PATROL ---
     public void StartPatrol()
     {
         if (patrolPoints == null || patrolPoints.Length == 0) return;
@@ -67,24 +112,6 @@ public class EnemyController : MonoBehaviour
         currentPatrolIndex = 0;
         currentState = State.Patrol;
     }
-
-    private void PatrolUpdate()
-    {
-        Transform point = patrolPoints[currentPatrolIndex];
-        Vector3 direction = (point.position - transform.position).normalized;
-        //transform.position += direction * moveSpeed * Time.deltaTime;
-        rb2D.MovePosition(transform.position + direction * moveSpeed * Time.deltaTime);
-
-        if (Vector3.Distance(transform.position, point.position) < waypointDistance)
-        {
-            currentPatrolIndex++;
-
-            // Дошли до последней — возвращаемся на первую
-            if (currentPatrolIndex >= patrolPoints.Length)
-                currentPatrolIndex = 0;
-        }
-    }
-
 
     public void GoToCover()
     {
@@ -94,24 +121,111 @@ public class EnemyController : MonoBehaviour
         currentState = State.TakeCover;
     }
 
+    public void GoToEngage()
+    {
+        currentState = State.Engage;
+    }
+
+    private void PatrolUpdate()
+    {
+        Transform point = patrolPoints[currentPatrolIndex];
+        Vector3 direction = (point.position - transform.position).normalized;
+        FaceDirection(direction);
+        rb2D.linearVelocity = direction * walkingSpeed;
+
+        if (Vector3.Distance(transform.position, point.position) < waypointDistance)
+        {
+            currentPatrolIndex++;
+
+            if (currentPatrolIndex >= patrolPoints.Length)
+            {
+                currentPatrolIndex = 0;   
+            }
+        }
+    }
+
+    private void IdleUpdate()
+    {
+        if (!idleInitialized)
+        {
+            baseAngle = transform.rotation.eulerAngles.z;
+            idleInitialized = true;
+        }
+
+        float offset = Mathf.Sin(Time.time * scanSpeed) * scanAngle;
+        transform.rotation = Quaternion.Euler(0, 0, baseAngle + offset);
+    }
+
+    private void EnterIdle()
+    {
+        idleInitialized = false;
+        currentState = State.Idle;
+    }
+
     private void TakeCoverUpdate()
     {
         if (currentCoverIndex >= coverPoints.Length)
         {
-            currentState = State.Idle;
+            EnterIdle();
             return;
         }
 
         Transform point = coverPoints[currentCoverIndex];
         Vector3 direction = (point.position - transform.position).normalized;
-        rb2D.MovePosition(transform.position + direction * moveSpeed * Time.deltaTime);
+        FaceDirection(direction);
+        rb2D.linearVelocity = direction * walkingSpeed;
 
         if (Vector3.Distance(transform.position, point.position) < waypointDistance)
         {
             currentCoverIndex++;
 
             if (currentCoverIndex >= coverPoints.Length)
-                currentState = State.Idle;
+            {   
+                EnterIdle();
+                rb2D.linearVelocity = Vector2.zero; //Test
+            }
         }
+    }
+
+    private void EngageUpdate()
+    {
+        Transform target = enemyVisionSystem.target;
+
+        if (target == null)
+        {
+            rb2D.linearVelocity = Vector2.zero;
+            EnterIdle();
+            return;
+        }
+
+        float distance = enemyVisionSystem.DistanceToTarget;
+        Vector3 direction = (target.position - transform.position).normalized;
+
+        FaceDirection(direction);
+
+        if (distance > preferredRange + rangeTolerance)
+        {
+            // слишком далеко — сближаемся
+            rb2D.linearVelocity = direction * walkingSpeed;
+        }
+        else if (distance < preferredRange - rangeTolerance)
+        {
+            // слишком близко — отступаем
+            rb2D.linearVelocity = -direction * walkingSpeed;
+        }
+        else
+        {
+            // в норме — держим позицию
+            rb2D.linearVelocity = Vector2.zero;
+        }
+    }
+    
+
+
+    private void FaceDirection(Vector3 direction)
+    {
+        if (direction.magnitude < 0.1f) return;
+        float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+        transform.rotation = Quaternion.Euler(0, 0, angle + 90f);
     }
 }

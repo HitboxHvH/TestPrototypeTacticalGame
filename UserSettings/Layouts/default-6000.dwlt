@@ -192,8 +192,8 @@ MonoBehaviour:
     y: 0
     width: 252.8
     height: 444
-  m_MinSize: {x: 201, y: 226}
-  m_MaxSize: {x: 4001, y: 4026}
+  m_MinSize: {x: 200, y: 200}
+  m_MaxSize: {x: 4000, y: 4000}
   m_ActualView: {fileID: 16}
   m_Panes:
   - {fileID: 16}
@@ -281,7 +281,7 @@ MonoBehaviour:
   m_MinSize: {x: 100, y: 112}
   m_MaxSize: {x: 8096, y: 16192}
   vertical: 1
-  controlID: 116
+  controlID: 100
   draggingID: 0
 --- !u!114 &12
 MonoBehaviour:
@@ -302,8 +302,8 @@ MonoBehaviour:
     y: 0
     width: 492.80005
     height: 668.8
-  m_MinSize: {x: 276, y: 76}
-  m_MaxSize: {x: 4001, y: 4026}
+  m_MinSize: {x: 275, y: 50}
+  m_MaxSize: {x: 4000, y: 4000}
   m_ActualView: {fileID: 24}
   m_Panes:
   - {fileID: 24}
@@ -751,9 +751,9 @@ MonoBehaviour:
     m_TreeViewState:
       scrollPos: {x: 0, y: 0}
       m_SelectedIDs:
-      - m_Data: 50736
+      - m_Data: -1476
       m_LastClickedID:
-        m_Data: 50736
+        m_Data: -1476
       m_ExpandedIDs:
       - m_Data: -1368
       m_RenameOverlay:
@@ -1418,9 +1418,9 @@ MonoBehaviour:
   m_AudioPlay: 0
   m_DebugDrawModesUseInteractiveLightBakingData: 0
   m_Position:
-    m_Target: {x: -4.281146, y: 0.9358952, z: 1312.2311}
+    m_Target: {x: -1.7281445, y: 0.3120192, z: 1450.3477}
     speed: 2
-    m_Value: {x: -4.281146, y: 0.9358952, z: 1312.2311}
+    m_Value: {x: -1.7281445, y: 0.3120192, z: 1450.3477}
   m_RenderMode: 0
   m_CameraMode:
     drawMode: 0
@@ -1470,9 +1470,9 @@ MonoBehaviour:
     speed: 2
     m_Value: {x: 0, y: 0, z: 0, w: 1}
   m_Size:
-    m_Target: 3.1094105
+    m_Target: 3.4142919
     speed: 2
-    m_Value: 3.1094105
+    m_Value: 3.4142919
   m_Ortho:
     m_Target: 1
     speed: 2
@@ -1593,7 +1593,7 @@ MonoBehaviour:
     m_SkipHidden: 0
     m_SearchArea: 0
     m_Folders:
-    - Assets
+    - Assets/Scripts/EnemyScripts
     m_Globs: []
     m_ProductIds: 
     m_AnyWithAssetOrigin: 0
@@ -1603,27 +1603,28 @@ MonoBehaviour:
   m_ViewMode: 1
   m_StartGridSize: 67
   m_LastFolders:
-  - Assets
+  - Assets/Scripts/EnemyScripts
   m_LastFoldersGridSize: 67
   m_LastProjectPath: C:\Users\ViCTUS\Desktop\LocalSave\TestPrototypeTacticalGame
   m_LockTracker:
     m_IsLocked: 0
   m_LastLocalAssetsSearchArea: 0
   m_FolderTreeState:
-    scrollPos: {x: 0, y: 19.600006}
+    scrollPos: {x: 0, y: 73.20001}
     m_SelectedIDs:
-    - m_Data: 52304
+    - m_Data: 55382
     m_LastClickedID:
-      m_Data: 52304
+      m_Data: 55382
     m_ExpandedIDs:
     - m_Data: 0
-    - m_Data: 52304
-    - m_Data: 52306
-    - m_Data: 52308
-    - m_Data: 52310
     - m_Data: 52312
     - m_Data: 52314
     - m_Data: 52316
+    - m_Data: 52318
+    - m_Data: 52320
+    - m_Data: 52322
+    - m_Data: 52324
+    - m_Data: 55376
     - m_Data: 1000000000
     m_RenameOverlay:
       m_UserAcceptedRename: 0
@@ -1657,13 +1658,13 @@ MonoBehaviour:
       m_Data: 0
     m_ExpandedIDs:
     - m_Data: 0
-    - m_Data: 52304
-    - m_Data: 52306
-    - m_Data: 52308
-    - m_Data: 52310
     - m_Data: 52312
     - m_Data: 52314
     - m_Data: 52316
+    - m_Data: 52318
+    - m_Data: 52320
+    - m_Data: 52322
+    - m_Data: 52324
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -1691,8 +1692,8 @@ MonoBehaviour:
       m_ResourceFile: 
   m_ListAreaState:
     m_SelectedInstanceIDs:
-    - m_Data: 50736
-    m_LastClickedInstanceID: 50736
+    - m_Data: -1476
+    m_LastClickedInstanceID: -1476
     m_HadKeyboardFocusLastEvent: 1
     m_ExpandedInstanceIDs:
     - m_Data: 54008
@@ -2134,14 +2135,14 @@ MonoBehaviour:
     - {fileID: -5127582591930540616, guid: 6adba5f540157704bb9ddc364971f1c5, type: 2}
     - {fileID: 2789905825250158866, guid: 57aed4a5d452f87418ba3a796d1047c0, type: 2}
     m_ValueSerializationHelper:
-    - e00: 0.801
+    - e00: 0.76699996
       e01: 0
       e02: 0
-      e03: -25.050003
+      e03: -23.34999
       e10: 0
-      e11: 0.801
+      e11: 0.76699996
       e12: 0
-      e13: 185.05502
+      e13: 190.785
       e20: 0
       e21: 0
       e22: 1
@@ -2150,14 +2151,14 @@ MonoBehaviour:
       e31: 0
       e32: 0
       e33: 1
-    - e00: 0.6094884
+    - e00: 0.76699996
       e01: 0
       e02: 0
-      e03: -18.52037
+      e03: -23.34999
       e10: 0
-      e11: 0.6094884
+      e11: 0.76699996
       e12: 0
-      e13: 145.03351
+      e13: 194.62
       e20: 0
       e21: 0
       e22: 1
@@ -2231,9 +2232,9 @@ MonoBehaviour:
       e32: 0
       e33: 1
   m_PreviewAnimator: {fileID: 0}
-  m_AnimatorController: {fileID: 9100000, guid: 2d0284bb91153cf47b77a50942965e13, type: 2}
+  m_AnimatorController: {fileID: 9100000, guid: c6610239454733444ae3b76dc15549c4, type: 2}
   m_BreadCrumbs:
-  - m_Target: {fileID: 7863963828122140321, guid: 2d0284bb91153cf47b77a50942965e13, type: 2}
+  - m_Target: {fileID: 5389429230000168118, guid: c6610239454733444ae3b76dc15549c4, type: 2}
     m_ScrollPosition: {x: 0, y: 0}
   stateMachineGraph: {fileID: 0}
   stateMachineGraphGUI: {fileID: 0}
@@ -2286,7 +2287,7 @@ MonoBehaviour:
     m_DynamicPanelBehavior: 0
   m_LockTracker:
     m_IsLocked: 0
-  m_LastSelectedObjectID: 50736
+  m_LastSelectedObjectID: -1476
 --- !u!114 &27
 MonoBehaviour:
   m_ObjectHideFlags: 52
@@ -2567,7 +2568,7 @@ MonoBehaviour:
     m_DynamicPanelBehavior: 0
   m_ShowAlpha: 0
   m_MipLevel: 0
-  m_Zoom: -0.059999976
+  m_Zoom: -0.08999997
   m_ScrollPosition: {x: -2.880005, y: 0}
   m_SelectedObject: {fileID: 0}
   m_SelectedSpriteRectGUID: 5e97eb03825dee720800000000000000

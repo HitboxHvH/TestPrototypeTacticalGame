@@ -64,7 +64,7 @@ public class PlayerMovementController : MonoBehaviour
 
     [Header("Настройки отображения:")]
     [Tooltip("UX панель")]
-    [SerializeField] private GameObject uxPanel;
+    [SerializeField] private GameObject uxPanel; //To do: Можно напрямую UXManager назначать вместо панели
     private UXManager uxManager;
     private SpriteRenderer hoverIndicatorSprRend;//
     private LineRenderer bodyLineRenderer;

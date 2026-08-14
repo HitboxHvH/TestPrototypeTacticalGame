@@ -104,6 +104,7 @@ public class PlayerWeaponSystem : MonoBehaviour
     {   
         if (PauseManager.paused == true) return;
 
+        //To do: В игре референсе есть анимация прижатия оружия если перед ним стоит близко союзник
         if (playerVisionSystem.target != null)
         {   
             //To do: Есть момент когда игрок целится а потом если бойца куда то вести он перестает целиться я хз можно считать ли это багом но пусть будет заметка
