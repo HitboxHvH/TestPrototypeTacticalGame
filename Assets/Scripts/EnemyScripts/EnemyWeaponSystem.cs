@@ -169,6 +169,7 @@ public class EnemyWeaponSystem : MonoBehaviour
         {
             reloadType = "тактическую";
             Debug.Log($"EnemyWeaponSystem: Боец {name} начал {reloadType} перезарядку. Текущий обьем магазина: {ammoInMagazine}/{magazineSize}");
+            //To do: Анимации как у игрока не хватает
             audioSource.PlayOneShot(tacticalReloadAudio);
             yield return new WaitForSeconds(tacticalReloadTime);
             ammoInMagazine = magazineSize + 1;
@@ -177,6 +178,7 @@ public class EnemyWeaponSystem : MonoBehaviour
         {
             reloadType = "полную";
             Debug.Log($"EnemyWeaponSystem: Боец {name} начал {reloadType} перезарядку. Текущий обьем магазина: {ammoInMagazine}/{magazineSize}");
+            //To do: Анимации как у игрока не хватает
             audioSource.PlayOneShot(fullReloadAudio);
             yield return new WaitForSeconds(fullReloadTime);
             ammoInMagazine = magazineSize;

@@ -247,6 +247,7 @@ public class PlayerMovementController : MonoBehaviour
         */
 
         //To do: Позже переработать формулу расчета чтобы не выносить проперти драга и поворота
+        //To do: В игре референсе зовер индикатор является дочеркой бойца и еще он там не поворачивается а у нас поворачивается. Получается выносить в UX нет смысла
         isGlobalHovered = isLocalDragging && isGlobalDragging == true || isLocalRotating && isGlobalRotating == true;
         isLocalHovered = isGlobalDragging == false && isGlobalRotating == false && PlayerGrenadePlanning.grenadePlanning == false && playerHit.collider != null && playerHit.collider.gameObject == gameObject;
 

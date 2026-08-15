@@ -93,14 +93,11 @@ public class UXManager : MonoBehaviour
         StopIndicatorUpdate();
         ButtonsStateUpdate();
         
-        //To do: После переноса HoverIndicator сделать отдельный метод отвечающй за обновление этих элементов
+        //To do: Переносить HoverIndicator не надо это анимация дочерка обьекта а эту проверку с отключением надо убрать отсюда в систему оружия
         if (playerHealthSystem.dead == true && reloadAnimation.activeSelf == true) reloadAnimation.SetActive(false);
-
-        /* To do:
-        При нажатии на esc UX должен закрываться, а пока что будет доп проверка "UIManager.uiOpen == false". 
-        Также есть момент что UX не закрывается при наведении на стены и другие обьекты
-        */
-        if (Mouse.current.leftButton.wasPressedThisFrame && isUxOpen == true && UIManager.uiOpen == false && (IsPointerOverUI() == false)) CloseAllUX();//Temp test code
+        
+        //To do: При нажатии esc UX панель должна закрываться, а пока что будет доп проверкка "UIManager.uiOpen == false"
+        if (Mouse.current.leftButton.wasPressedThisFrame && isUxOpen == true && UIManager.uiOpen == false && ((IsPointerOverUI() == false) || IsPointerOverWorldObject() == true)) CloseAllUX();
     }
     
 
@@ -116,6 +113,13 @@ public class UXManager : MonoBehaviour
     private bool IsPointerOverUI()
     {
         return eventSystem != null && eventSystem.IsPointerOverGameObject();
+    }
+
+    private bool IsPointerOverWorldObject()
+    {   
+        Vector2 mousePosition = cam.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+        RaycastHit2D worldObjectHit = Physics2D.Raycast(mousePosition, Vector2.zero);
+        return worldObjectHit.collider != null;
     }
 
 

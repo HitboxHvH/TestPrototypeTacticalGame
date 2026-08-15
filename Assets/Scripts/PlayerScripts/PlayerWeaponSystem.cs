@@ -223,6 +223,7 @@ public class PlayerWeaponSystem : MonoBehaviour
                 Debug.Log($"PlayerWeaponSystem: Боец {name} начал {reloadType} перезарядку. Текущий обьем магазина: {ammoInMagazine}/{magazineSize}");
                 
                 //To do: Это плохая реализация анимации но как есть потом как руки дойдут починить
+                //To do: Анимация является дочеркой бойца и не поворачивается выносить в UX не имеет смысла
                 if (animator != null && animationObject != null)
                 {
                     animationObject.SetActive(true); 
@@ -241,6 +242,7 @@ public class PlayerWeaponSystem : MonoBehaviour
                 Debug.Log($"PlayerWeaponSystem: Боец {name} начал {reloadType} перезарядку. Текущий обьем магазина: {ammoInMagazine}/{magazineSize}");
                 
                 //To do: Это плохая реализация анимации но как есть потом как руки дойдут починить
+                //To do: Анимация является дочеркой бойца и не поворачивается выносить в UX не имеет смысла
                 if (animator != null && animationObject != null)
                 {
                     animationObject.SetActive(true); 

@@ -76,7 +76,11 @@ public class UIManager : MonoBehaviour
     {   
         var kb = Keyboard.current; if (kb == null) return;
 
-        if (kb.escapeKey.wasPressedThisFrame)
+        if (kb.escapeKey.wasPressedThisFrame && isUiOpen == false && UXManager.uxOpen == true )
+        {
+            UXManager.CloseAllUX(); 
+        }
+        else if (kb.escapeKey.wasPressedThisFrame)
         {
             if (isUiOpen == false)
             {
@@ -92,7 +96,7 @@ public class UIManager : MonoBehaviour
 
     public void OpenMenu()
     {   
-        if (missionManager.missionEnd == true) return; //Test (Можно в проверку айпдейта вынести)
+        if (missionManager.missionEnd == true) return;
 
         wasPausedBeforeOpen = PauseManager.paused;
         if (wasPausedBeforeOpen == false) pauseManager.PauseOn();
@@ -103,7 +107,7 @@ public class UIManager : MonoBehaviour
 
     public void CloseMenu()
     {   
-        if (missionManager.missionEnd == true) return; //Test
+        if (missionManager.missionEnd == true) return;
 
         if (wasPausedBeforeOpen == false) pauseManager.PauseOff();
         isUiOpen = false;
