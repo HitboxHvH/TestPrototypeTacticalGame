@@ -2,11 +2,13 @@ using UnityEngine;
 
 public class PlayerVisionSystem : MonoBehaviour
 {   
+    //To do: Сделать ближний круг обзора при поподании в который будет моментальный перевод огня
+
     [Header("Настройки поля зрения:")]
     [SerializeField] private float fieldOfView = 90f;
     [SerializeField] private float detectionRadius = 10f;
     [Tooltip("Дистанция захвата: переключение на новую цель только если она ближе этого порога")]
-    [SerializeField] private float distanceRotateFire = 1f;
+    [SerializeField] private float distanceRotateFire = 1.5f;
     [SerializeField] private LayerMask wallLayer;
     [SerializeField] private Transform nearestTarget;
 
@@ -46,24 +48,25 @@ public class PlayerVisionSystem : MonoBehaviour
 
         Transform bestTarget = bestTargetCache;
 
-        // --- ИСПРАВЛЕННАЯ ЛОГИКА: липкость цели ---
+        //--- ИСПРАВЛЕННАЯ ЛОГИКА: липкость цели ---
         if (bestTarget != null)
         {
-            float distanceToBest = Vector2.Distance(transform.position, bestTarget.position);
-
-            // Переключаемся только если:
-            // - новая цель внутри порога захвата (distanceRotateFire), или
-            // - текущей цели нет / она невалидна
-            if (distanceToBest <= distanceRotateFire || currentTarget == null || !IsTargetValid(currentTarget))
-            {
-                currentTarget = bestTarget;
-            }
-            // Иначе удерживаем текущую цель (даже если bestTarget чуть ближе, но дальше порога)
+           float distanceToBest = Vector2.Distance(transform.position, bestTarget.position);
+        
+           // Переключаемся только если:
+           // - новая цель внутри порога захвата (distanceRotateFire), или
+           // - текущей цели нет / она невалидна
+           if (distanceToBest <= distanceRotateFire || currentTarget == null || !IsTargetValid(currentTarget))
+           {
+               currentTarget = bestTarget;
+           }
+           // Иначе удерживаем текущую цель (даже если bestTarget чуть ближе, но дальше порога)
         }
         else if (currentTarget != null && !IsTargetValid(currentTarget))
         {
-            currentTarget = null;
+           currentTarget = null;
         }
+
 
         nearestTarget = currentTarget;
     }

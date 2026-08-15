@@ -6,7 +6,7 @@ public class EnemyVisionSystem : MonoBehaviour
     [SerializeField] private float fieldOfView = 90f;
     [SerializeField] private float detectionRadius = 10f;
     [Tooltip("Дистанция захвата: переключение на новую цель только если она ближе этого порога")]
-    [SerializeField] private float distanceRotateFire = 1f;
+    [SerializeField] private float distanceRotateFire = 1.5f;
     [SerializeField] private LayerMask wallLayer;
     [SerializeField] private Transform nearestTarget;
     private Transform currentTarget;
