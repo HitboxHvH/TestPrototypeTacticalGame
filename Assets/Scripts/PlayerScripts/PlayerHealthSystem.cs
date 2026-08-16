@@ -14,7 +14,7 @@ public class PlayerHealthSystem : MonoBehaviour
 
     private float maxHealth = 100f;
     private float currentHealth;
-    public float health => currentHealth;
+    public float health => currentHealth; //property в конец ставить
     private bool isDead;
     public bool dead => isDead;
 

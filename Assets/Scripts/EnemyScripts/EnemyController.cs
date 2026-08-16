@@ -198,7 +198,8 @@ public class EnemyController : MonoBehaviour
             return;
         }
 
-        float distance = enemyVisionSystem.DistanceToTarget;
+        //float distance = enemyVisionSystem.DistanceToTarget;
+        float distance = Vector2.Distance(transform.position, target.position);
         Vector3 direction = (target.position - transform.position).normalized;
 
         FaceDirection(direction);

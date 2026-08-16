@@ -5,8 +5,8 @@ using TMPro;
 public class UIManager : MonoBehaviour
 {   
     /* Hitbox:
+    To do: Сделать рефакторинг кода
     UI Менеджер отвечающий за управление состояниями UI элементами игры
-    To do: Потом переписать код
     */
     
     [Header("Настройки")]
@@ -23,9 +23,7 @@ public class UIManager : MonoBehaviour
     private MissionManager missionManager; 
     private static bool isUiOpen = false;
     public static bool uiOpen => isUiOpen;
-
-
-    private static bool wasPausedBeforeOpen; //
+    private static bool wasPausedBeforeOpen; 
 
 
 
@@ -126,7 +124,7 @@ public class UIManager : MonoBehaviour
         timeText.color = Color.green; if (timerManager.minutes >= 10) timeText.text = $"Затраченное время {timerManager.minutes}:{timerManager.seconds}"; else timeText.text = $"Затраченное время 0{timerManager.minutes}:{timerManager.seconds}";
         solderInfoText.color = Color.green; solderInfoText.text = $"Пострадавшие бойцы {missionManager.currentPlayers}/{missionManager.maxPlayers}";
         enemyInfoText.color = Color.green; enemyInfoText.text = $"Убито врагов {missionManager.currentEnemy}/{missionManager.maxEnemy}";
-        pauseManager.PauseOn();//Test new code
+        pauseManager.PauseOn();
         Debug.Log($"UIManager: Открыта панель победы."); //Rewrite log 
     }
 
@@ -140,7 +138,7 @@ public class UIManager : MonoBehaviour
         timeText.color = Color.red; if (timerManager.minutes >= 10) timeText.text = $"Затраченное время {timerManager.minutes}:{timerManager.seconds}"; else timeText.text = $"Затраченное время 0{timerManager.minutes}:{timerManager.seconds}";
         solderInfoText.color = Color.red; solderInfoText.text = $"Пострадавшие бойцы {missionManager.currentPlayers}/{missionManager.maxPlayers}";
         enemyInfoText.color = Color.red; enemyInfoText.text = $"Убито врагов {missionManager.currentEnemy}/{missionManager.maxEnemy}";
-        pauseManager.PauseOn();//Test new code
+        pauseManager.PauseOn();
         Debug.Log($"UIManager: Открыта панель поражения."); //Rewrite log
     }
 }
