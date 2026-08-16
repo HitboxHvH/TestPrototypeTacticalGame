@@ -24,7 +24,7 @@ MonoBehaviour:
   m_MinSize: {x: 300, y: 112}
   m_MaxSize: {x: 24288, y: 16192}
   vertical: 0
-  controlID: 58
+  controlID: 7568
   draggingID: 0
 --- !u!114 &2
 MonoBehaviour:
@@ -67,7 +67,7 @@ MonoBehaviour:
   m_SerializedViewNames: []
   m_SerializedViewValues: []
   m_PlayModeViewName: GameView
-  m_ShowGizmos: 1
+  m_ShowGizmos: 0
   m_TargetDisplay: 0
   m_ClearColor: {r: 0, g: 0, b: 0, a: 0}
   m_TargetSize: {x: 1920, y: 1080}
@@ -77,7 +77,7 @@ MonoBehaviour:
   m_EnterPlayModeBehavior: 0
   m_UseMipMap: 0
   m_VSyncEnabled: 0
-  m_Gizmos: 1
+  m_Gizmos: 0
   m_Stats: 0
   m_SelectedSizes: 03000000000000000000000000000000000000000000000000000000000000000000000000000000
   m_ZoomArea:
@@ -97,7 +97,7 @@ MonoBehaviour:
     m_HSlider: 0
     m_VSlider: 0
     m_IgnoreScrollWheelUntilClicked: 0
-    m_EnableMouseInput: 0
+    m_EnableMouseInput: 1
     m_EnableSliderZoomHorizontal: 0
     m_EnableSliderZoomVertical: 0
     m_UniformScale: 1
@@ -153,7 +153,7 @@ MonoBehaviour:
   m_MinSize: {x: 200, y: 112}
   m_MaxSize: {x: 16192, y: 16192}
   vertical: 1
-  controlID: 59
+  controlID: 7569
   draggingID: 0
 --- !u!114 &4
 MonoBehaviour:
@@ -179,7 +179,7 @@ MonoBehaviour:
   m_MinSize: {x: 200, y: 56}
   m_MaxSize: {x: 16192, y: 8096}
   vertical: 0
-  controlID: 60
+  controlID: 7570
   draggingID: 0
 --- !u!114 &5
 MonoBehaviour:
@@ -252,7 +252,14 @@ MonoBehaviour:
       m_LastClickedID:
         m_Data: 0
       m_ExpandedIDs:
-      - m_Data: -1368
+      - m_Data: -12450
+      - m_Data: -8934
+      - m_Data: -4472
+      - m_Data: -2542
+      - m_Data: -1360
+      - m_Data: 57176
+      - m_Data: 60068
+      - m_Data: 60258
       m_RenameOverlay:
         m_UserAcceptedRename: 0
         m_Name: 
@@ -943,9 +950,9 @@ MonoBehaviour:
   m_AudioPlay: 0
   m_DebugDrawModesUseInteractiveLightBakingData: 0
   m_Position:
-    m_Target: {x: -2.651366, y: 0.25549218, z: 1411.4036}
+    m_Target: {x: -1.3970554, y: -0.27339768, z: -0.007275142}
     speed: 2
-    m_Value: {x: -2.651366, y: 0.25549218, z: 1411.4036}
+    m_Value: {x: -1.3970554, y: -0.27339768, z: -0.007275142}
   m_RenderMode: 0
   m_CameraMode:
     drawMode: 0
@@ -995,9 +1002,9 @@ MonoBehaviour:
     speed: 2
     m_Value: {x: 0, y: 0, z: 0, w: 1}
   m_Size:
-    m_Target: 3.3251126
+    m_Target: 4.193202
     speed: 2
-    m_Value: 3.3251126
+    m_Value: 4.193202
   m_Ortho:
     m_Target: 1
     speed: 2
@@ -1148,7 +1155,7 @@ MonoBehaviour:
     m_SkipHidden: 0
     m_SearchArea: 0
     m_Folders:
-    - Assets/Prefabs
+    - Assets/Graphics
     m_Globs: []
     m_ProductIds: 
     m_AnyWithAssetOrigin: 0
@@ -1158,7 +1165,7 @@ MonoBehaviour:
   m_ViewMode: 1
   m_StartGridSize: 67
   m_LastFolders:
-  - Assets/Prefabs
+  - Assets/Graphics
   m_LastFoldersGridSize: 67
   m_LastProjectPath: C:\Users\ViCTUS\Desktop\LocalSave\TestPrototypeTacticalGame
   m_LockTracker:
@@ -1167,18 +1174,18 @@ MonoBehaviour:
   m_FolderTreeState:
     scrollPos: {x: 0, y: 73.20001}
     m_SelectedIDs:
-    - m_Data: 52890
+    - m_Data: 52886
     m_LastClickedID:
-      m_Data: 52890
+      m_Data: 52886
     m_ExpandedIDs:
     - m_Data: 0
+    - m_Data: 52304
     - m_Data: 52306
     - m_Data: 52308
     - m_Data: 52310
     - m_Data: 52312
     - m_Data: 52314
     - m_Data: 52316
-    - m_Data: 52318
     - m_Data: 1000000000
     m_RenameOverlay:
       m_UserAcceptedRename: 0
@@ -1212,13 +1219,14 @@ MonoBehaviour:
       m_Data: 0
     m_ExpandedIDs:
     - m_Data: 0
+    - m_Data: 52304
     - m_Data: 52306
     - m_Data: 52308
     - m_Data: 52310
     - m_Data: 52312
     - m_Data: 52314
     - m_Data: 52316
-    - m_Data: 52318
+    - m_Data: 1000000000
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -1257,6 +1265,7 @@ MonoBehaviour:
     - m_Data: 51540
     - m_Data: 52726
     - m_Data: 59036
+    - m_Data: 60508
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -1614,7 +1623,7 @@ MonoBehaviour:
   m_MinSize: {x: 100, y: 112}
   m_MaxSize: {x: 8096, y: 16192}
   vertical: 1
-  controlID: 128
+  controlID: 7595
   draggingID: 0
 --- !u!114 &17
 MonoBehaviour:
@@ -2204,8 +2213,8 @@ MonoBehaviour:
     m_DynamicPanelBehavior: 0
   m_ShowAlpha: 0
   m_MipLevel: 0
-  m_Zoom: -0.0044999993
-  m_ScrollPosition: {x: -3.2400208, y: 0}
+  m_Zoom: -0.0036120394
+  m_ScrollPosition: {x: -3.0918884, y: 0}
   m_SelectedObject: {fileID: 0}
-  m_SelectedSpriteRectGUID: e4e7cb3e94ff1f34c89c8d0cd605d24b
+  m_SelectedSpriteRectGUID: 5e97eb03825dee720800000000000000
   m_LastUsedModuleTypeName: UnityEditor.U2D.Sprites.SpriteFrameModule
