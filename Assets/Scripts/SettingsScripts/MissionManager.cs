@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
+using System;
 
+[DefaultExecutionOrder(100)]  //Test
 public class MissionManager : MonoBehaviour
 {   
     /* Hitbox:
@@ -13,10 +15,13 @@ public class MissionManager : MonoBehaviour
     public int maxPlayers;
     public int currentPlayers;
     
-
+    //To do: Чтобы избежать бага можно сделать списки не статиками и тогда эта проблема исчезнет а пока так как есть
     public static List<GameObject> players = new List<GameObject>();
     public static List<GameObject> enemies = new List<GameObject>();
     private UIManager uiManager;
+
+    private bool isMissionEnd = false; //Test
+    public bool missionEnd => isMissionEnd; //Test
 
 
 
@@ -36,21 +41,19 @@ public class MissionManager : MonoBehaviour
     }
 
     void Update()
-    {   
-        //currentEnemy = maxEnemy - enemies.Count;
-        //currentPlayers = maxPlayers - players.Count;
+    {
+        currentEnemy = Math.Max(0, maxEnemy - enemies.Count);
+        currentPlayers = Math.Max(0, maxPlayers - players.Count);
 
-        currentEnemy = maxEnemy - enemies.Count;
-        currentPlayers = maxPlayers;
-
-        if (enemies.Count <= 0)//To do: Оно будет по кд вызывать панель надо сделать чтобы 1 раз вызывало
+        if (players.Count <= 0 && isMissionEnd == false)
         {
-            uiManager.OpenVictoryMenu();
-        }
-
-        if (players.Count <= 0)
-        {
+            isMissionEnd = true;
             uiManager.OpenDefeatMenu();
+        }
+        else if (enemies.Count <= 0 && isMissionEnd == false)
+        {
+            isMissionEnd = true;
+            uiManager.OpenVictoryMenu();
         }
     }
 }

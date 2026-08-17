@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine.InputSystem;
 using UnityEngine;
-using NUnit.Framework;
 
 public class PlayerMovementController : MonoBehaviour
 {
@@ -18,11 +17,15 @@ public class PlayerMovementController : MonoBehaviour
     To do: Сделать механику построения пути через объект, который идет за мышью во время планирования (так можно будет избежать баг с некорректным исчезновением пути)
     To do: Потом сделать так чтобы во время движению по пути он останавливался и перезаряжался. Но если он будет в режиме перебежки он будет делать это на ходу.
     To do: Сделать комбинацию клавиш для перебежки shift + drag(пути) по аналогии с ctrl + drag(поворота) из дор кикерса. Комбинация очень удачная должна быть удобной
+    
+    //Идея: можно будет позже реализовать механику многоуровневости позициионирования: то есть один боец может сидеть и друго за ним стоять что позволит обоим стрелять и не блокировать обзор
     */
 
     [Header("Настройки передвижения:")]
-    [Tooltip("Скорость передвижения")]
-    [SerializeField] private float moveSpeed = 1f; //Сделать 2 скорости 1 скорость ходьбы и скорость бега
+    [Tooltip("Скорость бега")]
+    [SerializeField] private float runningSpeed = 1.5f; //To do: Пока не используется, будет задействоваться позже
+    [Tooltip("Скорость ходьбы")]
+    [SerializeField] private float walkingSpeed = 1f;
     private Rigidbody2D rb2D;
 
 
@@ -33,10 +36,12 @@ public class PlayerMovementController : MonoBehaviour
     [SerializeField] private float minWallDistance = 0.125f;
     [Tooltip("Минимальная дистанция между точками")]
     [SerializeField] private float minPointDistance = 0.05f;
+    [Tooltip("Максимальное кол-во точек пути")]
+    [SerializeField] private int maxPathPoints = 500;
     //To do: Есть идея по улучшению оптимизации сделать скрипт или единый рейкаст на который будут ссылаться все экземпляры класса PlayerMovementController
     private Camera cam;
     private Vector2 mousePosition;
-    private LayerMask selectableMask; //Test new code(потом SerializeField добавить для отображения в инспекторе)
+    private LayerMask selectableMask;
     private RaycastHit2D playerHit;
     private Vector2 leftClickPressPosition;
     private Vector2 rightClickPressPosition;
@@ -44,34 +49,34 @@ public class PlayerMovementController : MonoBehaviour
     private static bool isGlobalDragging = false;
     private bool isLocalRotating = false;
     private static bool isGlobalRotating = false;
+    private bool isLocalHovered = false;
+    private static bool isGlobalHovered = false;
     private List<Vector2> pathPoints = new List<Vector2>();
     private int currentPointIndex = 0;
     private LayerMask pathBlockLayer;
     private bool isPathSet = false;
+    private bool isStopped = false;
+    //To do: Есть предположение что нужно сделать статик глобал ховер && Позже может понадобится property isGlobalHovered
+    public bool hovered => isLocalHovered;
     public bool hasPath => isPathSet;
-
-
-    //Test new unstable code
-    private bool isLocalHovered = false;
-    private static bool isGlobalHovered = false;
-    //public bool isHovered => isLocalHovered; //Test new unstable code
-
-
+    public bool stopped => isStopped;
 
 
     [Header("Настройки отображения:")]
     [Tooltip("UX панель")]
-    [SerializeField] private GameObject uxPanel;
+    [SerializeField] private GameObject uxPanel; //To do: Можно напрямую UXManager назначать вместо панели
     private UXManager uxManager;
-    private SpriteRenderer indicatorSpriteRenderer;//To do: Можно добавить потом приписку Hover
+    private SpriteRenderer hoverIndicatorSprRend;//
     private LineRenderer bodyLineRenderer;
     private LineRenderer legsLineRenderer;
     private Animator legsAnimator;
 
 
     [Header("Настройки звука:")]
+    [Tooltip("Звук бега")]
+    [SerializeField] private AudioClip runningSound; //To do: Пока не используется, будет задействоваться позже
     [Tooltip("Звук ходьбы")]
-    [SerializeField] private AudioClip walkAudio;
+    [SerializeField] private AudioClip walkingSound;
     private AudioSource legsAudioSource;
 
 
@@ -79,19 +84,19 @@ public class PlayerMovementController : MonoBehaviour
     void Start()
     {       
         //To do: Потом когда систему гранат вынесу отдельно надо сделать будет изменение пути из любой точки +когда добавляешь гранату на N точке чтобы боец подходя к ней останавливался и кидал гранату а потом как кинул продолжал путь
-        if (isGlobalDragging == true) isGlobalDragging = false; //To do: Если потом будет механика спавна бойцов она может поломать логику
-        if (isGlobalRotating == true) isGlobalRotating = false; //To do: Если потом будет механика спавна бойцов она может поломать логику
+        if (isGlobalDragging == true) isGlobalDragging = false;
+        if (isGlobalRotating == true) isGlobalRotating = false;
         rb2D = GetComponent<Rigidbody2D>(); if (rb2D == null) Debug.LogError($"PlayerMovementController: Обьект {name} компонент Rigidbody2D не найден!");
         cam = Camera.main; if (cam == null) Debug.LogError($"PlayerMovementController: Обьект {name} компонент Camera не найден!");
         selectableMask = LayerMask.GetMask("Player");
         pathBlockLayer = LayerMask.GetMask("Wall", "Obstacle");
         uxManager = uxPanel.GetComponent<UXManager>(); if (uxManager == null) Debug.LogError($"PlayerMovementController: Обьект {name} компонент UXManager не найден!");
-        indicatorSpriteRenderer = transform.Find("HoverIndicator").GetComponent<SpriteRenderer>(); if (indicatorSpriteRenderer == null) Debug.LogError($"PlayerController: Обьект {name} компонент SpriteRenderer на обьекте HoverIndicator не найден!");
+        hoverIndicatorSprRend = transform.Find("HoverIndicator").GetComponent<SpriteRenderer>(); if (hoverIndicatorSprRend == null) Debug.LogError($"PlayerController: Обьект {name} компонент SpriteRenderer на обьекте HoverIndicator не найден!");
         bodyLineRenderer = GetComponent<LineRenderer>(); if (bodyLineRenderer == null) Debug.LogError($"PlayerMovementController: Обьект {name} компонент bodyLineRederer не найден!");
         legsLineRenderer = transform.Find("Legs").GetComponent<LineRenderer>(); if (legsLineRenderer == null) Debug.LogError($"PlayerMovementController: Обьект {name} компонент legsLineRederer не найден!");
         legsAnimator = transform.Find("Legs").GetComponent<Animator>(); if (legsAnimator == null) Debug.LogError($"PlayerMovementController: Обьект {name} компонент legsAnimator не найден!");
         legsAudioSource = transform.Find("Legs").GetComponent<AudioSource>(); if (legsAudioSource == null) Debug.LogError($"PlayerMovementController: Обьект {name} компонент legsAudioSource не найден!");
-        legsAudioSource.clip = walkAudio; if (legsAudioSource.clip == null) Debug.Log($"PlayerMovementController: Обьект {name} legsAudioSource.clip не назначен!");
+        legsAudioSource.clip = walkingSound; if (legsAudioSource.clip == null) Debug.Log($"PlayerMovementController: Обьект {name} legsAudioSource.clip не назначен!");
     }
 
 
@@ -126,7 +131,7 @@ public class PlayerMovementController : MonoBehaviour
                 isGlobalDragging = true;
                 pathPoints.Clear();
                 currentPointIndex = 0;
-                uxManager.CloseStopIndicator();
+                ResumeMovement();
                 legsLineRenderer.positionCount = 1;
                 legsLineRenderer.SetPosition(0, transform.position);
                 Debug.Log($"PlayerMovementController: Боец {name} начал строить путь.");
@@ -145,21 +150,16 @@ public class PlayerMovementController : MonoBehaviour
                     RaycastHit2D wallBetween = Physics2D.Raycast(lastPoint, directionToMouse, distanceToMouse, pathBlockLayer);
                     Collider2D nearWall = Physics2D.OverlapCircle(mousePosition, minWallDistance, pathBlockLayer);
  
-                    if (wallBetween.collider == null && nearWall == null)
+                    if (wallBetween.collider == null && nearWall == null && pathPoints.Count < maxPathPoints)
                     {
                         if (legsLineRenderer.positionCount == 0 || Vector2.Distance(legsLineRenderer.GetPosition(legsLineRenderer.positionCount - 1), mousePosition) > minPointDistance)
                         {   
                             isPathSet = true;
                             pathPoints.Add(mousePosition);
                             legsLineRenderer.positionCount++;
-                            legsLineRenderer.SetPosition(legsLineRenderer.positionCount - 1, mousePosition);
-                            //Тут лога не хватает надо дополнить   
+                            legsLineRenderer.SetPosition(legsLineRenderer.positionCount - 1, mousePosition); 
                         }
                     }
-                }
-                else
-                { 
-                    Debug.Log("PlayerMovementController: Курсор на стене, точка не добавлена."); 
                 }
             }
         }
@@ -175,19 +175,14 @@ public class PlayerMovementController : MonoBehaviour
                 Debug.Log($"PlayerMovementController: Боец {name} идёт по пути из {pathPoints.Count} точек.");
             }
             else
-            {   
-                if (uxManager.stopped == false)
-                {   
-                    rb2D.linearVelocity = Vector2.zero;
-                    isPathSet = false;
-                    uxManager.OpenStopIndicator();
-                    Debug.Log($"PlayerMovementController: Боец {name} остановлен.");
+            {
+                if (isStopped == false)
+                {
+                    StopMovement();
                 }
                 else
                 {
-                    isPathSet = pathPoints.Count > 0;
-                    uxManager.CloseStopIndicator();
-                    Debug.Log($"PlayerMovementController: Боец {name} продолжает путь.");
+                    ResumeMovement();
                 }
             }
         }
@@ -201,7 +196,6 @@ public class PlayerMovementController : MonoBehaviour
             isLocalRotating = true;
         }
 
-        //To do: Есть баг когда во время смерти бойца держать поворот то другие бойцы не реагируют
         //To do: Боец поворачивается во время паузы хотя не должен
         if (isLocalRotating == true)
         {
@@ -243,25 +237,28 @@ public class PlayerMovementController : MonoBehaviour
     }
 
 
-    private void UpdateUXIndicators()
+    private void UpdateUXIndicators() //Временный код
     {   
-        //To do: в игре референсе при зажатии пкм автоматом закрывается StatsIndicator
-        //To do (low): Требуется полностью вынести всю логику UX из этого скрипта в скрипт UX manager 
-        //To do: Есть баг когда индикатор поворачивается за бойцом
+        /* To do:
+        Исправить баг поворота индикатора за бойцом выносом в ввиде UX элемента в Canvas. 
+        В игре референсе при зажатии пкм автоматом закрывается StatsIndicator. 
+        Также требуется полностью вынести всю логику UX из этого скрипта в скрипт UX manager я уже пытался это сделать 
+        но это привело к еще большим багам решено пока отложить но препдположительно вина в том что ховер не UX элемент а дочерний gameObject обьект бойца 
+        */
+
+        //To do: Позже переработать формулу расчета чтобы не выносить проперти драга и поворота
+        //To do: В игре референсе зовер индикатор является дочеркой бойца и еще он там не поворачивается а у нас поворачивается. Получается выносить в UX нет смысла
         isGlobalHovered = isLocalDragging && isGlobalDragging == true || isLocalRotating && isGlobalRotating == true;
         isLocalHovered = isGlobalDragging == false && isGlobalRotating == false && PlayerGrenadePlanning.grenadePlanning == false && playerHit.collider != null && playerHit.collider.gameObject == gameObject;
-        
-        //Old stable code
+
+        //To do: Попробовать сделать еще несколько похожих исполнений и попробовать одно из них вынести в UXManager
         if (isGlobalHovered == true || isLocalHovered == true)
         {
-            if (isLocalHovered == true) uxManager.OpenStatsIndicator();
-            else uxManager.CloseStatsIndicator(); //To do: Костыльное решение потом заменить при рефакторинге
-            indicatorSpriteRenderer.enabled = true;
+            hoverIndicatorSprRend.enabled = true;
         }
         else if (isLocalHovered == false && isGlobalDragging == false && isGlobalRotating == false)
         {
-            uxManager.CloseStatsIndicator();
-            indicatorSpriteRenderer.enabled = false;
+            hoverIndicatorSprRend.enabled = false;
         }
     }
 
@@ -296,24 +293,49 @@ public class PlayerMovementController : MonoBehaviour
     }
 
 
+    private void StopMovement()
+    {
+        isStopped = true;
+        isPathSet = false;
+        rb2D.linearVelocity = Vector2.zero;
+        Debug.Log($"PlayerMovementController: Боец {name} движение остановлено.");
+    }
+
+    private void ResumeMovement() 
+    {
+        isStopped = false;
+        isPathSet = pathPoints.Count > 0;
+        Debug.Log($"PlayerMovementController: Боец {name} движение возобновлено.");
+    }
+
+
     public void ClearPathPoints()
     {
-        //To do: Если один боец умрет во время планирования другого бойца произойдет не большой визуальный баг
-        if (pathPoints.Count == 0 && isPathSet == false)
+        //To do: После переработки гранат их надо будет удалять из пути в этом методе
+        if (pathPoints.Count == 0 && isPathSet == false && isStopped == false)
         {
             Debug.Log($"PlayerMovementController: Путь бойца {name} уже пуст, очистка невозможна.");
             return;
         }
-
+        
+        isStopped = false;
         isPathSet = false;
-        isGlobalDragging = false;
-        //To do: даже учитывая данный фикс при зажатом пкм взаимодействовать с другими бойцами нельзя (В игре рефернсе такой проблемы нету)
-        //To do: Временные затычки для фикса бага (позже надо разобраться в причине и исправить этот участок кода)
-        isLocalRotating = false; //Test unstable code
-        isGlobalRotating = false; //Test unstable code
+
+        if (isLocalDragging == true && isGlobalDragging == true)
+        {
+            isLocalDragging = false;
+            isGlobalDragging = false;
+        }
+
+        if (isLocalRotating == true && isGlobalRotating == true)
+        {
+            isLocalRotating = false;
+            isGlobalRotating = false;
+        }
+
         legsLineRenderer.positionCount = 0;
         Debug.Log($"PlayerMovementController: Путь бойца {name} очищен. Удалено {pathPoints.Count} точек.");
-        pathPoints.Clear(); 
+        pathPoints.Clear();
     }
 
 
@@ -321,12 +343,11 @@ public class PlayerMovementController : MonoBehaviour
     {   
         //To do: Сделать приоритет системы прицеливания над системой поворота во время движения
         //To do: Сделать плавный доворот через RotateTowards вместо мгновенного snap (сейчас может дёргаться при резких углах)
-        //To do: В игре референсе есть ограничитель по длине пути чтобы игрок не мог уранить билд из за перегрузки пути
         if (isPathSet && pathPoints.Count > 0 && currentPointIndex < pathPoints.Count)
         {
             Vector2 currentTarget = pathPoints[currentPointIndex];
             Vector2 direction = (currentTarget - rb2D.position).normalized;
-            rb2D.linearVelocity = direction * moveSpeed;
+            rb2D.linearVelocity = direction * walkingSpeed;
 
             Vector2 directionToTarget = currentTarget - rb2D.position;
             if (isLocalRotating == false && directionToTarget != Vector2.zero)
@@ -340,8 +361,9 @@ public class PlayerMovementController : MonoBehaviour
                 currentPointIndex++;
                 if (currentPointIndex >= pathPoints.Count)
                 {   
-                    rb2D.linearVelocity = Vector2.zero; 
                     isPathSet = false;
+                    rb2D.linearVelocity = Vector2.zero;
+                    legsLineRenderer.positionCount = 0;
                     Debug.Log($"PlayerMovementController: Боец {name} дошёл до конца пути. Удалено {pathPoints.Count} точек.");
                     pathPoints.Clear();
                     currentPointIndex = 0;

@@ -14,7 +14,7 @@ public class PlayerHealthSystem : MonoBehaviour
 
     private float maxHealth = 100f;
     private float currentHealth;
-    public float health => currentHealth;
+    public float health => currentHealth; //property в конец ставить
     private bool isDead;
     public bool dead => isDead;
 
@@ -36,17 +36,16 @@ public class PlayerHealthSystem : MonoBehaviour
 
 
     void Start()
-    {   
+    {
         currentHealth = maxHealth;
-        MissionManager.players.Add(this.gameObject); //Test new code
+        MissionManager.players.Add(this.gameObject);
         animator = GetComponent<Animator>();
-        bodyLineRenderer = GetComponent<LineRenderer>(); //Пока временно так потом надо будет очищать
+        bodyLineRenderer = GetComponent<LineRenderer>();
         playerWeaponSystem = GetComponent<PlayerWeaponSystem>();
         playerVisionSystem = GetComponent<PlayerVisionSystem>();
         playerMovementController = GetComponent<PlayerMovementController>();
         audioSource = GetComponent<AudioSource>();
     }
-
 
     public void HealUpdate() //To do: Потом можно чуть переименовать
     {
@@ -82,14 +81,13 @@ public class PlayerHealthSystem : MonoBehaviour
     {   
         isDead = true;
         currentHealth = 0;
-        MissionManager.players.Remove(this.gameObject);//Test new code
+        MissionManager.players.Remove(this.gameObject);
         GetComponent<Collider2D>().enabled = false;
         GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
         playerMovementController.ClearPathPoints();
         playerWeaponSystem.StopAllCoroutines();
         playerWeaponSystem.enabled = false;
         playerVisionSystem.enabled = false;
-        //To do: Добавить выключение панели
         playerMovementController.enabled = false;
         GetComponent<SpriteRenderer>().sortingOrder = 1;
         bodyLineRenderer.enabled = false; //To do Пока просто компонент отрубаем но в будующем надо будет именно очищать

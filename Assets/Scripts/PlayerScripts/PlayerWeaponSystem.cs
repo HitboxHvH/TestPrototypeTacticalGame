@@ -50,9 +50,9 @@ public class PlayerWeaponSystem : MonoBehaviour
     //Test new unstable code
     [Header("Настройки отображения")]
     [Tooltip("Обьект где играет анимация")]
-    [SerializeField] private GameObject animationObject; //ПОтом автополучение добавить через старт
+    [SerializeField] private GameObject animationObject; //To do: В текущей архитектуре системы не возможно сделать адекватный авторезолв в старт. Проблема решается переносом в UXManager.
     [Tooltip("Аниматор")]
-    [SerializeField] private Animator animator; //To do: Добавить авто определение аниматора для каждого экземпляра
+    [SerializeField] private Animator animator; //To do: В текущей архитектуре системы не возможно сделать адекватный авторезолв в старт. Проблема решается переносом в UXManager.
     [Tooltip("Анимация полной перезарядки")]
     [SerializeField] private AnimationClip fullReloadClip;
     [Tooltip("Анимация тактической перезарядки")]
@@ -104,6 +104,7 @@ public class PlayerWeaponSystem : MonoBehaviour
     {   
         if (PauseManager.paused == true) return;
 
+        //To do: В игре референсе есть анимация прижатия оружия если перед ним стоит близко союзник
         if (playerVisionSystem.target != null)
         {   
             //To do: Есть момент когда игрок целится а потом если бойца куда то вести он перестает целиться я хз можно считать ли это багом но пусть будет заметка
@@ -220,7 +221,17 @@ public class PlayerWeaponSystem : MonoBehaviour
             {
                 reloadType = "тактическую";
                 Debug.Log($"PlayerWeaponSystem: Боец {name} начал {reloadType} перезарядку. Текущий обьем магазина: {ammoInMagazine}/{magazineSize}");
-                animationObject.SetActive(true); animator.Rebind(); animator.Play("TacticalReloadAnimation");//To do: Осталось добавить только анимацию перезарядки перса
+                
+                //To do: Это плохая реализация анимации но как есть потом как руки дойдут починить
+                //To do: Анимация является дочеркой бойца и не поворачивается выносить в UX не имеет смысла
+                if (animator != null && animationObject != null)
+                {
+                    animationObject.SetActive(true); 
+                    animator.Rebind(); 
+                    animator.Play("TacticalReloadAnimation");//To do: Осталось добавить только анимацию перезарядки перса
+                
+                }
+                
                 audioSource.PlayOneShot(tacticalReloadAudio);
                 yield return new WaitForSeconds(tacticalReloadTime);
                 ammoInMagazine = magazineSize + 1;
@@ -229,15 +240,29 @@ public class PlayerWeaponSystem : MonoBehaviour
             {
                 reloadType = "полную";
                 Debug.Log($"PlayerWeaponSystem: Боец {name} начал {reloadType} перезарядку. Текущий обьем магазина: {ammoInMagazine}/{magazineSize}");
-                animationObject.SetActive(true); animator.Rebind(); animator.Play("FullReloadAnimation");//To do: Осталось добавить только анимацию перезарядки перса
+                
+                //To do: Это плохая реализация анимации но как есть потом как руки дойдут починить
+                //To do: Анимация является дочеркой бойца и не поворачивается выносить в UX не имеет смысла
+                if (animator != null && animationObject != null)
+                {
+                    animationObject.SetActive(true); 
+                    animator.Rebind(); 
+                    animator.Play("FullReloadAnimation");//To do: Осталось добавить только анимацию перезарядки перса
+                }
+                
                 audioSource.PlayOneShot(fullReloadAudio);
                 yield return new WaitForSeconds(fullReloadTime);
                 ammoInMagazine = magazineSize;
             }
 
             isReloading = false;
-            animator.Rebind(); //Костыль
-            animationObject.SetActive(false); //Костыль
+            //To do: Временный код позже переработать
+            if (animator != null && animationObject != null)
+            {
+                animator.Rebind(); //Костыль
+                animationObject.SetActive(false); //Костыль
+            }
+        
             Debug.Log($"PlayerWeaponSystem: Боец {name} закончил {reloadType} перезарядку. Текущий обьем магазина: {ammoInMagazine}/{magazineSize}");
         }
     }

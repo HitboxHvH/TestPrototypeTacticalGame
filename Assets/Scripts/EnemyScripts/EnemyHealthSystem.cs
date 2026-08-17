@@ -29,11 +29,10 @@ public class EnemyHealthSystem : MonoBehaviour
     private AudioSource audioSource;
 
 
-
     void Start()
     {   
         currentHealth = maxHealth;
-        MissionManager.enemies.Add(this.gameObject); //Test new code
+        MissionManager.enemies.Add(this.gameObject);
         animator = GetComponent<Animator>();
         enemyWeaponSystem = GetComponent<EnemyWeaponSystem>();
         enemyVisionSystem = GetComponent<EnemyVisionSystem>();
@@ -51,8 +50,7 @@ public class EnemyHealthSystem : MonoBehaviour
     {
         if (isDead == true) return;
 
-        enemyController.GoToIdle(); //Test new code
-
+        //To do(low): Пока костыльно работает позже доработать
         if (enemyVisionSystem != null && enemyVisionSystem.target == null)
         {
             Vector2 directionToAttacker = attackerPosition - (Vector2)transform.position;
@@ -84,7 +82,7 @@ public class EnemyHealthSystem : MonoBehaviour
     {
         isDead = true;
         currentHealth = 0;
-        MissionManager.enemies.Remove(this.gameObject);//Test new code
+        MissionManager.enemies.Remove(this.gameObject);
         GetComponent<Collider2D>().enabled = false;
         GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
         enemyWeaponSystem.StopAllCoroutines();
