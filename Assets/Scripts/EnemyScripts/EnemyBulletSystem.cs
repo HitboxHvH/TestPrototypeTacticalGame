@@ -47,7 +47,7 @@ public class EnemyBulletSystem : MonoBehaviour
     {   
         if (isHit == true) return;
 
-        if (other.CompareTag("Player"))
+        if (other.CompareTag("Player") || other.CompareTag("PlayerArmor")) //To do: Не самое лучшее решение но до перевода на рейкаст более чем хватит
         {   
             isHit = true;
 
