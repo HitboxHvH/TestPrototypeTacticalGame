@@ -53,7 +53,7 @@ public class EnemyBulletSystem : MonoBehaviour
 
             if (other.TryGetComponent<PlayerArmorPlateSystem>(out var playerArmorPlateSystem))
             {   
-                playerArmorPlateSystem.ApplyArmorDamage(bulletDamage, transform.position);
+                playerArmorPlateSystem.ApplyArmorDamage(bulletDamage, transform.position); //Заменить
             }
             else
             {   

@@ -45,6 +45,7 @@ public class PlayerMovementController : MonoBehaviour
     private RaycastHit2D playerHit;
     private Vector2 leftClickPressPosition;
     private Vector2 rightClickPressPosition;
+    //To do: По факту локальные версии драга и поворота несут не корректную информацию. Они являются лишь инпутом клавиш ЛКМ и ПКМ
     private bool isLocalDragging = false;
     private static bool isGlobalDragging = false;
     private bool isLocalRotating = false;
@@ -79,6 +80,9 @@ public class PlayerMovementController : MonoBehaviour
     [SerializeField] private AudioClip walkingSound;
     private AudioSource legsAudioSource;
 
+    //Test new unstable code
+    private PlayerVisionSystem visionSystem;
+
 
 
     void Start()
@@ -97,6 +101,9 @@ public class PlayerMovementController : MonoBehaviour
         legsAnimator = transform.Find("Legs").GetComponent<Animator>(); if (legsAnimator == null) Debug.LogError($"PlayerMovementController: Обьект {name} компонент legsAnimator не найден!");
         legsAudioSource = transform.Find("Legs").GetComponent<AudioSource>(); if (legsAudioSource == null) Debug.LogError($"PlayerMovementController: Обьект {name} компонент legsAudioSource не найден!");
         legsAudioSource.clip = walkingSound; if (legsAudioSource.clip == null) Debug.Log($"PlayerMovementController: Обьект {name} legsAudioSource.clip не назначен!");
+    
+        //Test new unstable code
+        visionSystem = GetComponent<PlayerVisionSystem>(); 
     }
 
 
@@ -211,6 +218,7 @@ public class PlayerMovementController : MonoBehaviour
                 bodyLineRenderer.SetPosition(0, transform.position);
                 bodyLineRenderer.SetPosition(1, mousePosition);
 
+                //To do: Это не совсем правильно, поворот должен быть в FixedUpdate
                 Vector2 direction = mousePosition - (Vector2)transform.position;
                 if (direction != Vector2.zero)
                 {
@@ -341,22 +349,31 @@ public class PlayerMovementController : MonoBehaviour
 
     void FixedUpdate()
     {   
-        //To do: Сделать приоритет системы прицеливания над системой поворота во время движения
-        //To do: Сделать плавный доворот через RotateTowards вместо мгновенного snap (сейчас может дёргаться при резких углах)
+        //To do: Если он шел по пути и по нему попали он развернулся и ответил противнику в игре референсе но у нас он пытается повернуться но не может\
+        //To do: Чисто теоритически можно сделать метод поворота к цели и сделать флаги при которых FixedUpdate() не будет перетирать поворот
+        //To do: Тоесть он поворачивается если цели нет он обратно идет по пути и следует приоритету FixedUpdate
+        //To do: Когда добавлю метод для поворота с запоминанием вектора можно его будет использовать для фикса поворота на паузе
         if (isPathSet && pathPoints.Count > 0 && currentPointIndex < pathPoints.Count)
         {
-            Vector2 currentTarget = pathPoints[currentPointIndex];
-            Vector2 direction = (currentTarget - rb2D.position).normalized;
-            rb2D.linearVelocity = direction * walkingSpeed;
-
-            Vector2 directionToTarget = currentTarget - rb2D.position;
-            if (isLocalRotating == false && directionToTarget != Vector2.zero)
+            Vector2 currentPoint = pathPoints[currentPointIndex];
+            Vector2 directionToPoint = (currentPoint - rb2D.position).normalized;
+            rb2D.linearVelocity = directionToPoint * walkingSpeed;
+            
+            if (isLocalRotating == false && directionToPoint != Vector2.zero && visionSystem.target == null)
             {
-                float angle = Mathf.Atan2(directionToTarget.y, directionToTarget.x) * Mathf.Rad2Deg;
-                transform.rotation = Quaternion.Euler(0, 0, angle + 90f);
+                float angleToPoint = Mathf.Atan2(directionToPoint.y, directionToPoint.x) * Mathf.Rad2Deg;
+
+                /* To do:
+                Расчитать оптимальное максимальное значение скорость для плавного поворта,
+                а позже добавить отдельную переменную которая будет скейлить эту скорость тем самым каждый боец будет уникален по статам.
+                А позже будет прокачка стат через частую игру с этим бойцом.
+                */
+                
+                Quaternion pointRotation = Quaternion.Euler(0, 0, angleToPoint + 90f);
+                transform.rotation = Quaternion.RotateTowards(transform.rotation, pointRotation, 360f * Time.fixedDeltaTime); // 360f * коэф реакции
             }
 
-            if (Vector2.Distance(rb2D.position, currentTarget) < 0.1f)
+            if (Vector2.Distance(rb2D.position, currentPoint) < 0.1f)
             {
                 currentPointIndex++;
                 if (currentPointIndex >= pathPoints.Count)
