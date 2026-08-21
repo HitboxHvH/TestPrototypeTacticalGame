@@ -20,9 +20,9 @@ public class ScreenModeSettings : MonoBehaviour
     {
         List<string> options = new List<string>
         {
-            "Режим экрана\nFullscreen", 
-            "Режим экрана\nBorderless", 
-            "Режим экрана\nWindowed"  
+            "Fullscreen", 
+            "Borderless", 
+            "Windowed"  
         };
 
         // Очистка старых опций & Добавление новых опций

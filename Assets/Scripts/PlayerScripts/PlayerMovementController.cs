@@ -359,8 +359,7 @@ public class PlayerMovementController : MonoBehaviour
             Vector2 directionToPoint = (currentPoint - rb2D.position).normalized;
             rb2D.linearVelocity = directionToPoint * walkingSpeed;
             
-            //if (isLocalRotating == false && directionToPoint != Vector2.zero) //Old stable code
-            if (isLocalRotating == false && directionToPoint != Vector2.zero && visionSystem.target == null) //Test new unstable code
+            if (isLocalRotating == false && directionToPoint != Vector2.zero && visionSystem.target == null)
             {
                 float angleToPoint = Mathf.Atan2(directionToPoint.y, directionToPoint.x) * Mathf.Rad2Deg;
 
@@ -370,10 +369,8 @@ public class PlayerMovementController : MonoBehaviour
                 А позже будет прокачка стат через частую игру с этим бойцом.
                 */
                 
-                //Test new unstable code
                 Quaternion pointRotation = Quaternion.Euler(0, 0, angleToPoint + 90f);
-                transform.rotation = Quaternion.RotateTowards(transform.rotation, pointRotation, 360f * Time.fixedDeltaTime);
-                //transform.rotation = Quaternion.Euler(0, 0, angleToPoint + 90f); //Old stable code
+                transform.rotation = Quaternion.RotateTowards(transform.rotation, pointRotation, 360f * Time.fixedDeltaTime); // 360f * коэф реакции
             }
 
             if (Vector2.Distance(rb2D.position, currentPoint) < 0.1f)
