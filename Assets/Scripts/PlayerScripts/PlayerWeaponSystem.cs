@@ -47,12 +47,11 @@ public class PlayerWeaponSystem : MonoBehaviour
     public int currentAmmo => ammoInMagazine;
     
 
-    //Test new unstable code
+    //Test new unstable code. To do: Переработать анимацию сделать ее дочеркой обьекта а не UX компонентом
     [Header("Настройки отображения")]
     [Tooltip("Обьект где играет анимация")]
     [SerializeField] private GameObject animationObject; //To do: В текущей архитектуре системы не возможно сделать адекватный авторезолв в старт. Проблема решается переносом в UXManager.
-    [Tooltip("Аниматор")]
-    [SerializeField] private Animator animator; //To do: В текущей архитектуре системы не возможно сделать адекватный авторезолв в старт. Проблема решается переносом в UXManager.
+    private Animator animator; //To do: В текущей архитектуре системы не возможно сделать адекватный авторезолв в старт. Проблема решается переносом в UXManager.
     [Tooltip("Анимация полной перезарядки")]
     [SerializeField] private AnimationClip fullReloadClip;
     [Tooltip("Анимация тактической перезарядки")]
@@ -91,11 +90,12 @@ public class PlayerWeaponSystem : MonoBehaviour
         playerVisionSystem = GetComponent<PlayerVisionSystem>(); if (playerVisionSystem == null) Debug.LogError($"PlayerWeaponSystem: Обьект {name} компонент 'PlayerVisionSystem' не найден!");
         shotLayer = LayerMask.GetMask("Player", "Enemy", "Wall");
         ammoInMagazine = magazineSize + 1;
+        animator = animationObject.GetComponent<Animator>(); if (animator == null) Debug.LogError($"PlayerWeaponSystem: Обьект {name} компонент 'Animator' не нейден");
         //To do: Пока префабов сброшенных магазинов и пуль нету чуть позже добавлю
-        if (bulletPrefab == null) Debug.LogError($"PlayerWeaponSystem: Обьект {name} префаб bulletPrefab не найден!");
-        if (flashShotPrefab == null) Debug.LogWarning($"PlayerWeaponSystem: Обьект {name} префаб flashShotPrefab не найден!");
-        if (dropSpentCasingPrefab == null) Debug.LogWarning($"PlayerWeaponSystem: Обьект {name} префаб dropSpentCasingPrefab не найден!");
-        if (dropMagazinePrefab == null) Debug.LogWarning($"PlayerWeaponSystem: Обьект {name} префаб dropMagazinePrefab не найден!");
+        if (bulletPrefab == null) Debug.LogError($"PlayerWeaponSystem: Обьект {name} префаб 'bulletPrefab' не найден!");
+        if (flashShotPrefab == null) Debug.LogWarning($"PlayerWeaponSystem: Обьект {name} префаб 'flashShotPrefab' не найден!");
+        if (dropSpentCasingPrefab == null) Debug.LogWarning($"PlayerWeaponSystem: Обьект {name} префаб 'dropSpentCasingPrefab' не найден!");
+        if (dropMagazinePrefab == null) Debug.LogWarning($"PlayerWeaponSystem: Обьект {name} префаб 'dropMagazinePrefab' не найден!");
         audioSource = GetComponent<AudioSource>(); if (audioSource == null) Debug.LogError($"PlayerWeaponSystem: Обьект {name} компонент 'AudioSource' не найден!");
     }
 

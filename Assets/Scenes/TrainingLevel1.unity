@@ -17135,7 +17135,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -0.000061035156, y: -0.5}
+  m_AnchoredPosition: {x: 0, y: -0.5}
   m_SizeDelta: {x: 0, y: -1}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1216064558
@@ -17642,7 +17642,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.023875, y: 0.037707135}
   m_AnchorMax: {x: 0.20487507, y: 0.12751251}
-  m_AnchoredPosition: {x: -6.5, y: 3.500061}
+  m_AnchoredPosition: {x: -6.5, y: 3.5}
   m_SizeDelta: {x: -29, y: -17}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1287558100
@@ -21741,7 +21741,7 @@ PrefabInstance:
     - target: {fileID: 1336297773218847944, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
       propertyPath: animator
       value: 
-      objectReference: {fileID: 257498315}
+      objectReference: {fileID: 0}
     - target: {fileID: 1336297773218847944, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
       propertyPath: animationObject
       value: 

@@ -178,7 +178,7 @@ public class PlayerMovementController : MonoBehaviour
             if (isGlobalDragging == true)
             {
                 isGlobalDragging = false;
-                isPathSet = true;
+                isPathSet = pathPoints.Count > 0;
                 Debug.Log($"PlayerMovementController: Боец {name} идёт по пути из {pathPoints.Count} точек.");
             }
             else
@@ -218,9 +218,9 @@ public class PlayerMovementController : MonoBehaviour
                 bodyLineRenderer.SetPosition(0, transform.position);
                 bodyLineRenderer.SetPosition(1, mousePosition);
 
-                //To do: Это не совсем правильно, поворот должен быть в FixedUpdate
+                //To do: Это не совсем правильно, поворот должен быть в FixedUpdate. To do: Поворот должен быть плавным а не резким
                 Vector2 direction = mousePosition - (Vector2)transform.position;
-                if (direction != Vector2.zero)
+                if (direction != Vector2.zero && visionSystem.target == null)
                 {
                     float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
                     transform.rotation = Quaternion.Euler(0, 0, angle + 90f);

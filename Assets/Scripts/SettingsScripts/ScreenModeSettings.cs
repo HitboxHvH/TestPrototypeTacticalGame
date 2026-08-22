@@ -36,6 +36,16 @@ public class ScreenModeSettings : MonoBehaviour
         screenModeDropdown.onValueChanged.AddListener(OnScreenModeChanged);
         leftArrowButton.onClick.AddListener(PreviousMode);
         rightArrowButton.onClick.AddListener(NextMode);
+
+
+        if (PlayerPrefs.HasKey("ResModeIndex"))
+        {
+            int savedIndex = PlayerPrefs.GetInt("ResModeIndex");
+            if (savedIndex < screenModeDropdown.options.Count)
+            {
+                screenModeDropdown.value = savedIndex;
+            }
+        }
     }
 
 
@@ -118,5 +128,11 @@ public class ScreenModeSettings : MonoBehaviour
         
         // Установка нового значения 
         screenModeDropdown.value = newValue;
+    }
+
+    public void SetScreenMode()
+    {
+        int index = screenModeDropdown.value;
+        PlayerPrefs.SetInt("ResModeIndex", index);
     }
 }
