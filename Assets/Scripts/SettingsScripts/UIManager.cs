@@ -116,7 +116,14 @@ public class UIManager : MonoBehaviour
 
     public void OpenVictoryMenu()
     {
-        if (isUiOpen == true) return;
+        if (isUiOpen == true)
+        {
+            // Страховка от гонки кадров (issue #107): если пауз-меню уже открыто
+            // в момент конца миссии — принудительно закрываем вместо софт-лока.
+            // Основной фикс — execution order (MissionManager = -100), это запасной путь.
+            Debug.LogWarning($"UIManager: OpenVictoryMenu вызван при isUiOpen == true — принудительно закрываю пауз-меню.");
+            menuPanel.SetActive(false);
+        }
 
         isUiOpen = true;
         endMissionMenu.SetActive(true);
@@ -130,7 +137,12 @@ public class UIManager : MonoBehaviour
 
     public void OpenDefeatMenu()
     {
-        if (isUiOpen == true) return;
+        if (isUiOpen == true)
+        {
+            // Страховка от гонки кадров (issue #107): см. комментарий в OpenVictoryMenu.
+            Debug.LogWarning($"UIManager: OpenDefeatMenu вызван при isUiOpen == true — принудительно закрываю пауз-меню.");
+            menuPanel.SetActive(false);
+        }
 
         isUiOpen = true;
         endMissionMenu.SetActive(true);
