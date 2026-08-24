@@ -84,7 +84,7 @@ SpriteRenderer:
   m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: ba99ab161441b0242b34f57f449fae08, type: 3}
-  m_Color: {r: 1, g: 0, b: 0, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -356,6 +356,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 12bc75d5a1fcc944799bdf5608af5f91, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyController
+  runningSpeed: 1.5
+  walkingSpeed: 1
+  startState: 0
+  waypointDistance: 0.2
+  patrolPoints: []
+  coverPoints: []
+  preferredRange: 1
+  rangeTolerance: 1
+  scanAngle: 45
+  scanSpeed: 1
 --- !u!114 &3122962421797414164
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -368,13 +378,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 48eb2984d4897c14298788b9617825cc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyVisionSystem
-  fieldOfView: 120
-  detectionRadius: 10
-  distanceRotateFire: 1
-  wallLayer:
-    serializedVersion: 2
-    m_Bits: 8
-  nearestTarget: {fileID: 0}
+  fieldOfView: 90
+  fovRadius: 10
+  perceptionRadius: 0.5
+  searchInterval: 0.2
+  currentTarget: {fileID: 0}
 --- !u!114 &7601331217590161568
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -460,7 +468,7 @@ Rigidbody2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4459480909196423263}
-  m_BodyType: 1
+  m_BodyType: 0
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
@@ -477,8 +485,8 @@ Rigidbody2D:
     m_Bits: 0
   m_Interpolate: 0
   m_SleepingMode: 1
-  m_CollisionDetection: 0
-  m_Constraints: 0
+  m_CollisionDetection: 1
+  m_Constraints: 4
 --- !u!82 &1135526191764307825
 AudioSource:
   m_ObjectHideFlags: 0

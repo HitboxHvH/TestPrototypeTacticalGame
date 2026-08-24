@@ -153,9 +153,9 @@ GameObject:
   - component: {fileID: 4154239323195613741}
   - component: {fileID: 1821713987833507938}
   - component: {fileID: 6382132604192041791}
-  m_Layer: 6
+  m_Layer: 10
   m_Name: Armor
-  m_TagString: Untagged
+  m_TagString: PlayerArmor
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -356,7 +356,7 @@ GameObject:
   - component: {fileID: 3653442105525254125}
   - component: {fileID: 2623331730468193448}
   - component: {fileID: 9051301234339518469}
-  m_Layer: 6
+  m_Layer: 10
   m_Name: FrontArmor
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -615,12 +615,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 427f5fab46d75134dac53ba334b30561, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TestPlayerController
-  moveSpeed: 1
+  runningSpeed: 1.5
+  walkingSpeed: 1
   minDragDistance: 0.1
   minWallDistance: 0.125
   minPointDistance: 0.05
+  maxPathPoints: 500
   uxPanel: {fileID: 0}
-  walkAudio: {fileID: 8300000, guid: 0739351ae01f2fb4a8a24341475a111a, type: 3}
+  runningSound: {fileID: 0}
+  walkingSound: {fileID: 8300000, guid: 0739351ae01f2fb4a8a24341475a111a, type: 3}
 --- !u!114 &5741120951910037607
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -634,12 +637,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerVisionSystem
   fieldOfView: 90
-  detectionRadius: 10
-  distanceRotateFire: 1
-  wallLayer:
-    serializedVersion: 2
-    m_Bits: 8
-  nearestTarget: {fileID: 0}
+  fovRadius: 10
+  perceptionRadius: 0.5
+  searchInterval: 0.2
+  currentTarget: {fileID: 0}
 --- !u!114 &4621618507081353129
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -675,7 +676,6 @@ MonoBehaviour:
   fullReloadTime: 3
   tacticalReloadTime: 2.2
   animationObject: {fileID: 0}
-  animator: {fileID: 0}
   fullReloadClip: {fileID: 7400000, guid: 93e1af67c00109c49b3d100ba55a8efe, type: 2}
   tacticalReloadClip: {fileID: 7400000, guid: 7146e946d8513a748a8ed33ae3cba7fa, type: 2}
   bulletPrefab: {fileID: 5368483843708479877, guid: e1ee15246cbd0b6429889b161511836d, type: 3}
@@ -726,7 +726,7 @@ Rigidbody2D:
     m_Bits: 0
   m_Interpolate: 0
   m_SleepingMode: 1
-  m_CollisionDetection: 0
+  m_CollisionDetection: 1
   m_Constraints: 4
 --- !u!61 &6463339785440071985
 BoxCollider2D:
@@ -1013,7 +1013,7 @@ GameObject:
   - component: {fileID: 8655192660138116752}
   - component: {fileID: 7155748530541109796}
   - component: {fileID: 2575492175447757789}
-  m_Layer: 6
+  m_Layer: 10
   m_Name: BackArmor
   m_TagString: Player
   m_Icon: {fileID: 0}

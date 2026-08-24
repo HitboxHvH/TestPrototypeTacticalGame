@@ -19622,28 +19622,8 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7393007873678453564, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
-      propertyPath: m_Enabled
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7393007873678453564, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
-      propertyPath: moveSpeed
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7393007873678453564, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
-      propertyPath: startState
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7393007873678453564, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
-      propertyPath: preferredRange
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7393007873678453564, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
       propertyPath: coverPoints.Array.size
       value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 7393007873678453564, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
-      propertyPath: patrolPoints.Array.size
-      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7393007873678453564, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
       propertyPath: 'coverPoints.Array.data[0]'
@@ -19657,28 +19637,12 @@ PrefabInstance:
       propertyPath: 'coverPoints.Array.data[2]'
       value: 
       objectReference: {fileID: 540303749}
-    - target: {fileID: 7393007873678453564, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
-      propertyPath: 'patrolPoints.Array.data[0]'
-      value: 
-      objectReference: {fileID: 1225664422}
-    - target: {fileID: 7393007873678453564, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
-      propertyPath: 'patrolPoints.Array.data[1]'
-      value: 
-      objectReference: {fileID: 1314048470}
-    - target: {fileID: 7393007873678453564, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
-      propertyPath: 'patrolPoints.Array.data[2]'
-      value: 
-      objectReference: {fileID: 1296435969}
     - target: {fileID: 9054487145852461869, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
       propertyPath: m_Color.b
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9054487145852461869, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
       propertyPath: m_Color.g
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 9054487145852461869, guid: a34b6671b0c08f842bb690e5360ce98b, type: 3}
-      propertyPath: m_Color.r
       value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -21739,10 +21703,6 @@ PrefabInstance:
       value: PlayerArmor
       objectReference: {fileID: 0}
     - target: {fileID: 1336297773218847944, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
-      propertyPath: animator
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 1336297773218847944, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
       propertyPath: animationObject
       value: 
       objectReference: {fileID: 257498314}
@@ -21758,14 +21718,6 @@ PrefabInstance:
       propertyPath: walkingSound
       value: 
       objectReference: {fileID: 8300000, guid: 0739351ae01f2fb4a8a24341475a111a, type: 3}
-    - target: {fileID: 3034788345095428302, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
-      propertyPath: walkingSpeed
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3034788345095428302, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
-      propertyPath: minPointDistance
-      value: 0.05
-      objectReference: {fileID: 0}
     - target: {fileID: 5144973387855435943, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
       propertyPath: m_Layer
       value: 10
