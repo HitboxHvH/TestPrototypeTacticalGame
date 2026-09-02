@@ -132,12 +132,12 @@ public class PlayerGrenadePlanning : MonoBehaviour
             isLocalGrenagePlanning = false;
             isGlobalGrenadePlanning = false;
             armorLineRenderer.positionCount = 0;
-
-
+            
             Vector2 spawnPos = (Vector2)transform.position + ((throwTarget - (Vector2)transform.position).normalized * 0.1f);
             GameObject grenade = Instantiate(grenadePrefab, spawnPos, Quaternion.identity);    
             audioSource.PlayOneShot(pinPullAudio); //To do: Надо сделать спавн гранаты позже звука + звук играет во время паузы
-            grenade.GetComponent<PlayerGrenadeSystem>().GrenadeInitialization(throwTarget, GetComponent<Collider2D>());
+            //grenade.GetComponent<PlayerGrenadeSystem>().GrenadeInitialization(throwTarget, GetComponent<Collider2D>());
+            grenade.GetComponent<PlayerGrenadeSystem>().GrenadeInitialization(throwTarget); //Test new code
             Debug.Log($"PlayerGrenadePlanning: Боец {name} бросил гранату в {throwTarget}. Текущее кол-во гранат {currentGrenades}/{maxGrenades}.");
         }
     }

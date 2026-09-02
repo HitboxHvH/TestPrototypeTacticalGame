@@ -87,11 +87,10 @@ public class PlayerMovementController : MonoBehaviour
 
     void Start()
     {       
-        //To do: Потом когда систему гранат вынесу отдельно надо сделать будет изменение пути из любой точки +когда добавляешь гранату на N точке чтобы боец подходя к ней останавливался и кидал гранату а потом как кинул продолжал путь
-        if (isGlobalDragging == true) isGlobalDragging = false;
-        if (isGlobalRotating == true) isGlobalRotating = false;
         rb2D = GetComponent<Rigidbody2D>(); if (rb2D == null) Debug.LogError($"PlayerMovementController: Обьект {name} компонент Rigidbody2D не найден!");
         cam = Camera.main; if (cam == null) Debug.LogError($"PlayerMovementController: Обьект {name} компонент Camera не найден!");
+        if (isGlobalDragging == true) isGlobalDragging = false;
+        if (isGlobalRotating == true) isGlobalRotating = false;
         selectableMask = LayerMask.GetMask("Player");
         pathBlockLayer = LayerMask.GetMask("Wall", "Obstacle");
         uxManager = uxPanel.GetComponent<UXManager>(); if (uxManager == null) Debug.LogError($"PlayerMovementController: Обьект {name} компонент UXManager не найден!");
@@ -114,7 +113,7 @@ public class PlayerMovementController : MonoBehaviour
         if (PlayerGrenadePlanning.grenadePlanning == false) mousePosition = cam.ScreenToWorldPoint(Mouse.current.position.ReadValue());
         if (UXManager.uxOpen == false && UIManager.uiOpen == false) playerHit = Physics2D.Raycast(mousePosition, Vector2.zero, Mathf.Infinity, selectableMask);
         else if (playerHit != default && UXManager.uxOpen == true || playerHit != default && UIManager.uiOpen == true) playerHit = default;
-    
+        
         HandleLeftClick();
         HandleRightClick();
         UpdateUXIndicators();
@@ -353,7 +352,7 @@ public class PlayerMovementController : MonoBehaviour
         //To do: Чисто теоритически можно сделать метод поворота к цели и сделать флаги при которых FixedUpdate() не будет перетирать поворот
         //To do: Тоесть он поворачивается если цели нет он обратно идет по пути и следует приоритету FixedUpdate
         //To do: Когда добавлю метод для поворота с запоминанием вектора можно его будет использовать для фикса поворота на паузе
-        if (isPathSet && pathPoints.Count > 0 && currentPointIndex < pathPoints.Count)
+        if (isPathSet && pathPoints.Count > 0 && currentPointIndex < pathPoints.Count) //To do: Можно ранний выход сделать чтобы было меньше вложенности
         {
             Vector2 currentPoint = pathPoints[currentPointIndex];
             Vector2 directionToPoint = (currentPoint - rb2D.position).normalized;

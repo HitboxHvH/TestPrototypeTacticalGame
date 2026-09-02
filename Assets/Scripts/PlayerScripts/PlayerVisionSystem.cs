@@ -137,7 +137,7 @@ public class PlayerVisionSystem : MonoBehaviour
 
         for (int i = 0; i < hitCountFovBuffer; i++)
         {
-            Collider2D hitCollider = fovBuffer[i];
+            Collider2D hitCollider = fovBuffer[i]; //To do: Можно ренеймнуть на hitTargetCollider
             Vector2 directionToTarget = (hitCollider.transform.position - transform.position).normalized;
             float angleToTarget = Vector2.Angle(-transform.up, directionToTarget);
             

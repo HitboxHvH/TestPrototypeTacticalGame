@@ -108,9 +108,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GrenadeSystem
   flyingSpeed: 5
-  explosionDelay: 3
+  smallExplosionRadius: 0.5
+  maxSmallRadiusDamage: 100
+  minSmallRadiusDamage: 75
+  mediumExplosionRadius: 1
+  maxMediumRadiusDamage: 75
+  minMediumRadiusDamage: 35
+  largeExplosionRadius: 1.5
+  maxLargeRadiusDamage: 35
+  minLargeRadiusDamage: 15
   explosionEffectPrefab: {fileID: 1237349823748804550, guid: e11c1e56ad0d3184ba97dc36ffaf17de, type: 3}
-  explosionAudio: {fileID: 8300000, guid: 6486a22510cd1a249b823361cf007481, type: 3}
+  explosionSound: {fileID: 8300000, guid: 6486a22510cd1a249b823361cf007481, type: 3}
 --- !u!50 &7920053161721836532
 Rigidbody2D:
   serializedVersion: 5

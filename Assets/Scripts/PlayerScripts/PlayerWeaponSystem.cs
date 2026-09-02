@@ -92,11 +92,11 @@ public class PlayerWeaponSystem : MonoBehaviour
         ammoInMagazine = magazineSize + 1;
         animator = animationObject.GetComponent<Animator>(); if (animator == null) Debug.LogError($"PlayerWeaponSystem: Обьект {name} компонент 'Animator' не нейден");
         //To do: Пока префабов сброшенных магазинов и пуль нету чуть позже добавлю
-        if (bulletPrefab == null) Debug.LogError($"PlayerWeaponSystem: Обьект {name} префаб 'bulletPrefab' не найден!");
-        if (flashShotPrefab == null) Debug.LogWarning($"PlayerWeaponSystem: Обьект {name} префаб 'flashShotPrefab' не найден!");
-        if (dropSpentCasingPrefab == null) Debug.LogWarning($"PlayerWeaponSystem: Обьект {name} префаб 'dropSpentCasingPrefab' не найден!");
-        if (dropMagazinePrefab == null) Debug.LogWarning($"PlayerWeaponSystem: Обьект {name} префаб 'dropMagazinePrefab' не найден!");
-        audioSource = GetComponent<AudioSource>(); if (audioSource == null) Debug.LogError($"PlayerWeaponSystem: Обьект {name} компонент 'AudioSource' не найден!");
+        if (bulletPrefab == null) Debug.LogError($"PlayerWeaponSystem: Обьект {name} префаб 'bulletPrefab' префаб не назначен в inspector!");
+        if (flashShotPrefab == null) Debug.LogWarning($"PlayerWeaponSystem: Обьект {name} префаб 'flashShotPrefab' префаб не назначен в inspector!");
+        if (dropSpentCasingPrefab == null) Debug.LogWarning($"PlayerWeaponSystem: Обьект {name} префаб 'dropSpentCasingPrefab' префаб не назначен в inspector!");
+        if (dropMagazinePrefab == null) Debug.LogWarning($"PlayerWeaponSystem: Обьект {name} префаб 'dropMagazinePrefab' префаб не назначен в inspector!");
+        audioSource = GetComponent<AudioSource>(); if (audioSource == null) Debug.LogError($"PlayerWeaponSystem: Обьект {name} компонент 'AudioSource' префаб не назначен в inspector!");
     }
 
 
