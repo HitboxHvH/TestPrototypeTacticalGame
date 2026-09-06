@@ -210,12 +210,13 @@ MonoBehaviour:
     m_DynamicPanelBehavior: 0
   m_SceneHierarchy:
     m_TreeViewState:
-      scrollPos: {x: 0, y: 34.200012}
-      m_SelectedIDs: []
+      scrollPos: {x: 0, y: 0}
+      m_SelectedIDs:
+      - m_Data: 51818
       m_LastClickedID:
         m_Data: 0
       m_ExpandedIDs:
-      - m_Data: -1394
+      - m_Data: -1368
       m_RenameOverlay:
         m_UserAcceptedRename: 0
         m_Name: 
@@ -260,8 +261,8 @@ MonoBehaviour:
     y: 0
     width: 784
     height: 444.8
-  m_MinSize: {x: 202, y: 226}
-  m_MaxSize: {x: 4002, y: 4026}
+  m_MinSize: {x: 200, y: 200}
+  m_MaxSize: {x: 4000, y: 4000}
   m_ActualView: {fileID: 8}
   m_Panes:
   - {fileID: 8}
@@ -906,9 +907,9 @@ MonoBehaviour:
   m_AudioPlay: 0
   m_DebugDrawModesUseInteractiveLightBakingData: 0
   m_Position:
-    m_Target: {x: -0.14821103, y: 0.2956947, z: -1.2285869}
+    m_Target: {x: -2.297442, y: -0.32103992, z: -1.2382083}
     speed: 2
-    m_Value: {x: -0.14821103, y: 0.2956947, z: -1.2285869}
+    m_Value: {x: -2.297442, y: -0.32103992, z: -1.2382083}
   m_RenderMode: 0
   m_CameraMode:
     drawMode: 0
@@ -958,9 +959,9 @@ MonoBehaviour:
     speed: 2
     m_Value: {x: 0, y: 0, z: 0, w: 1}
   m_Size:
-    m_Target: 3.1831977
+    m_Target: 4.1453514
     speed: 2
-    m_Value: 3.1831977
+    m_Value: 4.1453514
   m_Ortho:
     m_Target: 1
     speed: 2
@@ -1145,7 +1146,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 1
   m_Script: {fileID: 12006, guid: 0000000000000000e000000000000000, type: 0}
-  m_Name: ConsoleWindow
+  m_Name: ProjectBrowser
   m_EditorClassIdentifier: 
   m_Children: []
   m_Position:
@@ -1154,17 +1155,17 @@ MonoBehaviour:
     y: 444.8
     width: 1034.4
     height: 280
-  m_MinSize: {x: 101, y: 126}
-  m_MaxSize: {x: 4001, y: 4026}
-  m_ActualView: {fileID: 13}
+  m_MinSize: {x: 231, y: 276}
+  m_MaxSize: {x: 10001, y: 10026}
+  m_ActualView: {fileID: 12}
   m_Panes:
   - {fileID: 12}
   - {fileID: 13}
   - {fileID: 14}
   - {fileID: 15}
   - {fileID: 16}
-  m_Selected: 1
-  m_LastSelected: 0
+  m_Selected: 0
+  m_LastSelected: 1
 --- !u!114 &12
 MonoBehaviour:
   m_ObjectHideFlags: 52
@@ -1214,7 +1215,7 @@ MonoBehaviour:
     m_SkipHidden: 0
     m_SearchArea: 0
     m_Folders:
-    - Assets/Audio
+    - Assets/Prefabs
     m_Globs: []
     m_ProductIds: 
     m_AnyWithAssetOrigin: 0
@@ -1224,7 +1225,7 @@ MonoBehaviour:
   m_ViewMode: 1
   m_StartGridSize: 67
   m_LastFolders:
-  - Assets/Audio
+  - Assets/Prefabs
   m_LastFoldersGridSize: 67
   m_LastProjectPath: C:\Users\ViCTUS\Desktop\LocalSave\TestPrototypeTacticalGame
   m_LockTracker:
@@ -1233,12 +1234,12 @@ MonoBehaviour:
   m_FolderTreeState:
     scrollPos: {x: 0, y: 74}
     m_SelectedIDs:
-    - m_Data: 52932
+    - m_Data: 52912
     m_LastClickedID:
-      m_Data: 52932
+      m_Data: 52912
     m_ExpandedIDs:
     - m_Data: 0
-    - m_Data: 52364
+    - m_Data: 52340
     - m_Data: 1000000000
     m_RenameOverlay:
       m_UserAcceptedRename: 0
@@ -1272,7 +1273,7 @@ MonoBehaviour:
       m_Data: 0
     m_ExpandedIDs:
     - m_Data: 0
-    - m_Data: 52364
+    - m_Data: 52340
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -1299,8 +1300,9 @@ MonoBehaviour:
       m_Icon: {fileID: 0}
       m_ResourceFile: 
   m_ListAreaState:
-    m_SelectedInstanceIDs: []
-    m_LastClickedInstanceID: 0
+    m_SelectedInstanceIDs:
+    - m_Data: 51818
+    m_LastClickedInstanceID: 51818
     m_HadKeyboardFocusLastEvent: 1
     m_ExpandedInstanceIDs:
     - m_Data: 54008
@@ -1703,7 +1705,7 @@ MonoBehaviour:
   - {fileID: 23}
   - {fileID: 2}
   m_Selected: 5
-  m_LastSelected: 0
+  m_LastSelected: 4
 --- !u!114 &19
 MonoBehaviour:
   m_ObjectHideFlags: 52
@@ -1748,7 +1750,7 @@ MonoBehaviour:
     m_CachedPref: -455.2
     m_ControlHash: -371814159
     m_PrefName: Preview_InspectorPreview
-  m_LastInspectedObjectInstanceID: -1
+  m_LastInspectedObjectInstanceID: 51818
   m_LastVerticalScrollValue: 0
   m_GlobalObjectId: 
   m_InspectorMode: 0
@@ -1776,10 +1778,10 @@ MonoBehaviour:
     m_TextWithWhitespace: "Animator\u200B"
   m_Pos:
     serializedVersion: 2
-    x: 1043.2001
+    x: 1034.4
     y: 79.200005
-    width: 491.80005
-    height: 642.8
+    width: 500.59998
+    height: 641.2
   m_SerializedDataModeController:
     m_DataMode: 0
     m_PreferredDataMode: 0
@@ -1954,7 +1956,7 @@ MonoBehaviour:
     m_DynamicPanelBehavior: 0
   m_LockTracker:
     m_IsLocked: 0
-  m_LastSelectedObjectID: 0
+  m_LastSelectedObjectID: 51818
 --- !u!114 &22
 MonoBehaviour:
   m_ObjectHideFlags: 52
@@ -2056,10 +2058,10 @@ MonoBehaviour:
     m_TextWithWhitespace: "Package Manager\u200B"
   m_Pos:
     serializedVersion: 2
-    x: 1043.2001
+    x: 1034.4
     y: 79.200005
-    width: 491.80005
-    height: 642.8
+    width: 500.59998
+    height: 641.2
   m_SerializedDataModeController:
     m_DataMode: 0
     m_PreferredDataMode: 0
@@ -2197,6 +2199,6 @@ MonoBehaviour:
   m_MipLevel: 0
   m_Zoom: -0.016874997
   m_ScrollPosition: {x: -2.1600037, y: 0}
-  m_SelectedObject: {fileID: 0}
+  m_SelectedObject: {fileID: 4359804760745582139, guid: add0feaccbdaabb4fb55ece489f6eb3d, type: 3}
   m_SelectedSpriteRectGUID: 00000000000000000000000000000000
   m_LastUsedModuleTypeName: UnityEditor.U2D.Sprites.SpriteFrameModule

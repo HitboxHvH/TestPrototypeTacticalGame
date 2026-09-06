@@ -64,17 +64,6 @@ public class PlayerGrenadeSystem : MonoBehaviour
         audioSource = GetComponent<AudioSource>(); if (audioSource == null) Debug.LogError($"PlayerGrenadeSystem: Обьект {name} комопнент 'AudioSource' не найден!");
     }
 
-    void Update()
-    {
-        //To do: Теоретически можно обрабатывать в FixedUpdate()
-        if (Vector2.Distance(transform.position, grenadeTargetPosition) < 0.2f) //To do: Rewrite code. Можно будет еще взрывать когда скорость падает до низкого уровня
-        {
-            GrenadeExplode();
-            rb2D.linearVelocity = Vector2.zero;
-            isFlying = false;
-        }
-    }
-
 
     public void GrenadeInitialization(Vector2 grenadeTarget)
     {
@@ -129,14 +118,31 @@ public class PlayerGrenadeSystem : MonoBehaviour
         audioSource.PlayOneShot(explosionSound);
         Destroy(gameObject, explosionSound != null ? explosionSound.length : 0f);
     }
-    
+
+
+    void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (isFlying == false) return;
+
+        if (collision.gameObject.layer == LayerMask.NameToLayer("Wall"))
+        {
+            isFlying = false;
+            GrenadeExplode();
+            rb2D.linearVelocity = Vector2.zero;
+        } 
+    }
 
     void FixedUpdate()
     {
         if (isFlying == false) return;
-
         rb2D.linearVelocity = directionToGrenadeTarget * flyingSpeed;
-        //To do: Теоретически можно остановку гранаты осуществлять здесь же а позже и вызов
+
+        if (Vector2.Distance(transform.position, grenadeTargetPosition) < 0.2f)
+        {   
+            isFlying = false;
+            GrenadeExplode();
+            rb2D.linearVelocity = Vector2.zero;
+        }
     }
 
     void OnDrawGizmos()

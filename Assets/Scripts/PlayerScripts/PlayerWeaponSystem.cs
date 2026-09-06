@@ -156,12 +156,8 @@ public class PlayerWeaponSystem : MonoBehaviour
         try
         {
             if (bulletPrefab == null)
-            {   
-                /*To do: 
-                Есть идея потом когда будет 1 единый родитель скрипт системы оружия сделать 
-                так чтобы логи ссылались на названия скрипта в котором они воспроизводятся
-                */
-                Debug.LogWarning($"PlayerWeaponSystem: Боец {name} префаб bulletPrefab не назначен. Выстрел отменен без потери боезапаса");
+            {
+                Debug.LogWarning($"PlayerWeaponSystem: Боец {name} префаб 'bulletPrefab' не назначен. Выстрел отменен без потери боезапаса");
                 yield break;
             }
 
@@ -208,13 +204,13 @@ public class PlayerWeaponSystem : MonoBehaviour
             Debug.Log($"PlayerWeaponSystem: Боец {name} не может перезарядиться во время паузы, его действие закешировано.");
             yield break;
         }
-        else
+        else //To do: По мойму здесь вообще блок else не нужен так как мы выходим yield break выше. (теория проверена и верна остается лишь исправить)
         {   
             //To do: есть подозрения что анимации перезарядки не те воспроизводятся когда начинается перезярядка
             //To do: Чуть позже пофиксить баг с воспроизведением звука перезарядки во время паузы. Возможно Pause() + UnPause() могут потенциально помочь
-            isReloadBuffered = false;
+            isReloadBuffered = false; //To do: Сделать снятие флага буфера если он true а не просто по кд делать его false
             isReloading = true;
-            DropMagazine(); 
+            DropMagazine(); //To do: это косметика она должна быть позже
             string reloadType = "";
 
             if (ammoInMagazine > 0)
@@ -229,7 +225,6 @@ public class PlayerWeaponSystem : MonoBehaviour
                     animationObject.SetActive(true); 
                     animator.Rebind(); 
                     animator.Play("TacticalReloadAnimation");//To do: Осталось добавить только анимацию перезарядки перса
-                
                 }
                 
                 audioSource.PlayOneShot(tacticalReloadAudio);
