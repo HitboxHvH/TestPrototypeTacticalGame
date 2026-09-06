@@ -90,7 +90,8 @@ public class PlayerHealthSystem : MonoBehaviour
         playerVisionSystem.enabled = false;
         playerMovementController.enabled = false;
         GetComponent<SpriteRenderer>().sortingOrder = 1;
-        bodyLineRenderer.enabled = false; //To do Пока просто компонент отрубаем но в будующем надо будет именно очищать
+        GetComponent<PlayerGrenadePlanning>().ClearGrenadePlanning(); //Test new code
+        bodyLineRenderer.enabled = false; //To do Пока просто компонент отрубаем но в будующем надо будет именно очищать(Old stable code)
         audioSource.PlayOneShot(deathAudio);
         foreach (Transform child in transform) child.gameObject.SetActive(false);
         animator.SetBool("IsDead", true);

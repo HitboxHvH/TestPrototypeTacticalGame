@@ -106,7 +106,8 @@ public class UXManager : MonoBehaviour
         if (reloadButton != null) reloadButton.interactable = playerWeaponSystem.currentAmmo < playerWeaponSystem.maxAmmo + 1;
         if (grenadeButton != null) grenadeButton.interactable = playerGrenadePlanning.grenades > 0;
         //To do: Добавить кнопку лечения
-        if (clearButton != null) clearButton.interactable = playerMovementController.hasPath == true || playerMovementController.stopped == true; 
+        bool movementBool = playerMovementController.hasPath == true || playerMovementController.stopped == true; //Test new code
+        if (clearButton != null) clearButton.interactable = movementBool == true || playerGrenadePlanning.grInptready == true; //Test new code
     }
 
 
@@ -219,9 +220,10 @@ public class UXManager : MonoBehaviour
 
     //To do: Добавить метод лечения
 
-    public void ClearPathPoints()
+    public void ClearPathPoints() //Rename 
     {   
         playerMovementController.ClearPathPoints();
+        playerGrenadePlanning.ClearGrenadePlanning(); //Test new code
         CloseUX();
     } 
 }

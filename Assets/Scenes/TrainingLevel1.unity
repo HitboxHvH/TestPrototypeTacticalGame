@@ -12622,6 +12622,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -5.525
       objectReference: {fileID: 0}
+    - target: {fileID: 9002614883442470770, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
+      propertyPath: pinPullSound
+      value: 
+      objectReference: {fileID: 8300000, guid: b59b6ffafa411124386db57ceb4630c3, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -21942,6 +21946,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -5.525
       objectReference: {fileID: 0}
+    - target: {fileID: 9002614883442470770, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
+      propertyPath: sideOffset
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 9002614883442470770, guid: 4bd7b184e1c3b4f4988d1bc0584c1605, type: 3}
+      propertyPath: pinPullSound
+      value: 
+      objectReference: {fileID: 8300000, guid: b59b6ffafa411124386db57ceb4630c3, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

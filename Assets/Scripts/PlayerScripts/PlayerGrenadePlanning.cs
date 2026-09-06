@@ -21,15 +21,15 @@ public class PlayerGrenadePlanning : MonoBehaviour
 
     private Camera cam;
     private Vector2 mousePos;
+    private Vector2 spawnPos;
     private Vector2 throwTarget;
     private LayerMask wallLayer;
+    [SerializeField] private bool grenadeInputReady = false; //To do: Временный костыль позже убрать
+    public bool grInptready => grenadeInputReady; //To do: Ужастный вариант но на время хватит
+    private bool isLocalGrenadePlanning = false;
     private static bool isGlobalGrenadePlanning = false;
-    private bool isLocalGrenagePlanning = false; 
-    public static bool grenadePlanning => isGlobalGrenadePlanning;
     private bool isGrenadeBuffered = false;
-
-    private bool grenadeInputReady = false;//Test
-    Vector2 spawnPos; //Test 
+    public static bool grenadePlanning => isGlobalGrenadePlanning;
 
 
     [Header("Визуальное отображение:")]
@@ -64,7 +64,7 @@ public class PlayerGrenadePlanning : MonoBehaviour
         }
 
         //To do: Если не планируется другое поведение лучше сделать ранний выход 'return'
-        if (isLocalGrenagePlanning == true)
+        if (isLocalGrenadePlanning == true)
         {   
             mousePos = cam.ScreenToWorldPoint(Mouse.current.position.ReadValue());
             
@@ -77,28 +77,27 @@ public class PlayerGrenadePlanning : MonoBehaviour
             if (isGlobalGrenadePlanning == false)
             {
                 isGlobalGrenadePlanning = true;
-                armorLineRenderer.positionCount = 2;
             }
 
             if (isGlobalGrenadePlanning == true)
-            {   
-                //To do: Рефактор сделать нового кода
-                //Test new unstable code
+            {
                 Vector2 dirToMousePos = mousePos - (Vector2)transform.position;
                 RaycastHit2D hitToMousePos = Physics2D.Raycast(transform.position, dirToMousePos.normalized, dirToMousePos.magnitude, wallLayer);
 
+                //To do: Система работает +- как в игре рефенсе но все равно чего то не хватает
                 if (hitToMousePos.collider == null)
                 {   
-                    spawnPos = transform.position; //Test
-                    throwTarget = mousePos; //Test
+                    spawnPos = transform.position;
+                    throwTarget = mousePos;
                     armorLineRenderer.positionCount = 2;
                     armorLineRenderer.SetPosition(0, transform.position);
                     armorLineRenderer.SetPosition(1, mousePos);
                 }
                 else
-                {
+                {   
                     Vector2 rightDirection = new Vector2(dirToMousePos.y, -dirToMousePos.x).normalized;
                     RaycastHit2D hitRightPoint = Physics2D.Raycast(transform.position, rightDirection, rightDirection.magnitude, wallLayer);
+                    //RaycastHit2D hitRightPoint = Physics2D.Raycast(transform.position, rightDirection, sideOffset, wallLayer);
 
                     if (hitRightPoint.collider == null)
                     {
@@ -108,8 +107,8 @@ public class PlayerGrenadePlanning : MonoBehaviour
 
                         if (hitRightPointToMousePos.collider == null)
                         {   
-                            spawnPos = rightPoint; //Test
-                            throwTarget = mousePos; //Test
+                            spawnPos = rightPoint;
+                            throwTarget = mousePos;
                             armorLineRenderer.positionCount = 3;
                             armorLineRenderer.SetPosition(0, transform.position);
                             armorLineRenderer.SetPosition(1, rightPoint);
@@ -120,6 +119,7 @@ public class PlayerGrenadePlanning : MonoBehaviour
                     {
                         Vector2 leftDirection = new Vector2(-dirToMousePos.y, dirToMousePos.x).normalized;
                         RaycastHit2D hitLeftpoint = Physics2D.Raycast(transform.position, leftDirection, leftDirection.magnitude, wallLayer);
+                        //RaycastHit2D hitLeftpoint = Physics2D.Raycast(transform.position, leftDirection, sideOffset, wallLayer);
 
                         if (hitLeftpoint.collider == null)
                         {
@@ -129,8 +129,8 @@ public class PlayerGrenadePlanning : MonoBehaviour
 
                             if (hitLeftPointToMousePos.collider == null)
                             {   
-                                spawnPos = leftPoint; //Test
-                                throwTarget = mousePos; //Test
+                                spawnPos = leftPoint;
+                                throwTarget = mousePos;
                                 armorLineRenderer.positionCount = 3; 
                                 armorLineRenderer.SetPosition(0, transform.position);
                                 armorLineRenderer.SetPosition(1, leftPoint);
@@ -139,12 +139,6 @@ public class PlayerGrenadePlanning : MonoBehaviour
                         }
                     }
                 }
-
-                //Old stable code
-                //throwTarget = mousePos; //To do: Потом переделать чтобы сбоку можно было кидать
-                //To do: Вернуть потом
-                //armorLineRenderer.SetPosition(0, transform.position);
-                //armorLineRenderer.SetPosition(1, mousePos);
             }
 
             //To do: Более защищенный вариант надо сделать но пока сейчас этого хватит
@@ -163,23 +157,13 @@ public class PlayerGrenadePlanning : MonoBehaviour
             return;
         }
 
-        isLocalGrenagePlanning = true;
+        isLocalGrenadePlanning = true;
         grenadeInputReady = false; //To do: Временное решение
         Debug.Log($"PlayerGrenadePlanning: Боец {name} в режиме броска гранаты.");//To do: Доработать лог
     }
 
     private void ThrowGrenade()
     {
-        /* To do:
-        Надо сделать метод в котором будет очищаться инпут гранаты из кэшированной isGrenadeBuffered
-        вызовывать очистку при удалении пути в PlayerMovementController а также при нажатии клавишей ПКМ удалять только инпут гранаты 
-        так же как в игре референсе есть получится можно будет реализовать
-        */
-
-        /* To do:
-        Стоит добавить возможность потом изменить позицию инпута гранаты после не удачной попытки
-        */
-
         if (grenadePrefab == null)
         {
             Debug.LogWarning($"PlayerGrenadePlanning: Боец {name} префаб 'grenadePrefab' не назначен. Бросок гранаты отменен без потери боезапаса. ");
@@ -189,21 +173,36 @@ public class PlayerGrenadePlanning : MonoBehaviour
         if (PauseManager.paused == true)
         {
             isGrenadeBuffered = true;
-            isLocalGrenagePlanning = false;
+            isLocalGrenadePlanning = false;
+            isGlobalGrenadePlanning = false;
             Debug.Log($"PlayerGrenadeSystem: Боец {name} не может кинуть гранату во время паузы, его действие будет закешировано.");
             return;
         }
 
         currentGrenades --;
         if (isGrenadeBuffered == true) isGrenadeBuffered = false;
-        isLocalGrenagePlanning = false; //To do: Как будто бы надо метод очистки сделать как в PlayerMovementController
+        grenadeInputReady = false; //Test
+        isLocalGrenadePlanning = false; //To do: Как будто бы надо метод очистки сделать как в PlayerMovementController
         isGlobalGrenadePlanning = false;
         armorLineRenderer.positionCount = 0;
-        //To do: Текущая позиция гранаты это позиция бойца если реализовывать механику броска боком как в игре референсе надо менять
-        //GameObject grenade = Instantiate(grenadePrefab, transform.position, Quaternion.identity); //Old stable code
-        GameObject grenade = Instantiate(grenadePrefab, spawnPos, Quaternion.identity); //Test new unstable code
+        GameObject grenade = Instantiate(grenadePrefab, spawnPos, Quaternion.identity);
         grenade.GetComponent<PlayerGrenadeSystem>().GrenadeInitialization(throwTarget);
         audioSource.PlayOneShot(pinPullSound);
         Debug.Log($"PlayerGrenadePlanning: Боец {name} бросил гранату в {throwTarget}. Текущее кол-во гранат {currentGrenades}/{maxGrenades}.");
+    }
+
+
+    public void ClearGrenadePlanning()
+    {
+        if (armorLineRenderer.positionCount == 0) return;
+
+        if (isLocalGrenadePlanning == true && isGlobalGrenadePlanning == true)
+        {
+            isLocalGrenadePlanning = false;
+            isGlobalGrenadePlanning = false;
+        }
+
+        armorLineRenderer.positionCount = 0;
+        Debug.Log($"PlayerGrenadePlanning: Путь гранаты бойца {name} очищен.");
     }
 }
