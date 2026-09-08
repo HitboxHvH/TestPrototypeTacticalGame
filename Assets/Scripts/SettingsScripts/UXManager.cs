@@ -97,7 +97,7 @@ public class UXManager : MonoBehaviour
         if (playerHealthSystem.dead == true && reloadAnimation.activeSelf == true) reloadAnimation.SetActive(false);
         
         //To do: При нажатии esc UX панель должна закрываться, а пока что будет доп проверкка "UIManager.uiOpen == false"
-        if (Mouse.current.leftButton.wasPressedThisFrame && isUxOpen == true && UIManager.uiOpen == false && ((IsPointerOverUI() == false) || IsPointerOverWorldObject() == true)) CloseAllUX();
+        if (Mouse.current.leftButton.wasPressedThisFrame && isUxOpen == true && UIManager.uiOpen == false && IsPointerOverUI() == false) CloseAllUX();
     }
     
 
@@ -114,13 +114,6 @@ public class UXManager : MonoBehaviour
     private bool IsPointerOverUI()
     {
         return eventSystem != null && eventSystem.IsPointerOverGameObject();
-    }
-
-    private bool IsPointerOverWorldObject()
-    {   
-        Vector2 mousePosition = cam.ScreenToWorldPoint(Mouse.current.position.ReadValue());
-        RaycastHit2D worldObjectHit = Physics2D.Raycast(mousePosition, Vector2.zero);
-        return worldObjectHit.collider != null;
     }
 
 
