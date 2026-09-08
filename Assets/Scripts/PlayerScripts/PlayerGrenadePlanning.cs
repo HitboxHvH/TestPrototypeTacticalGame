@@ -202,6 +202,7 @@ public class PlayerGrenadePlanning : MonoBehaviour
             isGlobalGrenadePlanning = false;
         }
 
+        if (isGrenadeBuffered == true) isGrenadeBuffered = false; //Test new code
         armorLineRenderer.positionCount = 0;
         Debug.Log($"PlayerGrenadePlanning: Путь гранаты бойца {name} очищен.");
     }

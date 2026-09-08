@@ -16,12 +16,14 @@ public class EnemyController : MonoBehaviour
 
     private Animator legsAnimator;
     private EnemyVisionSystem enemyVisionSystem;//Test
+    private float idleEnterTime; //Test new code 
 
 
     [Header("Настройки (AI)StateMachine:")]
     [Tooltip("Стартовое состояние")]
     [SerializeField] private State startState = State.Idle;
     private State currentState; //To do: Сделать проперти для чтения
+    private State stateBeforeEngage; //Test new code
     private enum State {Idle, Patrol, TakeCover, Engage}
 
     [Tooltip("дистанция до путевой точки")] //
@@ -36,9 +38,9 @@ public class EnemyController : MonoBehaviour
 
     [Header("Настройки Engage:")]
     [Tooltip("Предпочитаемая дистанция стрельбы")]
-    [SerializeField] private float preferredRange = 1f;
+    [SerializeField] private float preferredRange = 4f;
     [Tooltip("Зазор вокруг preferredRange, чтобы враг не дёргался туда-сюда")]
-    [SerializeField] private float rangeTolerance = 1f;
+    [SerializeField] private float rangeTolerance = 0.5f;
 
     [Header("Настройки Idle-скана:")]
     [Tooltip("Максимальный угол поворота в каждую сторону")]
@@ -57,6 +59,23 @@ public class EnemyController : MonoBehaviour
         legsAnimator = transform.Find("Legs").GetComponent<Animator>(); if (legsAnimator == null) Debug.LogError($"EnemyMovementController: Обьект {name} компонент LegsAnimator не найден!");
         rb2D = GetComponent<Rigidbody2D>(); if (rb2D == null) Debug.LogError($"EnemyMovementController: Обьект {name} компонент Rigidbody2D не найден!");
         currentState = startState;
+        rangeTolerance = Mathf.Min(rangeTolerance, preferredRange * 0.5f); //Test new code
+    
+        switch (startState)
+        {
+            case State.Patrol:
+                StartPatrol();
+                break;
+            case State.TakeCover:
+                GoToCover();
+                break;
+            case State.Engage:
+                GoToEngage();
+                break;
+            default:
+                currentState = State.Idle;
+                break;
+        }
     }
 
     void Update()
@@ -75,7 +94,7 @@ public class EnemyController : MonoBehaviour
         }
         else if (!canSeeTarget && currentState == State.Engage)
         {
-            EnterIdle(); // потеряли цель — выходим из Engage
+            ReturnFromEngage(); // было: EnterIdle();
         }
     }
 
@@ -114,7 +133,9 @@ public class EnemyController : MonoBehaviour
     }
 
     public void GoToCover()
-    {
+    {   
+        if (currentState == State.TakeCover) return; //Test neww code
+        
         if (coverPoints == null || coverPoints.Length == 0) return;
 
         currentCoverIndex = 0;
@@ -123,6 +144,7 @@ public class EnemyController : MonoBehaviour
 
     public void GoToEngage()
     {
+        if (currentState != State.Engage) stateBeforeEngage = currentState;
         currentState = State.Engage;
     }
 
@@ -147,19 +169,32 @@ public class EnemyController : MonoBehaviour
     private void IdleUpdate()
     {
         if (!idleInitialized)
-        {
+        {   
             baseAngle = transform.rotation.eulerAngles.z;
+            idleEnterTime = Time.time;
             idleInitialized = true;
         }
 
-        float offset = Mathf.Sin(Time.time * scanSpeed) * scanAngle;
+        float offset = Mathf.Sin((Time.time - idleEnterTime) * scanSpeed) * scanAngle;
         transform.rotation = Quaternion.Euler(0, 0, baseAngle + offset);
     }
 
     private void EnterIdle()
     {
         idleInitialized = false;
-        currentState = State.Idle;
+        currentState = State.Idle;  
+    }
+
+    private void ReturnFromEngage()
+    {
+        if (stateBeforeEngage == State.Patrol)
+        {
+            currentState = State.Patrol;
+        }
+        else
+        {
+            EnterIdle();
+        }
     }
 
     private void TakeCoverUpdate()
@@ -181,7 +216,7 @@ public class EnemyController : MonoBehaviour
 
             if (currentCoverIndex >= coverPoints.Length)
             {   
-                EnterIdle();
+                ReturnFromEngage(); // было: EnterIdle();
                 rb2D.linearVelocity = Vector2.zero; //Test
             }
         }
@@ -194,7 +229,7 @@ public class EnemyController : MonoBehaviour
         if (target == null)
         {
             rb2D.linearVelocity = Vector2.zero;
-            EnterIdle();
+            ReturnFromEngage(); // было: EnterIdle();
             return;
         }
 
@@ -224,9 +259,18 @@ public class EnemyController : MonoBehaviour
 
 
     private void FaceDirection(Vector3 direction)
-    {
+    {   
+        //To do: Сделать систему поворота как в системе PlayerMovementController вариант с методом поворота без него вроде никак вообще
         if (direction.magnitude < 0.1f) return;
-        float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
-        transform.rotation = Quaternion.Euler(0, 0, angle + 90f);
+        //Old stable code
+        //float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+        //transform.rotation = Quaternion.Euler(0, 0, angle + 90f);
+
+        //Test new unstable code
+        if (enemyVisionSystem.target == null)
+        {
+            float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+            transform.rotation = Quaternion.Euler(0, 0, angle + 90f);
+        }
     }
 }
