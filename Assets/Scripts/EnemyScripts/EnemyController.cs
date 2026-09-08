@@ -183,6 +183,7 @@ public class EnemyController : MonoBehaviour
     {
         idleInitialized = false;
         currentState = State.Idle;  
+        rb2D.linearVelocity = Vector2.zero;//Test new code
     }
 
     private void ReturnFromEngage()
