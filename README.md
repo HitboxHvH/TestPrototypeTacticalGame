@@ -38,7 +38,7 @@
 | Проблема в MVP (v1) | Архитектурное решение в новой версии (v2) |
 | :--- | :--- |
 | **Дублирование систем** (`PlayerVision` / `EnemyVision`, `PlayerWeapon` / `EnemyWeapon`) | Единые универсальные компоненты (`UnitVision`, `UnitHealth`), работающие для обеих команд через `LayerMask` |
-| **Сильная связанность и глобальная статика** (`isGlobalDragging`, `PauseManager.paused`, прямые ссылки на классы) | Развязка ввода (`InputService`) и логики через узкие интерфейсы (`IUnitControllable`, `IDamageable`, `IRotatable`, `IDeathCleanup`) |
+| **Сильная связанность и глобальная статика** (`isGlobalDragging`, `PauseManager.paused`, прямые ссылки на классы) | Развязка ввода (`InputService`) и логики через интерфейсы (`IUnitControllable`, `IDamageable`, `IRotatable`, `IDeathCleanup`) |
 | **Конфликты поворотов** (перезапись `transform.up` и `rotation` из разных скриптов) | Централизованное вращение в `FixedUpdate` через `Rigidbody2D.MoveRotation` с чёткой иерархией приоритетов |
 | **Спавн физических пуль (`Instantiate` / `Destroy`) и корутины (`WaitForSeconds`)** | Переход на hitscan (`Raycast`) и управляемые таймеры для подготовки симуляции к фиксированным тикам |
 
